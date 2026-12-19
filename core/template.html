@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Starter page on the headless core. To change theme, change two things: the theme stylesheet and data-ds-theme.
+     Kalvettu: themes/kalvettu.css, data-ds-theme="kalvettu", data-ds-scheme="day night". -->
+<html lang="en" dir="ltr" data-ds-theme="harbor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page title</title>
+<link rel="stylesheet" href="/design-system/core/v/1.0.0/core.css">
+<link rel="stylesheet" href="/design-system/core/v/1.0.0/themes/harbor.css">
+<script src="/design-system/core/v/1.0.0/core.js" defer></script>
+</head>
+<body class="ds-root ds-page">
+<a class="ds-skip" href="#main">Skip to content</a>
+<header class="ds-bar">
+  <a class="ds-bar__brand" href="#main">Site name</a>
+  <nav class="ds-nav" aria-label="Sections"><a href="#main" aria-current="page">Home</a><a href="#more">More</a></nav>
+  <button class="ds-btn" type="button" data-ds-scheme="light dark">Light or dark</button>
+</header>
+<main id="main" tabindex="-1">
+  <section class="ds-section">
+    <div class="ds-wrap ds-stack">
+      <span class="ds-tag">Section label</span>
+      <h1 class="ds-display">Page title</h1>
+      <p class="ds-lede">One or two sentences that say what this page is for.</p>
+      <div class="ds-row"><a class="ds-btn ds-btn--primary" href="#more">Main action</a><a class="ds-btn" href="#more">Other action</a></div>
+    </div>
+  </section>
+  <section class="ds-section" id="more">
+    <div class="ds-wrap ds-grid">
+      <article class="ds-card ds-stack"><h2 class="ds-title">First card</h2><p class="ds-caption">Two lines or fewer.</p></article>
+      <article class="ds-card ds-stack"><h2 class="ds-title">Second card</h2><p class="ds-caption">Two lines or fewer.</p></article>
+      <article class="ds-card ds-stack"><h2 class="ds-title">Third card</h2><p class="ds-caption">Two lines or fewer.</p></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

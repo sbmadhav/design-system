@@ -1,6 +1,18 @@
 # Madhav design system
 
-The design system behind sbmadhav.com: professional enough for recruiters, fun enough for kids. Every new page should feel like part of the same site, in both color schemes, in both grown-up and kid mode.
+The system itself is headless: structure, states, accessibility and behaviour, with no look of its own. A look is a **theme**, and what only one theme has is a **pattern**. It lives in [`core/`](core/), where one page shows the same markup in every theme.
+
+## Themes
+
+| Theme | For | Its patterns |
+|---|---|---|
+| **Harbor** | sbmadhav.com: professional enough for recruiters, fun enough for kids | The shared header, kid mode, Bolt, raised tiles, category colours. All on this page. |
+| **Kalvettu** | Thirukkural for kids of all ages | The Garland, leaf and word tiles, the Slab, the player. See [its reference](kalvettu/). |
+| **Call Santa** | [callfromnorthpole.live](https://callfromnorthpole.live/) | The string of lights, snowfall, the golden ticket. They live with that site. |
+
+**Which one to use.** A new product, or a page that may change its look, starts from the [core template](core/template.html) and picks a theme. A page of sbmadhav.com starts from the Harbor template below, because it needs the shared header and kid mode.
+
+The rest of this page is Harbor: its tokens, its components and its rules. Every page of sbmadhav.com should feel like part of the same site, in both color schemes, in both grown-up and kid mode.
 
 ## Start a new page
 
@@ -38,6 +50,7 @@ The decision and its alternatives are in `docs/adr/0001-versioned-releases-and-s
 | `index.html` | The reference page at /design-system/: color modes side by side, category colours, type, spacing, tokens, live components, icons and these guidelines. Generated. |
 | `v/<version>/`, `versions.json` | The published, immutable copy of each release, and the list of releases. Generated. |
 | `build.py` | Regenerates `tokens.css`, `index.html`, the header in `template.html` and `v/<version>/`, then checks contrast, token coverage and raw colours: `python3 build.py`. |
+| `core/` | The headless core, the contract a theme fills, and the theme stylesheets. It has its own versions. |
 | `icons/` | The 18 line icons and Bolt the mascot as SVG files. |
 
 ### This repo

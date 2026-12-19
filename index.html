@@ -320,7 +320,36 @@
     <span class="md-tag">Guidelines</span>
     <h2 class="md-heading">How to use it</h2>
     <div class="guide">
-<p>The design system behind sbmadhav.com: professional enough for recruiters, fun enough for kids. Every new page should feel like part of the same site, in both color schemes, in both grown-up and kid mode.</p>
+<p>The system itself is headless: structure, states, accessibility and behaviour, with no look of its own. A look is a <strong>theme</strong>, and what only one theme has is a <strong>pattern</strong>. It lives in <a href="core/"><code>core/</code></a>, where one page shows the same markup in every theme.</p>
+<h2>Themes</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Table: Themes"><table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>For</th>
+<th>Its patterns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Harbor</strong></td>
+<td>sbmadhav.com: professional enough for recruiters, fun enough for kids</td>
+<td>The shared header, kid mode, Bolt, raised tiles, category colours. All on this page.</td>
+</tr>
+<tr>
+<td><strong>Kalvettu</strong></td>
+<td>Thirukkural for kids of all ages</td>
+<td>The Garland, leaf and word tiles, the Slab, the player. See <a href="kalvettu/">its reference</a>.</td>
+</tr>
+<tr>
+<td><strong>Call Santa</strong></td>
+<td><a href="https://callfromnorthpole.live/">callfromnorthpole.live</a></td>
+<td>The string of lights, snowfall, the golden ticket. They live with that site.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which one to use.</strong> A new product, or a page that may change its look, starts from the <a href="core/template.html">core template</a> and picks a theme. A page of sbmadhav.com starts from the Harbor template below, because it needs the shared header and kid mode.</p>
+<p>The rest of this page is Harbor: its tokens, its components and its rules. Every page of sbmadhav.com should feel like part of the same site, in both color schemes, in both grown-up and kid mode.</p>
 <h2>Start a new page</h2>
 <ol>
 <li>Copy <a href="template.html"><code>template.html</code></a> to the new page's folder (for example <code>/projects/index.html</code>). Keep <code>&lt;body class="md-page md-root"&gt;</code>: both are required. <code>md-page</code> carries the <code>--page</code> ground, the heading faces and weights and the base type; <code>md-root</code> carries the font and colour, the 3px focus ring and the base link style. Add <code>md-fill</code> on a short page so its footer sits at the bottom of the viewport instead of mid-screen.</li>
@@ -392,6 +421,10 @@
 <tr>
 <td><code>build.py</code></td>
 <td>Regenerates <code>tokens.css</code>, <code>index.html</code>, the header in <code>template.html</code> and <code>v/&lt;version&gt;/</code>, then checks contrast, token coverage and raw colours: <code>python3 build.py</code>.</td>
+</tr>
+<tr>
+<td><code>core/</code></td>
+<td>The headless core, the contract a theme fills, and the theme stylesheets. It has its own versions.</td>
 </tr>
 <tr>
 <td><code>icons/</code></td>
