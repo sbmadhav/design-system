@@ -7,7 +7,8 @@ A headless design system and its themes. The core holds structure, states, acces
 | **Core** | Any product | [`core/`](core/README.md) | [/design-system/core/](https://sbmadhav.com/design-system/core/) |
 | **Harbor** | sbmadhav.com | [`themes/harbor/`](themes/harbor/README.md) | [/design-system/](https://sbmadhav.com/design-system/) |
 | **Kalvettu** | [Thirukkural for kids of all ages](https://github.com/sbmadhav/ceyarkai-kural) | [`themes/kalvettu/`](themes/kalvettu/README.md) | [/design-system/kalvettu/](https://sbmadhav.com/design-system/kalvettu/) |
-| **Call Santa** | [callfromnorthpole.live](https://callfromnorthpole.live/) | [`themes/santa/`](themes/santa/) | Its own site |
+| **Call Santa** | [callfromnorthpole.live](https://callfromnorthpole.live/) | [`themes/santa/`](themes/santa/README.md) | [/design-system/santa/](https://sbmadhav.com/design-system/santa/) |
+| **Learn Vedic Math** | [learnvedicmath.com](https://learnvedicmath.com/) | [`themes/vedic-math/`](themes/vedic-math/README.md) | [/design-system/vedic-math/](https://sbmadhav.com/design-system/vedic-math/) |
 
 Part of [sbmadhav.com](https://sbmadhav.com). A push to `main` builds this repo and publishes it with GitHub Pages as a project site, and the user site's custom domain puts it at https://sbmadhav.com/design-system/. Pages from [sbmadhav/sbmadhav.github.io](https://github.com/sbmadhav/sbmadhav.github.io), [sbmadhav/vedic-math](https://github.com/sbmadhav/vedic-math) and [sbmadhav/state-of-voice-agents](https://github.com/sbmadhav/state-of-voice-agents) load its CSS by absolute URL. Local setup, the build and the checks are under "This repo" in [Harbor's README](themes/harbor/README.md).
 
@@ -18,8 +19,8 @@ Part of [sbmadhav.com](https://sbmadhav.com). A push to `main` builds this repo 
 | Folder | What it holds |
 |---|---|
 | `core/` | The headless core, with its releases in `core/v/` |
-| `themes/<name>/` | One theme: `theme.json` maps the core's roles to its tokens, `theme.css` is generated from it. Harbor and Kalvettu also keep their own tokens, components, guidelines, build and releases (`v/`) here |
-| `scripts/` | `build.py` builds and checks everything, `publish.py` puts the site together, `check_sites.py` checks the sites that use the tokens |
+| `themes/<name>/` | One theme: `theme.json` maps the core's roles to its tokens, `theme.css` is generated from it. Each also keeps its own tokens, components, guidelines and releases (`v/`) here. Harbor and Kalvettu have a build of their own; Call Santa and Learn Vedic Math are data only, built by `scripts/themes.py` |
+| `scripts/` | `build.py` builds and checks everything, `themes.py` builds the data-only themes and their reference pages, `publish.py` puts the site together, `check_sites.py` checks the sites that use the tokens |
 | `tests/unit/`, `tests/e2e/` | Python unit tests, Playwright end-to-end tests |
 | `docs/adr/` | Decisions |
 

@@ -17,11 +17,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 LIVE = "https://sbmadhav.com/design-system/"
 # (folder in this repo, folder under /design-system/)
-MOUNTS = [("themes/harbor/", ""), ("themes/kalvettu/", "kalvettu/"), ("core/", "core/")]
+MOUNTS = [("themes/harbor/", ""), ("themes/kalvettu/", "kalvettu/"), ("themes/santa/", "santa/"),
+          ("themes/vedic-math/", "vedic-math/"), ("core/", "core/")]
 # Single files served away from their folder: each theme's map and its stylesheet for the core
 THEME_FILES = {"theme.json": "core/themes/{}.json", "theme.css": "core/themes/{}.css"}
-REPO_ONLY = ("build.py", "README.md")  # at the top of a mounted folder
-FROZEN = re.compile(r"^(?:kalvettu/|core/)?v/\d+\.\d+\.\d+/|^kalvettu/(?:fonts|motifs)/")
+REPO_ONLY = ("build.py", "README.md", "patterns.html")  # at the top of a mounted folder
+FROZEN = re.compile(r"^(?:[\w-]+/)?v/\d+\.\d+\.\d+/|^kalvettu/(?:fonts|motifs)/")
 
 
 def url_of(path):

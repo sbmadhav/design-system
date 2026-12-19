@@ -2,22 +2,22 @@
 
 The design system without a look. The core holds what every page needs whatever it looks like: structure, states, keyboard and screen reader support, touch sizes, right-to-left mirroring and a little behaviour. It has no colours, fonts, corners or shadows of its own. A theme supplies those.
 
-Three themes ship. **Harbor** is the look of sbmadhav.com, **Kalvettu** of Thirukkural for kids of all ages, and **Call Santa** of the phone line to the North Pole. The markup is the same under all three, and under none: without a theme a page uses the reader's system colours and fonts.
+Four themes ship. **Harbor** is the look of sbmadhav.com, **Kalvettu** of Thirukkural for kids of all ages, [**Call Santa**](/design-system/santa/) of the phone line to the North Pole, and [**Learn Vedic Math**](/design-system/vedic-math/) of the mental math game. The markup is the same under all four, and under none: without a theme a page uses the reader's system colours and fonts.
 
 ## Use it
 
 ```html
 <html lang="en" data-ds-theme="kalvettu">
-<link rel="stylesheet" href="/design-system/core/v/1.0.0/core.css">
-<link rel="stylesheet" href="/design-system/core/v/1.0.0/themes/kalvettu.css">
-<script src="/design-system/core/v/1.0.0/core.js" defer></script>
+<link rel="stylesheet" href="/design-system/core/v/1.1.0/core.css">
+<link rel="stylesheet" href="/design-system/core/v/1.1.0/themes/kalvettu.css">
+<script src="/design-system/core/v/1.1.0/core.js" defer></script>
 <body class="ds-root ds-page">
 ```
 
 - Start from [`template.html`](template.html): a complete page that works in every theme.
 - Pin a version. `/design-system/core/v/<version>/` never changes; the same files without `v/<version>/` are the latest.
 - `data-ds-theme` picks the theme. Put it on `<html>`, or on any block together with `class="ds-root"` to theme that block alone.
-- `data-theme` picks the scheme, on the same element. Harbor uses `light` and `dark` and follows the system setting until one is set. Kalvettu uses `day` and `night`, starts in `day`, and never follows the system setting. Call Santa is always night, so it needs no `data-theme`.
+- `data-theme` picks the scheme, on the same element. Harbor and Learn Vedic Math use `light` and `dark` and follow the system setting until one is set. Kalvettu uses `day` and `night`, starts in `day`, and never follows the system setting. Call Santa is always night, so it needs no `data-theme`.
 
 ## Three layers
 
@@ -25,9 +25,9 @@ Three themes ship. **Harbor** is the look of sbmadhav.com, **Kalvettu** of Thiru
 |---|---|---|
 | Core | Structure, states, accessibility, behaviour. Classes start with `ds-`, variables with `--ds-`. | `core.css`, `core.js` |
 | Theme | One value for each role in the contract, in one or two schemes. Data only, no selectors. | `themes/<name>.css`, written from `themes/<name>.json` |
-| Patterns | What only one theme has: the shared header and Bolt in Harbor, the Garland and the Slab in Kalvettu, the string of lights in Call Santa. | With the theme: `/design-system/components.css` (`md-`), `/design-system/kalvettu/components.css` (`kv-`), Call Santa's own site |
+| Patterns | What only one theme has: the shared header and Bolt in Harbor, the Garland and the Slab in Kalvettu, the string of lights in Call Santa, the Mode cards in Learn Vedic Math. | With the theme: `/design-system/components.css` (`md-`), and `components.css` in `/design-system/kalvettu/` (`kv-`), `/design-system/santa/` (`cs-`) and `/design-system/vedic-math/` (`lv-`) |
 
-Build from the core first. Reach for a pattern only when the page belongs to that theme for good, because a pattern does not survive a change of theme. To use one from Harbor or Kalvettu, also load that theme's own `tokens.css` and `components.css`.
+Build from the core first. Reach for a pattern only when the page belongs to that theme for good, because a pattern does not survive a change of theme. To use one, also load that theme's own `tokens.css` and `components.css`.
 
 ## Behaviour
 
@@ -45,7 +45,7 @@ Each change sends a `ds:change` or `ds:scheme` event. Nothing is saved: remember
 ## Make a theme
 
 1. Copy a `theme.json` from the repo's `themes/` into a folder of its own, `themes/<id>/`, and give it a new `id` and `name`.
-2. Point `tokens` at the theme's own `tokens.css` and list the selectors of each scheme's block. A theme with no token files here writes its tokens in the map instead, as Call Santa does. One scheme is enough.
+2. Point `tokens` at the theme's own `tokens.css` and list the selectors of each scheme's block. One scheme is enough. A theme that differs from another in a few values names it in `extends`, as Learn Vedic Math does with Harbor, and lists only what differs.
 3. Fill every role in the contract with one of the theme's tokens, written `{token}`. Never a raw colour. Roles marked optional may be left out.
 4. If a card or the app bar has different colours from the page, list only the roles that differ under `card` or `shell`. Call Santa's cream cards on a night page work this way.
 5. Run `python3 scripts/build.py`. It fails if a role is missing, a token does not exist, or a pairing misses WCAG 2.1 AA on the page, in a card or in the app bar.
@@ -63,4 +63,4 @@ Each change sends a `ds:change` or `ds:scheme` event. Nothing is saved: remember
 | `template.html`, `reference.js` | Source. The starter page (its pinned version is kept current) and the reference page's switches. |
 | `core.css`, `../themes/<name>/theme.css`, `index.html`, `v/<version>/`, `versions.json` | Generated by `build.py`. Never edit by hand. |
 
-Theme stylesheets hold values resolved from `themes/harbor/tokens.css` and `themes/kalvettu/tokens.css`, so a token change in either changes a published file here too: give `contract.json` a new `version` in the same change. Call Santa's values are copied from that site's `globals.css`; change them in `themes/santa/theme.json` when the site changes. Its body face there is Nunito. Here it falls back to Nunito Sans, which is already self-hosted, unless the page loads Nunito itself. Theme files are published at `/design-system/core/themes/<name>.css` and `.json`, and the paths written inside a `theme.json` are published ones (`scripts/publish.py`). The decision is in `docs/adr/0002-headless-core-and-themes.md`.
+Theme stylesheets hold values resolved from each theme's `tokens.css`, so a token change in any of them changes a published file here too: give `contract.json` a new `version` in the same change. Call Santa's body face is Nunito. Here it falls back to Nunito Sans, which is already self-hosted, unless the page loads Nunito itself. `theme-page.js` runs the switches on the reference pages that `scripts/themes.py` writes. Theme files are published at `/design-system/core/themes/<name>.css` and `.json`, and the paths written inside a `theme.json` are published ones (`scripts/publish.py`). The decision is in `docs/adr/0002-headless-core-and-themes.md`.

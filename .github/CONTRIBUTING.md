@@ -74,7 +74,7 @@ The tests run against the live https://sbmadhav.com/design-system/ by default. S
 
 ## Repo-only files
 
-`scripts/publish.py` decides what is published: every file in `core/`, `themes/harbor/` and `themes/kalvettu/`, except each folder's `build.py` and `README.md`. Keep a file that is not part of the published design system out of those folders.
+`scripts/publish.py` decides what is published: every file in `core/` and in each theme's folder, except the folder's `build.py`, `patterns.html` and `README.md`. Keep a file that is not part of the published design system out of those folders.
 
 ## Security problems
 
