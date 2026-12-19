@@ -11,6 +11,8 @@ exclude:
   - build.py
   - kalvettu/build.py
   - kalvettu/README.md
+  - core/build.py
+  - core/README.md
   - e2e/
   - docs/
   - tests/

@@ -75,7 +75,7 @@ test.describe('kalvettu: reference page', () => {
     expect(issues.failed).toEqual([]);
   });
 
-  test('is a separate system: no Madhav header, kid mode or tokens', async ({ page }) => {
+  test('stands alone: no Harbor header, kid mode or tokens', async ({ page }) => {
     await page.goto(URL);
     await expect(page.locator('.site-header, #exploreBtn, #themeBtn')).toHaveCount(0);
     await expect(page.locator('.pro, .kid')).toHaveCount(0);

@@ -1,0 +1,14 @@
+{
+  "latest": "1.0.0",
+  "versions": [
+    "1.0.0"
+  ],
+  "files": [
+    "core.css",
+    "core.js",
+    "contract.json",
+    "themes/harbor.css",
+    "themes/kalvettu.css",
+    "themes/santa.css"
+  ]
+}

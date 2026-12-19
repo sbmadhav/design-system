@@ -1,5 +1,5 @@
 """Kalvettu (kalvettu/): the rules its tokens, components and published versions must keep.
-Kalvettu is a separate design system from the Madhav one; these tests also check that the two stay apart.
+Kalvettu and Harbor are two themes of the headless core; these tests also check that their patterns stay apart.
 The immutability tests build a throwaway copy in a temporary git repository. Needs the markdown package.
     python3 -m unittest discover -s tests"""
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
@@ -124,13 +124,15 @@ class Published(unittest.TestCase):
 
 
 class Apart(unittest.TestCase):
-    """Kalvettu and the Madhav system share a repo and nothing else."""
+    """Harbor and Kalvettu meet only in the headless core: neither loads the other's files."""
 
-    def test_the_madhav_system_does_not_load_kalvettu(self):
-        for f in ("tokens.css", "components.css", "index.html", "template.html", "header.html", "header.js"):
+    def test_harbor_does_not_load_kalvettu(self):
+        for f in ("tokens.css", "components.css", "template.html", "header.html", "header.js"):
             self.assertNotIn("kalvettu", (ROOT / f).read_text(encoding="utf-8").lower(), f)
+        page = (ROOT / "index.html").read_text(encoding="utf-8")  # its guide may link to Kalvettu
+        self.assertNotRegex(page, r'<(?:link|script|img)\b[^>]*kalvettu')
 
-    def test_kalvettu_does_not_load_the_madhav_system(self):
+    def test_kalvettu_does_not_load_harbor(self):
         for text in (CSS, COMPONENTS, re.sub(r'<a href="/design-system/"[^>]*>.*?</a>', "", PAGE, flags=re.S)):
             for other in ("/design-system/tokens.css", "/design-system/components.css", "/design-system/header.js", "kidmode", "/assets/explore.js"):
                 self.assertNotIn(other, text)

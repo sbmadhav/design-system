@@ -1,0 +1,88 @@
+/* The hidden attribute wins over any display set below */
+[class*="ds-"][hidden]:not([hidden="until-found"]) { display: none !important; }
+
+/* ---------- Page and text ---------- */
+.ds-page { margin: 0; min-block-size: 100dvh; background: var(--ds-page); }
+.ds-root { color: var(--ds-text); font: var(--ds-text-body); -webkit-font-smoothing: antialiased; }
+.ds-root :focus-visible { outline: 3px solid var(--ds-focus); outline-offset: 3px; }
+.ds-root :is(main, section, h1, h2, h3)[tabindex="-1"]:focus { outline: none; }
+.ds-wrap { box-sizing: border-box; max-inline-size: calc(var(--ds-content-max) + 2 * var(--ds-space-l)); margin-inline: auto; padding-inline: var(--ds-space-l); }
+.ds-section { padding-block: var(--ds-space-section); }
+.ds-display { margin: 0; font: var(--ds-text-display); letter-spacing: var(--ds-tracking-heading); text-wrap: balance; }
+.ds-heading { margin: 0; font: var(--ds-text-heading); letter-spacing: var(--ds-tracking-heading); text-wrap: balance; }
+.ds-title { margin: 0; font: var(--ds-text-title); }
+.ds-lede { margin: 0; max-inline-size: var(--ds-measure); font: var(--ds-text-lede); color: var(--ds-text-soft); }
+.ds-caption { margin: 0; font: var(--ds-text-caption); color: var(--ds-text-soft); }
+.ds-link { color: var(--ds-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ds-mark { padding-inline: var(--ds-space-xs); background: var(--ds-mark); color: var(--ds-on-mark); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- Layout ---------- */
+/* Between groups: ds-stack--wide */
+.ds-stack { display: flex; flex-direction: column; gap: var(--ds-gap, var(--ds-space-m)); }
+.ds-stack--wide { gap: var(--ds-space-xl); }
+.ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-gap, var(--ds-space-s)); }
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ds-column, 260px)), 1fr)); gap: var(--ds-gap, var(--ds-space-m)); }
+.ds-stack > *, .ds-row > *, .ds-grid > * { min-inline-size: 0; }
+
+/* ---------- Controls: button, icon button, chip ---------- */
+.ds-btn, .ds-icon-btn, .ds-chip { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-s); min-block-size: var(--ds-control-height); margin: 0; padding-block: var(--ds-space-xs); padding-inline: var(--ds-space-m); border: var(--ds-border-control) solid var(--ds-edge); border-radius: var(--ds-radius-control); background: var(--ds-control); color: var(--ds-text); font: var(--ds-text-label); text-align: center; text-decoration: none; cursor: pointer; transition: translate var(--ds-duration) var(--ds-ease), box-shadow var(--ds-duration) var(--ds-ease), background-color var(--ds-duration); }
+.ds-btn, .ds-icon-btn { box-shadow: var(--ds-shadow-control); }
+:is(.ds-btn, .ds-icon-btn):not(:disabled, [aria-disabled="true"]):hover { translate: var(--ds-lift-hover); box-shadow: var(--ds-shadow-control-hover); }
+:is(.ds-btn, .ds-icon-btn):not(:disabled, [aria-disabled="true"]):active { translate: var(--ds-lift-press); box-shadow: var(--ds-shadow-control-press); }
+.ds-btn--primary { --ds-shadow-control: var(--ds-shadow-primary); --ds-shadow-control-hover: var(--ds-shadow-primary-hover); --ds-shadow-control-press: var(--ds-shadow-primary-press); border-color: var(--ds-primary-edge); background: var(--ds-primary); color: var(--ds-on-primary); }
+.ds-btn--quiet { border-color: transparent; background: none; color: var(--ds-link); box-shadow: none !important; text-decoration: underline; text-underline-offset: 3px; }
+.ds-icon-btn { inline-size: var(--ds-control-height); padding: 0; }
+.ds-btn svg, .ds-icon-btn svg { flex: none; inline-size: 20px; block-size: 20px; }
+.ds-chip:not(:disabled):hover { background: var(--ds-hover); color: var(--ds-on-hover); }
+:is(.ds-btn, .ds-icon-btn, .ds-chip):is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { background: var(--ds-selected); color: var(--ds-on-selected); }
+:is(.ds-btn, .ds-icon-btn, .ds-chip, .ds-switch, .ds-input):is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+@media (pointer: coarse) { .ds-btn, .ds-icon-btn, .ds-chip { min-block-size: max(44px, var(--ds-control-height)); min-inline-size: 44px; } }
+
+/* ---------- Segmented control: one choice from two to four ---------- */
+.ds-seg { box-sizing: border-box; display: inline-flex; flex-wrap: wrap; max-inline-size: 100%; gap: 2px; padding: 2px; border: var(--ds-border-control) solid var(--ds-edge); border-radius: min(var(--ds-radius-control), calc(var(--ds-control-height) / 2)); background: var(--ds-control); }
+.ds-seg > button { flex: 1 1 auto; min-block-size: max(32px, calc(var(--ds-control-height) - 8px)); padding-block: var(--ds-space-xs); padding-inline: var(--ds-space-m); border: 0; border-radius: var(--ds-radius-control); background: none; color: var(--ds-text); font: var(--ds-text-label); cursor: pointer; }
+.ds-seg > button[aria-pressed="true"] { background: var(--ds-selected); color: var(--ds-on-selected); }
+@media (pointer: coarse) { .ds-seg > button { min-block-size: 44px; } }
+
+/* ---------- Switch: <button role="switch" aria-checked> ---------- */
+.ds-switch { display: inline-flex; align-items: center; gap: var(--ds-space-s); min-block-size: max(32px, var(--ds-control-height)); padding: 0; border: 0; background: none; color: var(--ds-text); font: var(--ds-text-label); cursor: pointer; }
+.ds-switch__track { position: relative; box-sizing: border-box; flex: none; inline-size: 48px; block-size: 28px; border: 2px solid var(--ds-edge); border-radius: 14px; background: var(--ds-control); transition: background-color var(--ds-duration); }
+.ds-switch__track::after { content: ""; position: absolute; inset-block-start: 4px; inset-inline-start: 4px; inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--ds-text); transition: inset-inline-start var(--ds-duration) var(--ds-ease); }
+.ds-switch[aria-checked="true"] .ds-switch__track { background: var(--ds-selected); }
+.ds-switch[aria-checked="true"] .ds-switch__track::after { inset-inline-start: 24px; background: var(--ds-on-selected); }
+
+/* ---------- Card, tag, progress ---------- */
+.ds-card { box-sizing: border-box; padding: var(--ds-space-l); border: var(--ds-border-surface) solid var(--ds-line); border-radius: var(--ds-radius-surface); background: var(--ds-card); color: var(--ds-text); box-shadow: var(--ds-shadow-surface); }
+.ds-tag { display: inline-block; inline-size: fit-content; padding-block: var(--ds-space-xs); padding-inline: 12px; border-radius: var(--ds-radius-control); background: var(--ds-tag); color: var(--ds-on-tag); font: var(--ds-text-label); }
+.ds-progress { display: block; inline-size: 100%; block-size: 10px; overflow: hidden; border-radius: 5px; background: var(--ds-track); }
+.ds-progress > span { display: block; inline-size: var(--ds-value, 0%); block-size: 100%; border-radius: inherit; background: var(--ds-fill); transition: inline-size var(--ds-duration-slow) var(--ds-ease); }
+
+/* ---------- Field ---------- */
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.ds-label { font: var(--ds-text-label); }
+.ds-input { box-sizing: border-box; inline-size: 100%; min-block-size: max(44px, var(--ds-control-height)); padding-block: var(--ds-space-s); padding-inline: 12px; border: var(--ds-border-control) solid var(--ds-edge); border-radius: var(--ds-radius-field); background: var(--ds-control); color: var(--ds-text); font: var(--ds-text-body); }
+.ds-input::placeholder { color: var(--ds-text-soft); opacity: 1; }
+.ds-input[aria-invalid="true"] { border-color: var(--ds-wrong); }
+.ds-input[aria-invalid="true"] ~ .ds-caption { color: var(--ds-wrong); }
+
+/* ---------- Dialog: <dialog> opened with showModal() ---------- */
+.ds-dialog { box-sizing: border-box; inline-size: min(520px, calc(100vw - 2 * var(--ds-space-m))); max-block-size: calc(100dvh - 2 * var(--ds-space-m)); padding: var(--ds-space-l); overflow: auto; border: var(--ds-border-surface) solid var(--ds-line); border-radius: var(--ds-radius-dialog); background: linear-gradient(var(--ds-card), var(--ds-card)), var(--ds-ground); color: var(--ds-text); box-shadow: var(--ds-shadow-dialog); }
+.ds-dialog::backdrop { background: var(--ds-scrim); }
+.ds-dialog[open] { animation: ds-arrive var(--ds-duration-slow) var(--ds-ease); }
+@keyframes ds-arrive { from { opacity: 0; translate: 0 12px; } }
+
+/* ---------- App bar ---------- */
+.ds-bar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-s) var(--ds-space-m); padding-block: var(--ds-space-s); padding-inline: var(--ds-space-l); border-block-end: 2px solid var(--ds-line); background: var(--ds-shell); color: var(--ds-text); }
+.ds-bar__brand { margin-inline-end: auto; color: inherit; font: var(--ds-text-title); text-decoration: none; }
+.ds-nav { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); }
+.ds-nav a { display: inline-flex; align-items: center; min-block-size: max(32px, calc(var(--ds-control-height) - 8px)); padding-inline: 12px; border-radius: var(--ds-radius-control); color: var(--ds-text); font: var(--ds-text-label); text-decoration: none; }
+.ds-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ds-nav a[aria-current]:not([aria-current="false"]) { background: var(--ds-selected); color: var(--ds-on-selected); }
+
+/* ---------- Accessibility ---------- */
+.ds-sr-only { position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.ds-skip { position: absolute; inset-inline-start: var(--ds-space-m); inset-block-start: -100px; z-index: 400; padding-block: var(--ds-space-s); padding-inline: var(--ds-space-m); border-radius: var(--ds-radius-control); background: var(--ds-text); color: var(--ds-ground); font: var(--ds-text-label); }
+.ds-skip:focus { inset-block-start: var(--ds-space-s); }
+[dir="rtl"] .ds-points { scale: -1 1; }
+@media (prefers-reduced-motion: reduce) { [class^="ds-"], [class*=" ds-"], [class*="ds-"]::after { animation: none !important; transition: none !important; } }
+html.motion-paused :is([class^="ds-"], [class*=" ds-"]), html.motion-paused [class*="ds-"]::after { animation: none !important; transition: none !important; }

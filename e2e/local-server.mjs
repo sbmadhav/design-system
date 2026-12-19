@@ -14,7 +14,7 @@ const LIVE = 'https://sbmadhav.com';
 const PREFIX = '/design-system/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.py': 'text/x-python', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 // Repo-only paths that GitHub Pages does not publish (see _config.yml exclude)
-const BLOCKED = /^\/(e2e|docs|tests|node_modules|__pycache__|\.git|\.github|\.githooks)(\/|$)|^\/(CLAUDE|README|CONTRIBUTING|SECURITY|LICENSE-CONTENT)\.md$|^\/(LICENSE|build\.py|_config\.yml|\.gitignore)$|^\/kalvettu\/(build\.py|README\.md)$/;
+const BLOCKED = /^\/(e2e|docs|tests|node_modules|__pycache__|\.git|\.github|\.githooks)(\/|$)|^\/(CLAUDE|README|CONTRIBUTING|SECURITY|LICENSE-CONTENT)\.md$|^\/(LICENSE|build\.py|_config\.yml|\.gitignore)$|^\/(kalvettu|core)\/(build\.py|README\.md)$/;
 
 async function proxy(req, res) {
   const r = await fetch(LIVE + req.url, { redirect: 'manual' });

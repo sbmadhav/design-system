@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ds-theme="harbor">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headless core and themes</title>
+<meta name="description" content="The design system without a look: structure, states and accessibility, with Harbor, Kalvettu and Call Santa as themes.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="themes/harbor.css">
+<link rel="stylesheet" href="themes/kalvettu.css">
+<link rel="stylesheet" href="themes/santa.css">
+<style>
+  .ref-demo { padding: var(--ds-space-l); border: 1px dashed var(--ds-edge); border-radius: var(--ds-radius-surface); }
+  .ref-demo > :is(.ds-card, .ds-bar, .ds-field) { flex: 1 1 260px; }
+  .ref-panel { box-sizing: border-box; padding: var(--ds-space-l); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-surface); background: var(--ds-page); }
+  .ref-list { display: flex; flex-direction: column; gap: var(--ds-space-s); margin: 0; padding: 0; list-style: none; }
+  .ref-body p { margin: 0; }
+  .ref-body code { font-family: ui-monospace, monospace; font-size: .875em; overflow-wrap: anywhere; }
+  .ref-body pre { margin: var(--ds-space-s) 0 0; padding: var(--ds-space-m); overflow-x: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-field); background: var(--ds-control); color: var(--ds-text); direction: ltr; text-align: start; }
+  .ref-body summary { inline-size: fit-content; min-block-size: 24px; cursor: pointer; }
+  .ref-table { overflow-x: auto; }
+  .ref-table table { border-collapse: collapse; inline-size: 100%; font: var(--ds-text-caption); }
+  .ref-table :is(th, td) { padding: var(--ds-space-s); border-block-end: 1px solid var(--ds-line); text-align: start; vertical-align: top; }
+  .ref-guide > :is(p, ul, ol) { max-inline-size: var(--ds-measure); }
+  .ref-guide > :is(ul, ol) { margin: 0; padding-inline-start: var(--ds-space-l); }
+  .ref-guide > h2 { margin-block-start: var(--ds-space-l); }
+</style>
+</head>
+<body class="ds-root ds-page ref-body">
+<a class="ds-skip" href="#main">Skip to content</a>
+<header class="ds-bar">
+<a class="ds-bar__brand" href="/design-system/">Design system</a>
+<div class="ds-seg" role="group" aria-label="Theme" data-ds-choice data-set="theme"><button type="button" value="harbor" data-words="light dark" aria-pressed="true">Harbor</button><button type="button" value="kalvettu" data-words="day night" aria-pressed="false">Kalvettu</button><button type="button" value="santa" data-words="night" aria-pressed="false">Call Santa</button></div>
+<div class="ds-seg" role="group" aria-label="Reading direction" data-ds-choice data-set="dir"><button type="button" value="ltr" aria-pressed="true">Left to right</button><button type="button" value="rtl" aria-pressed="false">Right to left</button></div>
+<button class="ds-btn" type="button" data-ds-scheme="light dark">Light or dark</button>
+</header>
+<main id="main" tabindex="-1">
+<section class="ds-section"><div class="ds-wrap ds-stack">
+<span class="ds-tag">Version 1.0.0</span>
+<h1 class="ds-display">Headless core and themes</h1>
+<p class="ds-lede">The design system without a look. The core holds what every page needs whatever it looks like: structure, states, keyboard and screen reader support, touch sizes, right-to-left mirroring and a little behaviour. It has no colours, fonts, corners or shadows of its own. A theme supplies those.</p>
+<p class="ds-lede">Three themes ship. <strong>Harbor</strong> is the look of sbmadhav.com, <strong>Kalvettu</strong> of Thirukkural for kids of all ages, and <strong>Call Santa</strong> of the phone line to the North Pole. The markup is the same under all three, and under none: without a theme a page uses the reader's system colours and fonts.</p>
+<nav class="ds-nav" aria-label="Sections"><a href="#themes">Themes</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#contract">Contract</a><a href="#guide">Guide</a></nav>
+</div></section>
+<section class="ds-section" id="themes"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">One markup, every theme</h2>
+<p class="ds-lede">These panels differ in two attributes, the theme and the scheme. Nothing else.</p>
+<div class="ds-grid" style="--ds-column: 420px">
+<div class="ref-panel ds-root ds-stack" data-ds-theme="harbor" data-theme="light" id="panel-harbor-light">
+<div class="ds-stack" style="--ds-gap: var(--ds-space-s)"><span class="ds-tag">Harbor: Daybreak</span><h3 class="ds-heading">Every raindrop is a gift</h3><p class="ds-caption">The same markup in every panel.</p></div>
+<div class="ds-row"><button class="ds-btn ds-btn--primary" type="button">Begin</button><button class="ds-btn" type="button">Not now</button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button></div>
+<article class="ds-card ds-stack"><h4 class="ds-title">Rain on the porch</h4><p class="ds-caption">She saw <mark class="ds-mark">the buds pop open</mark>.</p>
+<div class="ds-progress" role="progressbar" aria-label="Progress, Harbor Daybreak" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div>
+<div class="ref-panel ds-root ds-stack" data-ds-theme="harbor" data-theme="dark" id="panel-harbor-dark">
+<div class="ds-stack" style="--ds-gap: var(--ds-space-s)"><span class="ds-tag">Harbor: Deep Space</span><h3 class="ds-heading">Every raindrop is a gift</h3><p class="ds-caption">The same markup in every panel.</p></div>
+<div class="ds-row"><button class="ds-btn ds-btn--primary" type="button">Begin</button><button class="ds-btn" type="button">Not now</button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button></div>
+<article class="ds-card ds-stack"><h4 class="ds-title">Rain on the porch</h4><p class="ds-caption">She saw <mark class="ds-mark">the buds pop open</mark>.</p>
+<div class="ds-progress" role="progressbar" aria-label="Progress, Harbor Deep Space" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div>
+<div class="ref-panel ds-root ds-stack" data-ds-theme="kalvettu" data-theme="day" id="panel-kalvettu-light">
+<div class="ds-stack" style="--ds-gap: var(--ds-space-s)"><span class="ds-tag">Kalvettu: Day</span><h3 class="ds-heading">Every raindrop is a gift</h3><p class="ds-caption">The same markup in every panel.</p></div>
+<div class="ds-row"><button class="ds-btn ds-btn--primary" type="button">Begin</button><button class="ds-btn" type="button">Not now</button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button></div>
+<article class="ds-card ds-stack"><h4 class="ds-title">Rain on the porch</h4><p class="ds-caption">She saw <mark class="ds-mark">the buds pop open</mark>.</p>
+<div class="ds-progress" role="progressbar" aria-label="Progress, Kalvettu Day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div>
+<div class="ref-panel ds-root ds-stack" data-ds-theme="kalvettu" data-theme="night" id="panel-kalvettu-dark">
+<div class="ds-stack" style="--ds-gap: var(--ds-space-s)"><span class="ds-tag">Kalvettu: Night</span><h3 class="ds-heading">Every raindrop is a gift</h3><p class="ds-caption">The same markup in every panel.</p></div>
+<div class="ds-row"><button class="ds-btn ds-btn--primary" type="button">Begin</button><button class="ds-btn" type="button">Not now</button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button></div>
+<article class="ds-card ds-stack"><h4 class="ds-title">Rain on the porch</h4><p class="ds-caption">She saw <mark class="ds-mark">the buds pop open</mark>.</p>
+<div class="ds-progress" role="progressbar" aria-label="Progress, Kalvettu Night" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div>
+<div class="ref-panel ds-root ds-stack" data-ds-theme="santa" data-theme="night" id="panel-santa-dark">
+<div class="ds-stack" style="--ds-gap: var(--ds-space-s)"><span class="ds-tag">Call Santa: Night</span><h3 class="ds-heading">Every raindrop is a gift</h3><p class="ds-caption">The same markup in every panel.</p></div>
+<div class="ds-row"><button class="ds-btn ds-btn--primary" type="button">Begin</button><button class="ds-btn" type="button">Not now</button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button></div>
+<article class="ds-card ds-stack"><h4 class="ds-title">Rain on the porch</h4><p class="ds-caption">She saw <mark class="ds-mark">the buds pop open</mark>.</p>
+<div class="ds-progress" role="progressbar" aria-label="Progress, Call Santa Night" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div>
+</div></div></section>
+<section class="ds-section" id="components"><div class="ds-wrap ds-stack ds-stack--wide">
+<div class="ds-stack"><h2 class="ds-heading">Components</h2><p class="ds-lede">Live in the theme picked at the top of this page.</p></div>
+<section class="ds-stack"><h3 class="ds-title">Button</h3><div class="ref-demo ds-row">
+<button class="ds-btn ds-btn--primary" type="button">Begin<svg class="ds-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="ds-btn" type="button">Not now</button>
+<button class="ds-btn ds-btn--quiet" type="button">Why we ask</button>
+<button class="ds-icon-btn" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<button class="ds-btn" type="button" disabled>Not ready</button>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Button"><code>&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot;&gt;Begin&lt;svg class=&quot;ds-points&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot;&gt;Not now&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--quiet&quot; type=&quot;button&quot;&gt;Why we ask&lt;/button&gt;
+&lt;button class=&quot;ds-icon-btn&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 6l12 12M18 6 6 18&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot; disabled&gt;Not ready&lt;/button&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Chip and tag</h3><div class="ref-demo ds-row">
+<span class="ds-tag">Section label</span>
+<button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button>
+<button class="ds-chip" type="button" data-ds-toggle aria-pressed="false">Games</button>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Chip and tag"><code>&lt;span class=&quot;ds-tag&quot;&gt;Section label&lt;/span&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; data-ds-toggle aria-pressed=&quot;true&quot;&gt;Stories&lt;/button&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; data-ds-toggle aria-pressed=&quot;false&quot;&gt;Games&lt;/button&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Segmented control</h3><div class="ref-demo ds-row">
+<div class="ds-seg" role="group" aria-label="Period" data-ds-choice>
+<button type="button" value="day" aria-pressed="true">Today</button>
+<button type="button" value="week" aria-pressed="false">This week</button>
+</div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Segmented control"><code>&lt;div class=&quot;ds-seg&quot; role=&quot;group&quot; aria-label=&quot;Period&quot; data-ds-choice&gt;
+&lt;button type=&quot;button&quot; value=&quot;day&quot; aria-pressed=&quot;true&quot;&gt;Today&lt;/button&gt;
+&lt;button type=&quot;button&quot; value=&quot;week&quot; aria-pressed=&quot;false&quot;&gt;This week&lt;/button&gt;
+&lt;/div&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Switch</h3><div class="ref-demo ds-row">
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Switch"><code>&lt;button class=&quot;ds-switch&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; data-ds-toggle&gt;Sound&lt;span class=&quot;ds-switch__track&quot;&gt;&lt;/span&gt;&lt;/button&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Field</h3><div class="ref-demo ds-row">
+<div class="ds-field"><label class="ds-label" for="nick">Nickname</label>
+<input class="ds-input" id="nick" placeholder="Swift Otter" aria-describedby="nick-hint">
+<span class="ds-caption" id="nick-hint">Only you see this name.</span></div>
+<div class="ds-field"><label class="ds-label" for="age">Age</label>
+<input class="ds-input" id="age" value="two hundred" aria-invalid="true" aria-describedby="age-hint">
+<span class="ds-caption" id="age-hint">Write your age as a number.</span></div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Field"><code>&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;nick&quot;&gt;Nickname&lt;/label&gt;
+&lt;input class=&quot;ds-input&quot; id=&quot;nick&quot; placeholder=&quot;Swift Otter&quot; aria-describedby=&quot;nick-hint&quot;&gt;
+&lt;span class=&quot;ds-caption&quot; id=&quot;nick-hint&quot;&gt;Only you see this name.&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;age&quot;&gt;Age&lt;/label&gt;
+&lt;input class=&quot;ds-input&quot; id=&quot;age&quot; value=&quot;two hundred&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;age-hint&quot;&gt;
+&lt;span class=&quot;ds-caption&quot; id=&quot;age-hint&quot;&gt;Write your age as a number.&lt;/span&gt;&lt;/div&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Card, highlight and progress</h3><div class="ref-demo ds-row">
+<article class="ds-card ds-stack"><h4 class="ds-title">Rain on the porch</h4>
+<p class="ds-caption">Right before her eyes, <mark class="ds-mark">the buds popped open</mark>.</p>
+<div class="ds-progress" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<a class="ds-link" href="#components">Read the story</a></article>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Card, highlight and progress"><code>&lt;article class=&quot;ds-card ds-stack&quot;&gt;&lt;h4 class=&quot;ds-title&quot;&gt;Rain on the porch&lt;/h4&gt;
+&lt;p class=&quot;ds-caption&quot;&gt;Right before her eyes, &lt;mark class=&quot;ds-mark&quot;&gt;the buds popped open&lt;/mark&gt;.&lt;/p&gt;
+&lt;div class=&quot;ds-progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Story progress&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;60&quot;&gt;&lt;span style=&quot;--ds-value: 60%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;a class=&quot;ds-link&quot; href=&quot;#components&quot;&gt;Read the story&lt;/a&gt;&lt;/article&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Dialog</h3><div class="ref-demo ds-row">
+<button class="ds-btn" type="button" data-ds-open="hello">Open a dialog</button>
+<dialog class="ds-dialog" id="hello" aria-labelledby="hello-title"><div class="ds-stack">
+<h4 class="ds-heading" id="hello-title">Start again?</h4>
+<p class="ds-caption">Your place in the story is kept.</p>
+<div class="ds-row"><button class="ds-btn ds-btn--primary" type="button" data-ds-close>Start again</button><button class="ds-btn" type="button" data-ds-close>Keep going</button></div>
+</div></dialog>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Dialog"><code>&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot; data-ds-open=&quot;hello&quot;&gt;Open a dialog&lt;/button&gt;
+&lt;dialog class=&quot;ds-dialog&quot; id=&quot;hello&quot; aria-labelledby=&quot;hello-title&quot;&gt;&lt;div class=&quot;ds-stack&quot;&gt;
+&lt;h4 class=&quot;ds-heading&quot; id=&quot;hello-title&quot;&gt;Start again?&lt;/h4&gt;
+&lt;p class=&quot;ds-caption&quot;&gt;Your place in the story is kept.&lt;/p&gt;
+&lt;div class=&quot;ds-row&quot;&gt;&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot; data-ds-close&gt;Start again&lt;/button&gt;&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot; data-ds-close&gt;Keep going&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/dialog&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">App bar</h3><div class="ref-demo ds-row">
+<div class="ds-bar"><span class="ds-bar__brand">Site name</span>
+<nav class="ds-nav" aria-label="Example"><a href="#components" aria-current="page">Read</a><a href="#components">Listen</a></nav>
+<button class="ds-btn" type="button">Library</button></div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: App bar"><code>&lt;div class=&quot;ds-bar&quot;&gt;&lt;span class=&quot;ds-bar__brand&quot;&gt;Site name&lt;/span&gt;
+&lt;nav class=&quot;ds-nav&quot; aria-label=&quot;Example&quot;&gt;&lt;a href=&quot;#components&quot; aria-current=&quot;page&quot;&gt;Read&lt;/a&gt;&lt;a href=&quot;#components&quot;&gt;Listen&lt;/a&gt;&lt;/nav&gt;
+&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot;&gt;Library&lt;/button&gt;&lt;/div&gt;</code></pre></details></section>
+</div></section>
+<section class="ds-section" id="patterns"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">Themes and their patterns</h2>
+<p class="ds-lede">A pattern belongs to one theme. It carries that theme's story, so it does not change with the theme.</p>
+<div class="ds-grid" style="--ds-column: 420px"><article class="ds-card ds-stack" id="theme-harbor"><h3 class="ds-heading">Harbor</h3><p>The look of sbmadhav.com: cool slate, coral, teal and amber, chunky edges and a solid ledge under every control.</p><p class="ds-caption">Schemes: Daybreak and Deep Space</p><h4 class="ds-title">Patterns</h4><ul class="ref-list"><li><a class="ds-link" href="/design-system/#guide">Shared header</a> <code>md-header</code><p class="ds-caption">Bolt&#x27;s head, section links, Explore, the sun or moon button and the Music pill</p></li><li><a class="ds-link" href="/design-system/#guide">Kid mode</a> <code>pro, kid</code><p class="ds-caption">Every line of copy written twice, swapped by one switch</p></li><li><a class="ds-link" href="/design-system/#guide">Bolt and the bubble</a> <code>md-bolt, md-bubble</code><p class="ds-caption">The mascot and his speech bubble</p></li><li><a class="ds-link" href="/design-system/#components">Raised tile</a> <code>md-tile</code><p class="ds-caption">A card-sized control: grades, games, belts</p></li><li><a class="ds-link" href="/design-system/#categories">Category colours</a> <code>cat-*</code><p class="ds-caption">Six hues for things that must be told apart</p></li></ul><a class="ds-btn" href="/design-system/">Harbor reference</a></article><article class="ds-card ds-stack" id="theme-kalvettu"><h3 class="ds-heading">Kalvettu</h3><p>Stone inscription, for Thirukkural for kids of all ages: palm leaf, granite, bronze and lamplight, in 48 languages.</p><p class="ds-caption">Schemes: Day and Night</p><h4 class="ds-title">Patterns</h4><ul class="ref-list"><li><a class="ds-link" href="/design-system/kalvettu/#kit-garland">Garland</a> <code>kv-garland, kv-bead</code><p class="ds-caption">Ten beads on a cord are one chapter</p></li><li><a class="ds-link" href="/design-system/kalvettu/#kit-words">Leaf and word tiles</a> <code>kv-leaf, kv-word</code><p class="ds-caption">The kural as words on two palm-leaf strips</p></li><li><a class="ds-link" href="/design-system/kalvettu/#kit-slab">Slab and plinth</a> <code>kv-slab, kv-plinth</code><p class="ds-caption">A kural as an inscription on granite</p></li><li><a class="ds-link" href="/design-system/kalvettu/#kit-player">Player</a> <code>kv-player</code><p class="ds-caption">One play button and a track in parts</p></li><li><a class="ds-link" href="/design-system/kalvettu/#shape-and-motif">The ground</a> <code>kv-ground, kv-kolam, kv-float, kv-sketch</code><p class="ds-caption">Leaf grain, a kolam, floating jasmine and sketches</p></li></ul><a class="ds-btn" href="/design-system/kalvettu/">Kalvettu reference</a></article><article class="ds-card ds-stack" id="theme-santa"><h3 class="ds-heading">Call Santa</h3><p>A phone line to the North Pole: a pine-dark snowy night, cream cards with dark ink, and red pill buttons on a hard shadow.</p><p class="ds-caption">Schemes: Night</p><h4 class="ds-title">Patterns</h4><ul class="ref-list"><li><strong>String of lights</strong> <code>lights</code><p class="ds-caption">Bulbs that hang from the app bar and twinkle</p></li><li><strong>Snowfall</strong> <code>sky, snowfall</code><p class="ds-caption">Still stars and two slow layers of snow</p></li><li><strong>The three voices</strong> <code>cast</code><p class="ds-caption">Pip the elf, Santa and Mrs. Claus, side by side</p></li><li><strong>Golden ticket</strong> <code>hero-code</code><p class="ds-caption">The six-digit code a family reads out on the call</p></li><li><strong>Set-up beads</strong> <code>steps</code><p class="ds-caption">Numbered beads on a line, gold for where you are</p></li></ul><a class="ds-btn" href="https://callfromnorthpole.live/">See it live</a></article></div>
+</div></section>
+<section class="ds-section" id="contract"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">The contract</h2>
+<p class="ds-lede">Every role a theme fills, and the token each theme fills it with.</p>
+<h3 class="ds-title">Grounds</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: Grounds"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-page</code></td><td>Page background, as the CSS background shorthand (pattern or gradient, then the ground colour)</td><td><code>{page}</code></td><td><code>repeating-linear-gradient(0deg, color-mix(in srgb, {venkalam} 5%, transparent) 0 1px, transparent 1px 7px), {olai}</code></td><td><code>radial-gradient(120% 70% at 50% 0%, {dusk} 0%, {night} 52%, {deep} 100%), {night}</code></td></tr><tr><td><code>--ds-ground</code></td><td>The colour text on the page sits on</td><td><code>{bg}</code></td><td><code>{olai}</code></td><td><code>{night}</code></td></tr><tr><td><code>--ds-card</code></td><td>Background of a card or dialog</td><td><code>{card}</code></td><td><code>{sangu}</code></td><td><code>{cream}</code></td></tr><tr><td><code>--ds-shell</code></td><td>Background of the app bar</td><td><code>{bg}</code></td><td><code>{karungal}</code></td><td><code>{deep}</code></td></tr><tr><td><code>--ds-scrim</code></td><td>Behind an open dialog</td><td><code>{scrim}</code></td><td><code>color-mix(in srgb, {karungal} 70%, transparent)</code></td><td><code>{scrim}</code></td></tr></tbody></table></div>
+<h3 class="ds-title">On the page, in a card, in the app bar</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: On the page, in a card, in the app bar"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-text</code></td><td>Text and icons</td><td><code>{ink}</code></td><td><code>{mai}</code><br>shell: <code>{on-karungal}</code></td><td><code>{snow}</code><br>card: <code>{ink}</code></td></tr><tr><td><code>--ds-text-soft</code></td><td>Secondary text</td><td><code>{ink-muted}</code></td><td><code>{mai-soft}</code><br>shell: <code>{on-karungal-soft}</code></td><td><code>{muted-on-dark}</code><br>card: <code>{muted}</code></td></tr><tr><td><code>--ds-line</code></td><td>Decorative hairlines</td><td><code>{line}</code></td><td><code>{line}</code><br>shell: <code>{manjal}</code></td><td><code>{snow-line}</code><br>card: <code>{line}</code></td></tr><tr><td><code>--ds-control</code></td><td>Fill of buttons, chips and fields</td><td><code>{card}</code></td><td><code>{sangu}</code><br>shell: <code>{karungal-raised}</code></td><td><code>{deep-veil}</code><br>card: <code>{white}</code></td></tr><tr><td><code>--ds-edge</code></td><td>The border of a control</td><td><code>{edge}</code></td><td><code>{mai}</code><br>shell: <code>{karungal-line}</code></td><td><code>{snow-edge}</code><br>card: <code>{pine}</code></td></tr><tr><td><code>--ds-link</code></td><td>Links</td><td><code>{teal-strong}</code></td><td><code>{kaavi}</code><br>shell: <code>{on-karungal}</code></td><td><code>{mint}</code><br>card: <code>{link}</code></td></tr><tr><td><code>--ds-wrong</code></td><td>The edge and words of an error</td><td><code>{coral-strong}</code></td><td><code>{kaavi}</code><br>shell: <code>{manjal}</code></td><td><code>{blush}</code><br>card: <code>{berry}</code></td></tr><tr><td><code>--ds-focus</code></td><td>Focus ring</td><td><code>{focus}</code></td><td><code>{kaavi}</code><br>shell: <code>{manjal}</code></td><td><code>{gold}</code><br>card: <code>{lake}</code></td></tr><tr><td><code>--ds-selected</code></td><td>Fill of a pressed, checked or current control</td><td><code>{ink}</code></td><td><code>{manjal}</code></td><td><code>{snow}</code><br>card: <code>{pine}</code></td></tr><tr><td><code>--ds-on-selected</code></td><td>Text on selected</td><td><code>{bg}</code></td><td><code>{on-manjal}</code></td><td><code>{ink}</code><br>card: <code>{white}</code></td></tr><tr><td><code>--ds-hover</code></td><td>Fill of a chip under the pointer</td><td><code>{sun}</code></td><td><code>{manjal-wash}</code></td><td><code>{pine-mid}</code><br>card: <code>{pine-soft}</code></td></tr><tr><td><code>--ds-on-hover</code></td><td>Text on hover</td><td><code>{on-accent}</code></td><td><code>{mai}</code></td><td><code>{snow}</code><br>card: <code>{pine}</code></td></tr><tr><td><code>--ds-fill</code></td><td>The filled part of a progress bar</td><td><code>{teal-strong}</code></td><td><code>{patina}</code><br>shell: <code>{manjal}</code></td><td><code>{mint}</code><br>card: <code>{green}</code></td></tr><tr><td><code>--ds-track</code></td><td>The empty part of a progress bar</td><td><code>{line}</code></td><td><code>{line}</code><br>shell: <code>{karungal-raised}</code></td><td><code>{bead}</code><br>card: <code>{line}</code></td></tr><tr><td><code>--ds-scheme</code></td><td>Light or dark browser controls. Filled in from the scheme; a theme sets it only where a card or the app bar differs (optional)</td><td>default</td><td>default</td><td>card: <code>light</code></td></tr></tbody></table></div>
+<h3 class="ds-title">Meaning</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: Meaning"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-primary</code></td><td>Fill of the one main action</td><td><code>{primary-bg}</code></td><td><code>{manjal}</code></td><td><code>{red}</code></td></tr><tr><td><code>--ds-on-primary</code></td><td>Text on primary</td><td><code>{on-accent}</code></td><td><code>{on-manjal}</code></td><td><code>{white}</code></td></tr><tr><td><code>--ds-primary-edge</code></td><td>Border of the main action</td><td><code>{primary-border}</code></td><td><code>{mai}</code></td><td><code>{red}</code></td></tr><tr><td><code>--ds-tag</code></td><td>Fill of a section label</td><td><code>{sun}</code></td><td><code>{manjal-wash}</code></td><td><code>{gold}</code></td></tr><tr><td><code>--ds-on-tag</code></td><td>Text on a tag</td><td><code>{on-accent}</code></td><td><code>{mai}</code></td><td><code>{ink}</code></td></tr><tr><td><code>--ds-mark</code></td><td>Highlighted words</td><td><code>{sun}</code></td><td><code>{manjal-wash}</code></td><td><code>{gold}</code></td></tr><tr><td><code>--ds-on-mark</code></td><td>Text on a highlight</td><td><code>{on-accent}</code></td><td><code>{mai}</code></td><td><code>{ink}</code></td></tr></tbody></table></div>
+<h3 class="ds-title">Shape and depth</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: Shape and depth"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-radius-control</code></td><td>Buttons, chips, switches</td><td><code>{radius-pill}</code></td><td><code>{radius-bead}</code></td><td><code>999px</code></td></tr><tr><td><code>--ds-radius-field</code></td><td>Text inputs</td><td><code>{radius-sm}</code></td><td><code>{radius-tile}</code></td><td><code>14px</code></td></tr><tr><td><code>--ds-radius-surface</code></td><td>Cards</td><td><code>{radius-lg}</code></td><td><code>{radius-card}</code></td><td><code>24px</code></td></tr><tr><td><code>--ds-radius-dialog</code></td><td>Dialogs</td><td><code>{radius-xl}</code></td><td><code>{radius-card}</code></td><td><code>24px</code></td></tr><tr><td><code>--ds-border-control</code></td><td>Border width of controls (optional)</td><td>default</td><td>default</td><td>default</td></tr><tr><td><code>--ds-border-surface</code></td><td>Border width of cards (optional)</td><td>default</td><td>default</td><td><code>0px</code></td></tr><tr><td><code>--ds-shadow-control</code></td><td>Depth of a control at rest (optional)</td><td><code>{shadow-ledge}</code></td><td>default</td><td>default</td></tr><tr><td><code>--ds-shadow-control-hover</code></td><td>Depth of a control under the pointer (optional)</td><td><code>{shadow-ledge-hover}</code></td><td>default</td><td>default</td></tr><tr><td><code>--ds-shadow-control-press</code></td><td>Depth of a control while pressed (optional)</td><td><code>{shadow-ledge-press}</code></td><td>default</td><td>default</td></tr><tr><td><code>--ds-shadow-primary</code></td><td>Depth of the main action at rest (optional)</td><td>default</td><td>default</td><td><code>0 4px 0 {red-deep}</code></td></tr><tr><td><code>--ds-shadow-primary-hover</code></td><td>Depth of the main action under the pointer (optional)</td><td>default</td><td>default</td><td><code>0 4px 0 {red-deep}</code></td></tr><tr><td><code>--ds-shadow-primary-press</code></td><td>Depth of the main action while pressed (optional)</td><td>default</td><td>default</td><td><code>0 1px 0 {red-deep}</code></td></tr><tr><td><code>--ds-lift-hover</code></td><td>How far a control moves under the pointer (CSS translate) (optional)</td><td><code>0 -2px</code></td><td>default</td><td>default</td></tr><tr><td><code>--ds-lift-press</code></td><td>How far a control moves while pressed (CSS translate) (optional)</td><td><code>0 2px</code></td><td>default</td><td><code>0 3px</code></td></tr><tr><td><code>--ds-shadow-surface</code></td><td>Depth of a card (optional)</td><td><code>{shadow-card}</code></td><td>default</td><td><code>0 14px 34px {shade}</code></td></tr><tr><td><code>--ds-shadow-dialog</code></td><td>Depth of a dialog (optional)</td><td><code>{shadow-modal}</code></td><td><code>{lift}</code></td><td><code>0 14px 34px {shade}</code></td></tr></tbody></table></div>
+<h3 class="ds-title">Type</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: Type"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-text-display</code></td><td>Page title, as the CSS font shorthand</td><td><code>{text-display-l}</code></td><td><code>{text-display-l}</code></td><td><code>700 clamp(2.3rem, 6.2vw, 3.7rem)/1.04 {head}</code></td></tr><tr><td><code>--ds-text-heading</code></td><td>Section heading</td><td><code>{text-heading}</code></td><td><code>{text-display-m}</code></td><td><code>700 clamp(1.6rem, 4.5vw, 2.2rem)/1.15 {head}</code></td></tr><tr><td><code>--ds-text-title</code></td><td>Card and dialog title</td><td><code>{text-card-title}</code></td><td><code>{text-title}</code></td><td><code>600 1.35rem/1.15 {head}</code></td></tr><tr><td><code>--ds-text-lede</code></td><td>Opening paragraph</td><td><code>{text-lede}</code></td><td><code>{text-body-l}</code></td><td><code>400 1.15rem/1.6 {body}</code></td></tr><tr><td><code>--ds-text-body</code></td><td>Body text</td><td><code>{text-body}</code></td><td><code>{text-body}</code></td><td><code>400 17px/1.6 {body}</code></td></tr><tr><td><code>--ds-text-label</code></td><td>Buttons, chips, labels</td><td><code>{text-label}</code></td><td><code>{text-label}</code></td><td><code>600 1.05rem/1.2 {head}</code></td></tr><tr><td><code>--ds-text-caption</code></td><td>Hints and notes</td><td><code>{text-small}</code></td><td><code>{text-caption}</code></td><td><code>400 .95rem/1.5 {body}</code></td></tr><tr><td><code>--ds-tracking-heading</code></td><td>Letter spacing of display and heading text (optional)</td><td><code>{tracking-heading}</code></td><td>default</td><td><code>-.01em</code></td></tr></tbody></table></div>
+<h3 class="ds-title">Space and size</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: Space and size"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-space-xs</code></td><td>Inside small controls</td><td><code>{space-1}</code></td><td><code>{space-1}</code></td><td><code>4px</code></td></tr><tr><td><code>--ds-space-s</code></td><td>Between related items</td><td><code>{space-2}</code></td><td><code>{space-2}</code></td><td><code>8px</code></td></tr><tr><td><code>--ds-space-m</code></td><td>Default gap</td><td><code>{space-4}</code></td><td><code>{space-4}</code></td><td><code>16px</code></td></tr><tr><td><code>--ds-space-l</code></td><td>Card padding, page gutter</td><td><code>{space-6}</code></td><td><code>{space-6}</code></td><td><code>24px</code></td></tr><tr><td><code>--ds-space-xl</code></td><td>Between groups</td><td><code>{space-9}</code></td><td><code>{space-12}</code></td><td><code>48px</code></td></tr><tr><td><code>--ds-space-section</code></td><td>Above and below a section</td><td><code>{space-section}</code></td><td><code>{space-16}</code></td><td><code>56px</code></td></tr><tr><td><code>--ds-control-height</code></td><td>Height of a control (touch screens never go under 44px) (optional)</td><td><code>{control-height}</code></td><td><code>48px</code></td><td><code>50px</code></td></tr><tr><td><code>--ds-content-max</code></td><td>Widest content (optional)</td><td><code>{content-max}</code></td><td><code>1040px</code></td><td><code>1040px</code></td></tr><tr><td><code>--ds-measure</code></td><td>Widest line of reading text (optional)</td><td><code>{measure-prose}</code></td><td>default</td><td><code>36em</code></td></tr></tbody></table></div>
+<h3 class="ds-title">Motion</h3><div class="ref-table" tabindex="0" role="region" aria-label="Roles: Motion"><table><thead><tr><th>Role</th><th>Use</th><th>Harbor</th><th>Kalvettu</th><th>Call Santa</th></tr></thead><tbody><tr><td><code>--ds-duration</code></td><td>Press, hover and state changes (optional)</td><td><code>{duration-fast}</code></td><td>default</td><td><code>.1s</code></td></tr><tr><td><code>--ds-duration-slow</code></td><td>A dialog arriving (optional)</td><td><code>{duration-slow}</code></td><td>default</td><td>default</td></tr><tr><td><code>--ds-ease</code></td><td>Easing of state changes (optional)</td><td><code>{ease-out}</code></td><td>default</td><td>default</td></tr></tbody></table></div>
+</div></section>
+<section class="ds-section" id="guide"><div class="ds-wrap ds-stack ref-guide">
+<h2 class="ds-heading">Use it</h2>
+<pre tabindex="0" role="region" aria-label="Code sample"><code class="language-html">&lt;html lang=&quot;en&quot; data-ds-theme=&quot;kalvettu&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/core/v/1.0.0/core.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/core/v/1.0.0/themes/kalvettu.css&quot;&gt;
+&lt;script src=&quot;/design-system/core/v/1.0.0/core.js&quot; defer&gt;&lt;/script&gt;
+&lt;body class=&quot;ds-root ds-page&quot;&gt;
+</code></pre>
+<ul>
+<li>Start from <a class="ds-link" href="template.html"><code>template.html</code></a>: a complete page that works in every theme.</li>
+<li>Pin a version. <code>/design-system/core/v/&lt;version&gt;/</code> never changes; the same files without <code>v/&lt;version&gt;/</code> are the latest.</li>
+<li><code>data-ds-theme</code> picks the theme. Put it on <code>&lt;html&gt;</code>, or on any block together with <code>class="ds-root"</code> to theme that block alone.</li>
+<li><code>data-theme</code> picks the scheme, on the same element. Harbor uses <code>light</code> and <code>dark</code> and follows the system setting until one is set. Kalvettu uses <code>day</code> and <code>night</code>, starts in <code>day</code>, and never follows the system setting. Call Santa is always night, so it needs no <code>data-theme</code>.</li>
+</ul>
+<h2 class="ds-heading">Three layers</h2>
+<div class="ref-table" tabindex="0" role="region" aria-label="Guide table 1"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it holds</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td>Structure, states, accessibility, behaviour. Classes start with <code>ds-</code>, variables with <code>--ds-</code>.</td>
+<td><code>core.css</code>, <code>core.js</code></td>
+</tr>
+<tr>
+<td>Theme</td>
+<td>One value for each role in the contract, in one or two schemes. Data only, no selectors.</td>
+<td><code>themes/&lt;name&gt;.css</code>, written from <code>themes/&lt;name&gt;.json</code></td>
+</tr>
+<tr>
+<td>Patterns</td>
+<td>What only one theme has: the shared header and Bolt in Harbor, the Garland and the Slab in Kalvettu, the string of lights in Call Santa.</td>
+<td>With the theme: <code>/design-system/components.css</code> (<code>md-</code>), <code>/design-system/kalvettu/components.css</code> (<code>kv-</code>), Call Santa's own site</td>
+</tr>
+</tbody>
+</table></div>
+<p>Build from the core first. Reach for a pattern only when the page belongs to that theme for good, because a pattern does not survive a change of theme. To use one from Harbor or Kalvettu, also load that theme's own <code>tokens.css</code> and <code>components.css</code>.</p>
+<h2 class="ds-heading">Behaviour</h2>
+<p>State lives in ARIA attributes, so what a screen reader hears and what the page shows cannot differ. <code>core.js</code> changes the attributes and the theme styles them.</p>
+<div class="ref-table" tabindex="0" role="region" aria-label="Guide table 2"><table>
+<thead>
+<tr>
+<th>Markup</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data-ds-toggle</code></td>
+<td>Flips the button's own <code>aria-checked</code> (with <code>role="switch"</code>) or <code>aria-pressed</code></td>
+</tr>
+<tr>
+<td><code>data-ds-choice</code></td>
+<td>On a group: pressing one button releases the others</td>
+</tr>
+<tr>
+<td><code>data-ds-open="&lt;id&gt;"</code>, <code>data-ds-close</code></td>
+<td>Opens and closes a <code>&lt;dialog&gt;</code></td>
+</tr>
+<tr>
+<td><code>data-ds-scheme="light dark"</code></td>
+<td>Switches the page's scheme. List the theme's own words, light first</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each change sends a <code>ds:change</code> or <code>ds:scheme</code> event. Nothing is saved: remembering a choice is the page's job.</p>
+<h2 class="ds-heading">Make a theme</h2>
+<ol>
+<li>Copy a file in <code>core/themes/</code>, and give it a new <code>id</code> and <code>name</code>.</li>
+<li>Point <code>tokens</code> at the theme's own <code>tokens.css</code> and list the selectors of each scheme's block. A theme with no token files here writes its tokens in the map instead, as Call Santa does. One scheme is enough.</li>
+<li>Fill every role in the contract with one of the theme's tokens, written <code>{token}</code>. Never a raw colour. Roles marked optional may be left out.</li>
+<li>If a card or the app bar has different colours from the page, list only the roles that differ under <code>card</code> or <code>shell</code>. Call Santa's cream cards on a night page work this way.</li>
+<li>Run <code>python3 build.py</code>. It fails if a role is missing, a token does not exist, or a pairing misses WCAG 2.1 AA on the page, in a card or in the app bar.</li>
+</ol>
+</div></section>
+</main>
+<script src="core.js" defer></script>
+<script src="reference.js" defer></script>
+</body>
+</html>

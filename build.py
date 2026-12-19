@@ -789,10 +789,11 @@ if problems:
     sys.exit(1)
 print(f"wrote tokens.css, index.html, template.html, v/{VERSION}/ and versions.json; checks passed")
 
-# ---------- Kalvettu: a separate design system in kalvettu/, with its own sources, build and checks ----------
-# Run here so that this one command, the pre-commit hook and CI cover both systems.
-kalvettu = HERE / "kalvettu" / "build.py"
-if kalvettu.exists():
-    passed = ["--check-immutable", sys.argv[sys.argv.index("--check-immutable") + 1]] if "--check-immutable" in sys.argv else []
-    if subprocess.run([sys.executable, str(kalvettu), *passed]).returncode:
+# ---------- Kalvettu's tokens and patterns, then the headless core and its themes ----------
+# Each has its own sources, build and checks. Run here so that this one command, the pre-commit hook and CI cover all
+# of them. The core is last: its theme stylesheets are resolved from the tokens.css files written before it.
+passed = ["--check-immutable", sys.argv[sys.argv.index("--check-immutable") + 1]] if "--check-immutable" in sys.argv else []
+for part in ("kalvettu", "core"):
+    script = HERE / part / "build.py"
+    if script.exists() and subprocess.run([sys.executable, str(script), *passed]).returncode:
         sys.exit(1)
