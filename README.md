@@ -530,6 +530,10 @@ Part of [sbmadhav.com](https://sbmadhav.com). GitHub Pages publishes this repo (
 
 `main` is protected: every change from someone else arrives as a pull request, needs the owner's review and passing checks, and nothing merges without approval.
 
+### Kalvettu, a second design system
+
+The `kalvettu/` folder holds a separate design system, published at https://sbmadhav.com/design-system/kalvettu/. It is for Thirukkural for kids of all ages ([sbmadhav/ceyarkai-kural](https://github.com/sbmadhav/ceyarkai-kural)), not for sbmadhav.com: its own tokens, self-hosted fonts, components (`kv-` classes), two themes (Day and Night) and right-to-left rules. Nothing in it changes the Madhav system, and the two never load on the same page. Its guidelines are in [kalvettu/README.md](kalvettu/README.md); `python3 build.py` builds and checks both systems.
+
 ### Contributing
 
 Accessibility fixes, bug fixes and clearer guidelines are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change, and [SECURITY.md](SECURITY.md) to report a security problem privately.

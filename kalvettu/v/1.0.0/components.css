@@ -1,0 +1,140 @@
+/* Kalvettu components. Load after tokens.css. Classes are prefixed kv-.
+   Colours come from tokens only. Layout uses logical properties only, so <html dir="rtl"> mirrors every
+   component, the audio player included. Two islands stay left to right in every language: the Tamil kural
+   (kv-leaf, kv-verse) and time readouts (kv-time). */
+
+.kv-root { margin: 0; font: var(--text-body); color: var(--mai); background-color: var(--olai); -webkit-font-smoothing: antialiased; }
+.kv-root :focus-visible { outline: 3px solid var(--kaavi); outline-offset: 2px; }
+.kv-root :is(.kv-bar, .kv-slab, .kv-player, .kv-stage) :focus-visible { outline-color: var(--manjal); }
+.kv-root :is(h1, h2, h3) { font-weight: 400; }
+
+/* Type styles as classes */
+.kv-text-display-xl { font: var(--text-display-xl); }
+.kv-text-display-l { font: var(--text-display-l); }
+.kv-text-display-m { font: var(--text-display-m); }
+.kv-text-title { font: var(--text-title); }
+.kv-text-verse-l { font: var(--text-verse-l); }
+.kv-text-verse-m { font: var(--text-verse-m); }
+.kv-text-body-l { font: var(--text-body-l); }
+.kv-text-body { font: var(--text-body); }
+.kv-text-label { font: var(--text-label); }
+.kv-text-caption { font: var(--text-caption); }
+.kv-soft { color: var(--mai-soft); }
+
+/* ---------- The ground: leaf grain, a kolam, things that float, sketches ---------- */
+.kv-ground { position: relative; background-color: var(--olai); background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--venkalam) 5%, transparent) 0 1px, transparent 1px 7px); }
+.kv-ground > :not(.kv-ground__layer) { position: relative; }
+.kv-ground__layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.kv-kolam { position: absolute; inset: 0; background-color: var(--venkalam); opacity: .16; -webkit-mask: url(/design-system/kalvettu/motifs/kolam.svg) 0 0 / 56px 56px repeat; mask: url(/design-system/kalvettu/motifs/kolam.svg) 0 0 / 56px 56px repeat; }
+.kv-float { position: absolute; opacity: .85; animation: kv-bob 8s ease-in-out infinite alternate; }
+.kv-float--slow { animation-duration: 10s; animation-delay: -3s; }
+.kv-float--fast { animation-duration: 7s; animation-delay: -5s; }
+.kv-jasmine { fill: var(--sangu); stroke: var(--venkalam); stroke-width: 1; }
+.kv-jasmine__heart { fill: var(--manjal); stroke: none; }
+.kv-drip { position: absolute; fill: var(--patina); opacity: .4; animation: kv-drip 5s ease-in infinite; }
+.kv-sketch { position: absolute; fill: none; stroke: var(--venkalam); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.kv-sketch > * { stroke-dasharray: 1; animation: kv-draw 9s ease-in-out infinite; }
+
+/* Parallax: the ground's pieces drift at three depths as the page scrolls. Browsers without scroll-driven
+   animations simply leave them in place. */
+@property --kv-scroll { syntax: "<number>"; inherits: true; initial-value: 0; }
+@supports (animation-timeline: scroll()) {
+  .kv-parallax { animation: kv-scroll linear both; animation-timeline: scroll(root block); }
+  .kv-parallax > .kv-depth-1 { translate: 0 calc(var(--kv-scroll) * -70px); }
+  .kv-parallax > .kv-depth-2 { translate: 0 calc(var(--kv-scroll) * -160px); }
+  .kv-parallax > .kv-depth-3 { translate: 0 calc(var(--kv-scroll) * 90px); }
+}
+
+/* ---------- Plinth rule: hairline, rounded bar, hairline ---------- */
+.kv-plinth { color: var(--venkalam); border-block: 1px solid currentColor; padding-block: 3px; }
+.kv-plinth::before { content: ""; display: block; block-size: 6px; border-radius: 3px; margin-inline: var(--space-3); background: var(--kv-plinth-bar, currentColor); }
+.kv-plinth--stone { color: var(--karungal-line); --kv-plinth-bar: var(--manjal); background: var(--karungal); }
+
+/* ---------- Button ---------- */
+.kv-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); box-sizing: border-box; min-block-size: 48px; padding-block: var(--space-1); padding-inline: var(--space-6); border-radius: var(--radius-bead); border: 2px solid var(--mai); background: none; color: var(--mai); font: var(--text-label); font-size: 16px; text-decoration: none; cursor: pointer; }
+.kv-btn--primary { background: var(--manjal); color: var(--on-manjal); }
+.kv-btn--mark { background: var(--kaavi); color: var(--on-kaavi); border-color: var(--kaavi); }
+.kv-btn--quiet { border-color: transparent; padding-inline: var(--space-2); color: var(--kaavi); text-decoration: underline; text-underline-offset: 4px; }
+.kv-btn svg { flex: none; inline-size: 18px; block-size: 18px; }
+:is(.kv-bar, .kv-slab, .kv-stage) .kv-btn:not(.kv-btn--primary, .kv-btn--mark) { border-color: var(--karungal-line); border-width: 1px; color: var(--on-karungal); font-weight: 400; }
+[dir="rtl"] .kv-points { transform: scaleX(-1); }
+
+/* ---------- App bar and mode switch ---------- */
+.kv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding-block: var(--space-3); padding-inline: var(--space-8); background: var(--karungal); color: var(--on-karungal); }
+.kv-bar__brand { display: flex; align-items: center; gap: var(--space-3); margin-inline-end: auto; color: inherit; text-decoration: none; font: var(--text-title); }
+.kv-bar__brand svg { flex: none; stroke: var(--manjal); }
+.kv-bar__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+.kv-switch { display: flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-bead); background: var(--karungal-raised); }
+.kv-switch > * { display: flex; align-items: center; gap: var(--space-1); box-sizing: border-box; min-block-size: 44px; padding-block: 0; padding-inline: var(--space-4); border: 0; border-radius: var(--radius-bead); background: none; color: var(--on-karungal); font: var(--text-body); text-decoration: none; cursor: pointer; }
+.kv-switch > :is([aria-current="page"], [aria-pressed="true"]) { background: var(--manjal); color: var(--on-manjal); font-weight: 600; }
+
+/* ---------- Garland: ten beads on a cord are one chapter ---------- */
+.kv-garland { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; inline-size: fit-content; }
+/* The cord: each bead ties to the next, so the garland can wrap. On phones it is two rows of five. */
+.kv-bead:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(100% + 2px); inset-block-start: calc(50% - 1px); inline-size: 6px; block-size: 2px; background: var(--venkalam); }
+@media (max-width: 480px) {
+  .kv-garland { display: grid; grid-template-columns: repeat(5, 44px); }
+  .kv-bead:nth-child(5n)::after { display: none; }
+}
+.kv-bead { position: relative; display: grid; place-items: center; box-sizing: border-box; inline-size: 44px; block-size: 44px; border-radius: var(--radius-bead); border: 2px solid var(--line-strong); background: var(--sangu); color: var(--mai); font: var(--text-label); font-size: 14px; text-decoration: none; }
+.kv-bead.is-done { background: var(--manjal); color: var(--on-manjal); border-color: var(--mai); }
+.kv-bead[aria-current] { background: var(--kaavi); color: var(--on-kaavi); border-color: var(--kaavi); }
+
+/* ---------- Leaf strips and word tiles: the kural, always left to right ---------- */
+.kv-leaf { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-2); padding-block: 10px; padding-inline: 30px; border-radius: var(--radius-leaf); background: var(--olai-deep); box-shadow: var(--incise); direction: ltr; }
+.kv-leaf::before, .kv-leaf::after { content: ""; position: absolute; inset-block-start: calc(50% - 5px); inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--olai); box-shadow: var(--incise); }
+.kv-leaf::before { inset-inline-start: 10px; }
+.kv-leaf::after { inset-inline-end: 10px; }
+.kv-word { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-sizing: border-box; min-inline-size: 0; min-block-size: 76px; padding-block: var(--space-2); padding-inline: var(--space-3); border-radius: var(--radius-tile); border: 2px solid var(--line); background: var(--sangu); color: var(--mai); font: inherit; cursor: pointer; }
+.kv-word[aria-pressed="true"] { background: var(--manjal); border-color: var(--mai); color: var(--on-manjal); }
+.kv-word__ta { font: var(--text-verse-m); white-space: nowrap; }
+.kv-word__say { font: var(--text-caption); color: var(--mai-soft); }
+.kv-word[aria-pressed="true"] .kv-word__say { color: var(--on-manjal); }
+.kv-gloss { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-3); padding-inline: var(--space-4); border-radius: var(--radius-tile); background: var(--manjal-wash); color: var(--mai); }
+.kv-gloss__say { flex: none; display: grid; place-items: center; inline-size: 48px; block-size: 48px; border: 0; border-radius: 50%; background: var(--mai); color: var(--olai); cursor: pointer; }
+
+/* ---------- Slab and stage: granite ---------- */
+.kv-slab { display: flex; flex-direction: column; gap: var(--space-3); padding-block: var(--space-6) var(--space-4); padding-inline: var(--space-8); border-radius: var(--radius-leaf); background: var(--karungal); color: var(--on-karungal); box-shadow: var(--incise); }
+.kv-slab__label { font: var(--text-caption); font-weight: 600; color: var(--manjal); }
+.kv-verse { margin: 0; font: var(--text-verse-l); direction: ltr; text-align: start; unicode-bidi: isolate; }
+.kv-stage { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); border-radius: var(--radius-card); background: var(--karungal); color: var(--on-karungal); box-shadow: var(--incise); }
+
+/* ---------- Player: mirrors with the page; only the time readout stays left to right ---------- */
+.kv-player { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); box-sizing: border-box; padding: var(--space-4); border-radius: var(--radius-card); background: var(--karungal); color: var(--on-karungal); }
+.kv-play { flex: none; display: grid; place-items: center; inline-size: 72px; block-size: 72px; border: 0; border-radius: 50%; background: var(--manjal); color: var(--on-manjal); cursor: pointer; }
+.kv-play--xl { inline-size: 96px; block-size: 96px; }
+.kv-track { flex: 1 1 180px; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.kv-parts { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+/* Each part starts at its label's width and grows by its duration (style="flex-grow: <seconds>"). It never gets
+   narrower than its label or a 44px target; with long labels on a narrow screen the parts wrap. */
+.kv-part { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: none; color: var(--on-karungal-soft); font: var(--text-caption); text-align: start; cursor: pointer; }
+.kv-part[aria-current="true"] { color: var(--on-karungal); font-weight: 600; }
+.kv-part__bar { display: block; block-size: 8px; border-radius: 4px; background: var(--karungal-raised); overflow: hidden; }
+.kv-part__fill { display: block; block-size: 8px; inline-size: var(--kv-progress, 0%); background: var(--manjal); }
+.kv-meta { display: flex; justify-content: space-between; gap: var(--space-2); font: var(--text-caption); color: var(--on-karungal-soft); }
+.kv-time { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+.kv-toggle { flex: none; box-sizing: border-box; min-block-size: 44px; padding-block: 0; padding-inline: var(--space-3); border-radius: var(--radius-bead); border: 1px solid var(--karungal-line); background: none; color: var(--on-karungal); font: var(--text-caption); font-size: 14px; cursor: pointer; }
+.kv-toggle[aria-pressed="true"] { background: var(--manjal); border-color: var(--manjal); color: var(--on-manjal); }
+
+/* ---------- Card and highlight ---------- */
+.kv-card { box-sizing: border-box; padding: var(--space-6); border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--sangu); color: var(--mai); }
+.kv-mark { padding-block: 2px; padding-inline: var(--space-1); border-radius: 4px; background: var(--manjal-wash); color: var(--mai); }
+
+/* ---------- Motion: incise, then ink ---------- */
+@keyframes kv-leaf-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kv-cut { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kv-ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes kv-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes kv-bob { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-22px) rotate(10deg); } }
+@keyframes kv-drip { 0% { transform: translateY(-24px); opacity: 0; } 25% { opacity: .5; } 100% { transform: translateY(64px); opacity: 0; } }
+@keyframes kv-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 55%, 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes kv-scroll { from { --kv-scroll: 0; } to { --kv-scroll: 1; } }
+/* The kural is a left-to-right island, so its leaf grows and its ink runs from the left in every language. */
+.kv-leaf-in { transform-origin: 0 50%; animation: kv-leaf-in .7s ease-out both; }
+.kv-cut { animation: kv-cut .6s ease-out both; }
+.kv-ink { animation: kv-ink .9s ease-in-out both; }
+.kv-rise { animation: kv-rise .6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .kv-float, .kv-drip, .kv-sketch > *, .kv-parallax, .kv-leaf-in, .kv-cut, .kv-ink, .kv-rise { animation: none !important; }
+  .kv-parallax > * { translate: none !important; }
+}

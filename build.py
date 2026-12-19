@@ -788,3 +788,11 @@ if problems:
     print("build.py: checks failed:\n  " + "\n  ".join(problems), file=sys.stderr)
     sys.exit(1)
 print(f"wrote tokens.css, index.html, template.html, v/{VERSION}/ and versions.json; checks passed")
+
+# ---------- Kalvettu: a separate design system in kalvettu/, with its own sources, build and checks ----------
+# Run here so that this one command, the pre-commit hook and CI cover both systems.
+kalvettu = HERE / "kalvettu" / "build.py"
+if kalvettu.exists():
+    passed = ["--check-immutable", sys.argv[sys.argv.index("--check-immutable") + 1]] if "--check-immutable" in sys.argv else []
+    if subprocess.run([sys.executable, str(kalvettu), *passed]).returncode:
+        sys.exit(1)

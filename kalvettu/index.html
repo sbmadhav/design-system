@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalvettu design system</title>
+<meta name="description" content="Stone, palm leaf, bronze and lamplight: the design system for Thirukkural for kids of all ages. Tokens, type, components and right-to-left rules.">
+<meta name="theme-color" content="#33302c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2333302c'/%3E%3Cpath d='M20 14v28M32 9v33M44 14v28M12 52h40' stroke='%23e3a61f' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .ref { overflow-wrap: anywhere; max-inline-size: 1040px; margin-inline: auto; padding-block: var(--space-12) var(--space-16); padding-inline: var(--space-6); display: flex; flex-direction: column; gap: var(--space-16); }
+  .ref h2 { margin: 0 0 var(--space-4); font: var(--text-display-m); }
+  .ref h3 { margin: var(--space-6) 0 var(--space-2); font: var(--text-title); }
+  .ref p { margin: 0; }
+  .ref code { font-family: ui-monospace, monospace; font-size: 14px; }
+  .ref a:not([class]) { color: var(--kaavi); }
+  .ref-cover { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-8); }
+  .ref-cover > div:first-child { flex: 1 1 420px; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .ref-cover h1 { margin: 0; font: var(--text-display-xl); font-size: clamp(56px, 12vw, 84px); }
+  .ref-cover .ta { font: var(--text-verse-l); color: var(--venkalam); }
+  .ref-cover nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-block-start: var(--space-3); }
+  .ref-monument { flex: none; display: grid; grid-template-columns: 96px 72px 72px; grid-template-rows: 95fr 38fr; gap: var(--space-2); inline-size: 256px; block-size: 266px; }
+  .ref-monument span { border-radius: var(--radius-leaf); box-shadow: var(--incise); }
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
+  .ref-swatch { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .ref-swatch p { font-size: 14px; }
+  .ref-chip { flex: none; inline-size: 56px; block-size: 56px; border-radius: var(--radius-tile); border: 1px solid var(--line-strong); }
+  .ref-spec { display: flex; flex-direction: column; gap: var(--space-1); padding-block: var(--space-3); border-block-end: 1px solid var(--line); }
+  .ref-spec > p:first-child { overflow-wrap: anywhere; }
+  .ref-scripts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); margin-block-start: var(--space-6); }
+  .ref-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); }
+  .ref-row figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); font: var(--text-caption); }
+  .ref-bar { block-size: 16px; background: var(--kaavi); border-radius: var(--radius-leaf); }
+  .ref-box { inline-size: 72px; block-size: 56px; background: var(--sangu); border: 2px solid var(--line-strong); }
+  .ref-split { display: flex; inline-size: min(100%, 420px); block-size: 40px; border-radius: var(--radius-leaf); overflow: hidden; color: var(--on-karungal); font: var(--text-caption); }
+  .ref-split span { display: grid; place-items: center; }
+  .ref-comp { display: flex; flex-direction: column; gap: var(--space-3); }
+  .ref-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-6); border: 1px dashed var(--line-strong); border-radius: var(--radius-card); }
+  .ref-demo > :is(div, nav, p) { flex: 1 1 100%; min-inline-size: 0; }
+  .ref-demo > .kv-plinth { margin-block-start: calc(var(--space-2) * -1); }
+  .ref details { font: var(--text-caption); }
+  .ref summary { cursor: pointer; inline-size: fit-content; min-block-size: 24px; color: var(--mai-soft); }
+  .ref pre { margin: var(--space-2) 0 0; padding: var(--space-4); overflow-x: auto; border-radius: var(--radius-tile); background: var(--sangu); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; direction: ltr; text-align: start; }
+  .ref-prose { display: flex; flex-direction: column; gap: var(--space-3); max-inline-size: 760px; }
+  .ref-prose h2 { margin-block-start: var(--space-8); }
+  .ref-prose :is(ul, ol) { margin: 0; padding-inline-start: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
+  .ref-table { overflow-x: auto; }
+  .ref-prose table { border-collapse: collapse; inline-size: 100%; font-size: 15px; }
+  .ref-prose :is(th, td) { padding: var(--space-2) var(--space-3); border-block-end: 1px solid var(--line); text-align: start; vertical-align: top; }
+  /* This page's own copy is English. When the switch turns the page right to left, each paragraph keeps its own
+     direction (so its full stop stays at its end) and aligns with the page. A translated app does not need this. */
+  [dir="rtl"] :is(.ref-prose :is(p, li, th, td, h2, h3), .ref-comp > :is(p, h3), .ref-cover > div > p, .ref-swatch p, .ref > section > :is(h2, h3, p)) { unicode-bidi: plaintext; text-align: end; }
+  .ref-foot { padding-block: var(--space-8); padding-inline: var(--space-6); text-align: center; font: var(--text-caption); color: var(--mai-soft); }
+  .ref-foot a { color: var(--kaavi); }
+  @media (max-width: 640px) { .kv-bar { padding-inline: var(--space-4); } .ref { padding-inline: var(--space-4); gap: var(--space-12); } .ref-demo { padding: var(--space-3); } }
+</style>
+</head>
+<body class="kv-root kv-ground">
+<div class="kv-ground__layer kv-parallax" aria-hidden="true">
+<div class="kv-kolam"></div>
+<svg class="kv-float kv-depth-1" viewBox="0 0 24 24" width="38" height="38" style="inset-inline-start: 2.5%; inset-block-start: 260px"><g class="kv-jasmine"><ellipse cx="12" cy="6.5" rx="3" ry="5"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(288 12 12)"/></g><circle class="kv-jasmine__heart" cx="12" cy="12" r="2"/></svg>
+<svg class="kv-float kv-float--slow kv-depth-2" viewBox="0 0 24 24" width="28" height="28" style="inset-inline-end: 3%; inset-block-start: 420px"><g class="kv-jasmine"><ellipse cx="12" cy="6.5" rx="3" ry="5"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(288 12 12)"/></g><circle class="kv-jasmine__heart" cx="12" cy="12" r="2"/></svg>
+<svg class="kv-float kv-float--fast kv-depth-3" viewBox="0 0 24 24" width="32" height="32" style="inset-inline-start: 4%; inset-block-start: 980px"><g class="kv-jasmine"><ellipse cx="12" cy="6.5" rx="3" ry="5"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(288 12 12)"/></g><circle class="kv-jasmine__heart" cx="12" cy="12" r="2"/></svg>
+<svg class="kv-float kv-float--slow kv-depth-1" viewBox="0 0 24 24" width="36" height="36" style="inset-inline-end: 2%; inset-block-start: 1500px"><g class="kv-jasmine"><ellipse cx="12" cy="6.5" rx="3" ry="5"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="3" ry="5" transform="rotate(288 12 12)"/></g><circle class="kv-jasmine__heart" cx="12" cy="12" r="2"/></svg>
+<svg class="kv-drip kv-depth-2" viewBox="0 0 24 24" width="22" height="22" style="inset-inline-end: 5%; inset-block-start: 760px"><path d="M12 3c3 4.5 5 7.5 5 10.5a5 5 0 0 1-10 0C7 10.5 9 7.5 12 3Z"/></svg>
+<svg class="kv-drip kv-depth-3" viewBox="0 0 24 24" width="18" height="18" style="inset-inline-start: 3%; inset-block-start: 1280px"><path d="M12 3c3 4.5 5 7.5 5 10.5a5 5 0 0 1-10 0C7 10.5 9 7.5 12 3Z"/></svg>
+<svg class="kv-sketch kv-depth-2" viewBox="0 0 48 56" width="64" height="64" style="inset-inline-end: 1.5%; inset-block-start: 1120px"><circle pathLength="1" cx="24" cy="8" r="5"/><path pathLength="1" d="M13 26C13 17 18 13 24 13C30 13 35 17 35 26"/><path pathLength="1" d="M13 26C13 34 16 38 16 40C17 48 21 54 24 54C27 54 31 48 32 40C32 38 35 34 35 26"/><path pathLength="1" d="M13 25C10 25 10 31 13 32"/><path pathLength="1" d="M35 25C38 25 38 31 35 32"/><path pathLength="1" d="M19 18.5h10M20 21h8"/><path pathLength="1" d="M17 25Q19.5 23 22 25"/><path pathLength="1" d="M26 25Q28.5 23 31 25"/><path pathLength="1" d="M17.5 28Q19.5 26.5 21.5 28"/><path pathLength="1" d="M26.5 28Q28.5 26.5 30.5 28"/><path pathLength="1" d="M24 27V33L22.5 34.5"/><path pathLength="1" d="M17 38Q21 35 24 37.5Q27 35 31 38"/><path pathLength="1" d="M21 43Q22 48 24 50M27 43Q26 48 24 50"/></svg>
+</div>
+<header class="kv-bar">
+<a class="kv-bar__brand" href="#top"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 5v11M12 3v13M17 5v11M4 20h16"/></svg><span>Kalvettu</span></a>
+<div class="kv-switch" role="group" aria-label="Theme"><button type="button" data-set="theme" value="day" aria-pressed="true">Day</button><button type="button" data-set="theme" value="night" aria-pressed="false">Night</button></div>
+<div class="kv-switch" role="group" aria-label="Reading direction"><button type="button" data-set="dir" value="ltr" aria-pressed="true">Left to right</button><button type="button" data-set="dir" value="rtl" aria-pressed="false">Right to left</button></div>
+<div class="kv-bar__end"><a class="kv-btn" href="/design-system/">Madhav design system</a></div>
+</header>
+<div class="kv-plinth kv-plinth--stone"></div>
+<main class="ref" id="top">
+<section class="ref-cover">
+<div>
+<p class="ta" lang="ta">கல்வெட்டு</p>
+<h1>Kalvettu</h1>
+<p>Kalvettu (கல்வெட்டு, "stone inscription") is the design system for Thirukkural for kids of all ages: a 48-language reader of the 1,330 kurals for ages 2 to 12. It takes its colours, proportions and shapes from the places where the Kural physically lives: cut in granite, written on palm leaf, cast in bronze, read by lamplight.</p>
+<p>It is a separate system from the Madhav design system that shares this repo. It has its own tokens, fonts, components and rules, and nothing here applies to sbmadhav.com pages.</p>
+<p>Two themes ship: <strong>Day</strong> (palm leaf) is the default; <strong>Night</strong> (lamp) is for Listen mode and bedtime.</p>
+<p class="kv-text-caption kv-soft">Version 1.0.0 · <a href="tokens.json">tokens.json</a> · <a href="tokens.css">tokens.css</a> · <a href="components.css">components.css</a></p>
+<nav aria-label="Sections"><a href="#swatches">Colour</a><a href="#specimens">Type</a><a href="#scale">Scale</a><a href="#kit">Components</a><a href="#direction">Direction</a><a href="#use-it">Use it</a></nav>
+</div>
+<div class="ref-monument" aria-hidden="true"><span style="background: var(--karungal)"></span><span style="background: var(--manjal)"></span><span style="background: var(--patina)"></span><span style="background: var(--kaavi)"></span><span style="background: var(--olai-deep)"></span><span style="background: var(--venkalam)"></span></div>
+</section>
+<section id="swatches"><h2>Colour tokens</h2><div class="ref-grid">
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--olai)"></span><div><code>olai</code><p>Page ground. Cured palm leaf by day, lamp-lit stone by night. Never pure white.</p><p class="kv-text-caption kv-soft">Day #f1e5c4 · Night #1f1b18</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--olai-deep)"></span><div><code>olai-deep</code><p>Leaf strips, bands, pressed states. Text on it is mai.</p><p class="kv-text-caption kv-soft">Day #e3d0a0 · Night #2b2622</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--sangu)"></span><div><code>sangu</code><p>Raised surfaces: cards, word tiles, inputs. Conch-shell white.</p><p class="kv-text-caption kv-soft">Day #fbf6ea · Night #332d28</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--mai)"></span><div><code>mai</code><p>Text and icons on olai, olai-deep and sangu. Lampblack ink.</p><p class="kv-text-caption kv-soft">Day #211812 · Night #f1e5c4</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--mai-soft)"></span><div><code>mai-soft</code><p>Secondary text on olai, olai-deep and sangu. 5.6:1 or better on each.</p><p class="kv-text-caption kv-soft">Day #5e4b3a · Night #cdbb98</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--line)"></span><div><code>line</code><p>Hairlines and card edges. Decorative only.</p><p class="kv-text-caption kv-soft">Day #d5c08e · Night #4a4038</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--line-strong)"></span><div><code>line-strong</code><p>Input borders and unselected bead outlines. 3:1 on olai and sangu.</p><p class="kv-text-caption kv-soft">Day #8b7355 · Night #9a8d78</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--karungal)"></span><div><code>karungal</code><p>Granite shell: app bar, stage, inscribed slab, splash ground.</p><p class="kv-text-caption kv-soft">Day #33302c · Night #141210</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--karungal-raised)"></span><div><code>karungal-raised</code><p>Raised parts on granite: switch track, plinth bands.</p><p class="kv-text-caption kv-soft">Day #47423c · Night #262220</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--on-karungal)"></span><div><code>on-karungal</code><p>Text and icons on karungal and karungal-raised.</p><p class="kv-text-caption kv-soft">Day #f1e5c4 · Night #f1e5c4</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--on-karungal-soft)"></span><div><code>on-karungal-soft</code><p>Secondary text on karungal. 5:1 or better.</p><p class="kv-text-caption kv-soft">Day #cdbb98 · Night #b5a68a</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--karungal-line)"></span><div><code>karungal-line</code><p>Outlines and moulding lines on granite. 3:1 on karungal and karungal-raised.</p><p class="kv-text-caption kv-soft">Day #9a9285 · Night #7d766b</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--kaavi)"></span><div><code>kaavi</code><p>Red ochre. The current place (bead, tab), links, record, wrong-answer edge. Works as text on olai and sangu.</p><p class="kv-text-caption kv-soft">Day #9c3b1f · Night #e07a52</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--on-kaavi)"></span><div><code>on-kaavi</code><p>Text on a kaavi fill.</p><p class="kv-text-caption kv-soft">Day #fbf6ea · Night #211812</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--manjal)"></span><div><code>manjal</code><p>Turmeric and polished brass. Primary action fill, selected state, play. Never text on a light ground.</p><p class="kv-text-caption kv-soft">Day #e3a61f · Night #f0b93a</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--on-manjal)"></span><div><code>on-manjal</code><p>Text and icons on a manjal fill. Never white.</p><p class="kv-text-caption kv-soft">Day #211812 · Night #211812</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--manjal-wash)"></span><div><code>manjal-wash</code><p>Read-along highlight, gloss row, correct answer. Text on it is mai.</p><p class="kv-text-caption kv-soft">Day #f4dc98 · Night #4a3a14</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--venkalam)"></span><div><code>venkalam</code><p>Chola bronze. Ornament strokes, mouldings and small labels on olai and sangu.</p><p class="kv-text-caption kv-soft">Day #7a5a1e · Night #c9a24e</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--patina)"></span><div><code>patina</code><p>Bronze verdigris and the sea at Kanyakumari. Information, secondary links.</p><p class="kv-text-caption kv-soft">Day #2a655d · Night #6fb5a8</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--tinai-kurinji)"></span><div><code>tinai-kurinji</code><p>Hills landscape. Illustration tags and chapter themes only, with a text label.</p><p class="kv-text-caption kv-soft">Day #5b4a8f · Night #a99be0</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--tinai-mullai)"></span><div><code>tinai-mullai</code><p>Forest landscape. Illustration tags only, with a text label.</p><p class="kv-text-caption kv-soft">Day #3f6b3a · Night #8fc48a</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--tinai-marutham)"></span><div><code>tinai-marutham</code><p>Farmland landscape. Fills and icons only, never small text on olai.</p><p class="kv-text-caption kv-soft">Day #8a7a1e · Night #d4c25a</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--tinai-neithal)"></span><div><code>tinai-neithal</code><p>Seashore landscape. Illustration tags only, with a text label.</p><p class="kv-text-caption kv-soft">Day #2e5e86 · Night #8ab8de</p></div></div>
+<div class="ref-swatch"><span class="ref-chip" style="background: var(--tinai-paalai)"></span><div><code>tinai-paalai</code><p>Dry-land landscape. Fills and icons only, never small text on olai.</p><p class="kv-text-caption kv-soft">Day #a8642a · Night #e0a070</p></div></div>
+</div></section>
+<section id="specimens"><h2>Type styles</h2>
+<div class="ref-spec"><p class="kv-text-display-xl">Thirukkural for kids</p><p class="kv-text-caption kv-soft"><code>text-display-xl</code> · 84px / 1.0 · display · Splash title only.</p></div>
+<div class="ref-spec"><p class="kv-text-display-l">The real-life magic potion</p><p class="kv-text-caption kv-soft"><code>text-display-l</code> · 46px / 1.08 · display · Kural title on desktop. One per page.</p></div>
+<div class="ref-spec"><p class="kv-text-display-m">Who is the secret master chef?</p><p class="kv-text-caption kv-soft"><code>text-display-m</code> · 30px / 1.15 · display · Kural title on phone, takeaway sentence.</p></div>
+<div class="ref-spec"><p class="kv-text-title">What it means</p><p class="kv-text-caption kv-soft"><code>text-title</code> · 24px / 1.25 · display · Section headings.</p></div>
+<div class="ref-spec"><p class="kv-text-verse-l" lang="ta" dir="ltr">அகர முதல எழுத்தெல்லாம்</p><p class="kv-text-caption kv-soft"><code>text-verse-l</code> · 30px / 1.5 · verse · The kural on a slab or leaf. Always Tamil, always left to right.</p></div>
+<div class="ref-spec"><p class="kv-text-verse-m" lang="ta" dir="ltr">உலகம்</p><p class="kv-text-caption kv-soft"><code>text-verse-m</code> · 20px / 1.4 · verse · Word tiles.</p></div>
+<div class="ref-spec"><p class="kv-text-body-l">Seven-year-old Diya flipped through her fairy-tale book.</p><p class="kv-text-caption kv-soft"><code>text-body-l</code> · 17px / 1.65 · text · Story text. 65 characters wide at most. Arabic 1.9, Nastaliq 2.2.</p></div>
+<div class="ref-spec"><p class="kv-text-body">Steady rain keeps every plant alive.</p><p class="kv-text-caption kv-soft"><code>text-body</code> · 16px / 1.5 · text · Default text and buttons.</p></div>
+<div class="ref-spec"><p class="kv-text-label">Your turn</p><p class="kv-text-caption kv-soft"><code>text-label</code> · 15px / 1.3 · text · Button and field labels. Sentence case, never all caps.</p></div>
+<div class="ref-spec"><p class="kv-text-caption">Story 2 of 4</p><p class="kv-text-caption kv-soft"><code>text-caption</code> · 13px / 1.4 · text · Smallest size allowed.</p></div>
+<div class="ref-scripts"><div><p class="kv-text-display-m" lang="ta" dir="ltr">எழுத்தெல்லாம் அகர முதல</p><p class="kv-text-caption kv-soft">Tamil</p></div><div><p class="kv-text-display-m" lang="ar" dir="rtl">كل قطرة مطر هدية للأرض</p><p class="kv-text-caption kv-soft">Arabic</p></div><div><p class="kv-text-display-m" lang="en" dir="ltr">Every raindrop is a gift</p><p class="kv-text-caption kv-soft">English</p></div></div>
+</section>
+<section id="scale"><h2>Spacing, radius, shadow and proportion</h2>
+<h3>Spacing</h3><div class="ref-row"><figure><span class="ref-bar" style="inline-size: var(--space-1)"></span><figcaption><code>space-1</code> 4px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-2)"></span><figcaption><code>space-2</code> 8px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-3)"></span><figcaption><code>space-3</code> 12px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-4)"></span><figcaption><code>space-4</code> 16px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-6)"></span><figcaption><code>space-6</code> 24px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-8)"></span><figcaption><code>space-8</code> 32px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-12)"></span><figcaption><code>space-12</code> 48px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-16)"></span><figcaption><code>space-16</code> 64px</figcaption></figure></div>
+<h3>Radius</h3><div class="ref-row"><figure><span class="ref-box" style="border-radius: var(--radius-leaf)"></span><figcaption><code>radius-leaf</code> 6px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-tile)"></span><figcaption><code>radius-tile</code> 10px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-card)"></span><figcaption><code>radius-card</code> 14px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-bead)"></span><figcaption><code>radius-bead</code> 999px</figcaption></figure></div>
+<h3>Shadow</h3><div class="ref-row"><figure><span class="ref-box" style="box-shadow: var(--incise); border-color: var(--line)"></span><figcaption><code>incise</code></figcaption></figure><figure><span class="ref-box" style="box-shadow: var(--lift); border-color: var(--line)"></span><figcaption><code>lift</code></figcaption></figure></div>
+<h3>Proportion</h3><div class="ref-split"><span style="inline-size: var(--pedestal); background: var(--kaavi); color: var(--on-kaavi)">pedestal 38</span><span style="inline-size: var(--figure); background: var(--karungal)">figure 95</span></div>
+</section>
+<section id="kit"><h2>Component examples</h2>
+<section class="ref-comp" id="kit-button"><h3 class="kv-text-title">Button</h3><p class="kv-soft">A pill that sizes to its label. One primary per screen. An icon that points takes kv-points and flips in right-to-left languages.</p><div class="ref-demo">
+<button class="kv-btn kv-btn--primary" type="button">Begin</button>
+<button class="kv-btn" type="button">Make a poster</button>
+<button class="kv-btn kv-btn--mark" type="button">Record my card</button>
+<a class="kv-btn kv-btn--quiet" href="#kit">Read the story</a>
+<a class="kv-btn kv-btn--primary" href="#kit">Next: Kural 12<svg class="kv-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+</div><details><summary>Markup</summary><pre><code>&lt;button class=&quot;kv-btn kv-btn--primary&quot; type=&quot;button&quot;&gt;Begin&lt;/button&gt;
+&lt;button class=&quot;kv-btn&quot; type=&quot;button&quot;&gt;Make a poster&lt;/button&gt;
+&lt;button class=&quot;kv-btn kv-btn--mark&quot; type=&quot;button&quot;&gt;Record my card&lt;/button&gt;
+&lt;a class=&quot;kv-btn kv-btn--quiet&quot; href=&quot;#kit&quot;&gt;Read the story&lt;/a&gt;
+&lt;a class=&quot;kv-btn kv-btn--primary&quot; href=&quot;#kit&quot;&gt;Next: Kural 12&lt;svg class=&quot;kv-points&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m9 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre></details></section>
+<section class="ref-comp" id="kit-garland"><h3 class="kv-text-title">Garland</h3><p class="kv-soft">Ten beads on a cord are one chapter. It is the only pager, and it counts from the right in right-to-left languages.</p><div class="ref-demo">
+<nav class="kv-garland" aria-label="Kurals in this chapter"><a class="kv-bead is-done" href="#kit" aria-label="Kural 11, done">11</a><a class="kv-bead is-done" href="#kit" aria-label="Kural 12, done">12</a><a class="kv-bead" href="#kit" aria-current="page" aria-label="Kural 13, you are here">13</a><a class="kv-bead" href="#kit" aria-label="Kural 14">14</a><a class="kv-bead" href="#kit" aria-label="Kural 15">15</a><a class="kv-bead" href="#kit" aria-label="Kural 16">16</a><a class="kv-bead" href="#kit" aria-label="Kural 17">17</a><a class="kv-bead" href="#kit" aria-label="Kural 18">18</a><a class="kv-bead" href="#kit" aria-label="Kural 19">19</a><a class="kv-bead" href="#kit" aria-label="Kural 20">20</a></nav>
+</div><details><summary>Markup</summary><pre><code>&lt;nav class=&quot;kv-garland&quot; aria-label=&quot;Kurals in this chapter&quot;&gt;&lt;a class=&quot;kv-bead is-done&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 11, done&quot;&gt;11&lt;/a&gt;&lt;a class=&quot;kv-bead is-done&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 12, done&quot;&gt;12&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-current=&quot;page&quot; aria-label=&quot;Kural 13, you are here&quot;&gt;13&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 14&quot;&gt;14&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 15&quot;&gt;15&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 16&quot;&gt;16&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 17&quot;&gt;17&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 18&quot;&gt;18&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 19&quot;&gt;19&lt;/a&gt;&lt;a class=&quot;kv-bead&quot; href=&quot;#kit&quot; aria-label=&quot;Kural 20&quot;&gt;20&lt;/a&gt;&lt;/nav&gt;</code></pre></details></section>
+<section class="ref-comp" id="kit-words"><h3 class="kv-text-title">Leaf and word tiles</h3><p class="kv-soft">One leaf strip per line of the kural. Tiles size to their word and wrap, so Tamil never overflows. The strips stay left to right in every language.</p><div class="ref-demo">
+<div data-words>
+<div class="kv-leaf" dir="ltr" role="group" aria-label="Line one"><button class="kv-word" type="button" aria-pressed="false"><span class="kv-word__ta" lang="ta">வான்நின்று</span><span class="kv-word__say">VAAN-nin-dru</span></button><button class="kv-word" type="button" aria-pressed="true"><span class="kv-word__ta" lang="ta">உலகம்</span><span class="kv-word__say">OO-la-gam</span></button><button class="kv-word" type="button" aria-pressed="false"><span class="kv-word__ta" lang="ta">வழங்கி</span><span class="kv-word__say">VUH-zhan-gi</span></button><button class="kv-word" type="button" aria-pressed="false"><span class="kv-word__ta" lang="ta">வருதலால்</span><span class="kv-word__say">VUH-ru-dha-laal</span></button></div>
+<div class="kv-leaf" dir="ltr" role="group" aria-label="Line two"><button class="kv-word" type="button" aria-pressed="false"><span class="kv-word__ta" lang="ta">தான்அமிழ்தம்</span><span class="kv-word__say">THAAN-uh-mizh-dham</span></button><button class="kv-word" type="button" aria-pressed="false"><span class="kv-word__ta" lang="ta">என்றுணரற்</span><span class="kv-word__say">EN-dru-na-rar</span></button><button class="kv-word" type="button" aria-pressed="false"><span class="kv-word__ta" lang="ta">பாற்று</span><span class="kv-word__say">PAAT-ru</span></button></div>
+</div>
+<div class="kv-gloss"><button class="kv-gloss__say" type="button" aria-label="Hear this word"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button><div><bdi class="kv-text-verse-m" lang="ta">உலகம்</bdi><div>Say <strong>OO-la-gam</strong>. It means “the world”.</div></div></div>
+</div><details><summary>Markup</summary><pre><code>&lt;div data-words&gt;
+&lt;div class=&quot;kv-leaf&quot; dir=&quot;ltr&quot; role=&quot;group&quot; aria-label=&quot;Line one&quot;&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;வான்நின்று&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;VAAN-nin-dru&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;உலகம்&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;OO-la-gam&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;வழங்கி&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;VUH-zhan-gi&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;வருதலால்&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;VUH-ru-dha-laal&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;kv-leaf&quot; dir=&quot;ltr&quot; role=&quot;group&quot; aria-label=&quot;Line two&quot;&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;தான்அமிழ்தம்&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;THAAN-uh-mizh-dham&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;என்றுணரற்&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;EN-dru-na-rar&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;kv-word&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;kv-word__ta&quot; lang=&quot;ta&quot;&gt;பாற்று&lt;/span&gt;&lt;span class=&quot;kv-word__say&quot;&gt;PAAT-ru&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;kv-gloss&quot;&gt;&lt;button class=&quot;kv-gloss__say&quot; type=&quot;button&quot; aria-label=&quot;Hear this word&quot;&gt;&lt;svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 9v6h4l5 4V5L8 9Z&quot;/&gt;&lt;path d=&quot;M16.5 8.5a5 5 0 0 1 0 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div&gt;&lt;bdi class=&quot;kv-text-verse-m&quot; lang=&quot;ta&quot;&gt;உலகம்&lt;/bdi&gt;&lt;div&gt;Say &lt;strong&gt;OO-la-gam&lt;/strong&gt;. It means “the world”.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details></section>
+<section class="ref-comp" id="kit-slab"><h3 class="kv-text-title">Slab and plinth</h3><p class="kv-soft">A kural as an inscription on granite, sitting on a plinth rule. One per screen.</p><div class="ref-demo">
+<div class="kv-slab"><span class="kv-slab__label">Kural 11 · The Blessing of Rain</span><p class="kv-verse" lang="ta" dir="ltr">வான்நின்று உலகம் வழங்கி வருதலால்<br>தான்அமிழ்தம் என்றுணரற் பாற்று.</p></div>
+<div class="kv-plinth"></div>
+</div><details><summary>Markup</summary><pre><code>&lt;div class=&quot;kv-slab&quot;&gt;&lt;span class=&quot;kv-slab__label&quot;&gt;Kural 11 · The Blessing of Rain&lt;/span&gt;&lt;p class=&quot;kv-verse&quot; lang=&quot;ta&quot; dir=&quot;ltr&quot;&gt;வான்நின்று உலகம் வழங்கி வருதலால்&lt;br&gt;தான்அமிழ்தம் என்றுணரற் பாற்று.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;kv-plinth&quot;&gt;&lt;/div&gt;</code></pre></details></section>
+<section class="ref-comp" id="kit-player"><h3 class="kv-text-title">Player</h3><p class="kv-soft">One play button and a track cut into the narration&#x27;s parts, each sized by its real duration. It mirrors in right-to-left languages; only the time readout stays left to right.</p><div class="ref-demo">
+<div class="kv-player"><button class="kv-play" type="button" aria-label="Pause the story"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
+<div class="kv-track"><div class="kv-parts"><button class="kv-part" type="button" aria-current="true" style="flex-grow: 38"><span class="kv-part__bar"><span class="kv-part__fill" style="--kv-progress: 37%"></span></span>Story</button><button class="kv-part" type="button" style="flex-grow: 5"><span class="kv-part__bar"></span>Kural</button><button class="kv-part" type="button" style="flex-grow: 19"><span class="kv-part__bar"></span>Meaning</button></div>
+<div class="kv-meta"><span class="kv-time" dir="ltr">0:14 / 1:02</span><span>Tap a part to jump</span></div></div>
+<button class="kv-toggle" type="button" aria-pressed="false">Slow</button></div>
+</div><details><summary>Markup</summary><pre><code>&lt;div class=&quot;kv-player&quot;&gt;&lt;button class=&quot;kv-play&quot; type=&quot;button&quot; aria-label=&quot;Pause the story&quot;&gt;&lt;svg width=&quot;28&quot; height=&quot;28&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;4&quot; width=&quot;5&quot; height=&quot;16&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;4&quot; width=&quot;5&quot; height=&quot;16&quot; rx=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div class=&quot;kv-track&quot;&gt;&lt;div class=&quot;kv-parts&quot;&gt;&lt;button class=&quot;kv-part&quot; type=&quot;button&quot; aria-current=&quot;true&quot; style=&quot;flex-grow: 38&quot;&gt;&lt;span class=&quot;kv-part__bar&quot;&gt;&lt;span class=&quot;kv-part__fill&quot; style=&quot;--kv-progress: 37%&quot;&gt;&lt;/span&gt;&lt;/span&gt;Story&lt;/button&gt;&lt;button class=&quot;kv-part&quot; type=&quot;button&quot; style=&quot;flex-grow: 5&quot;&gt;&lt;span class=&quot;kv-part__bar&quot;&gt;&lt;/span&gt;Kural&lt;/button&gt;&lt;button class=&quot;kv-part&quot; type=&quot;button&quot; style=&quot;flex-grow: 19&quot;&gt;&lt;span class=&quot;kv-part__bar&quot;&gt;&lt;/span&gt;Meaning&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;kv-meta&quot;&gt;&lt;span class=&quot;kv-time&quot; dir=&quot;ltr&quot;&gt;0:14 / 1:02&lt;/span&gt;&lt;span&gt;Tap a part to jump&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;button class=&quot;kv-toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Slow&lt;/button&gt;&lt;/div&gt;</code></pre></details></section>
+<section class="ref-comp" id="kit-card"><h3 class="kv-text-title">Card and highlight</h3><p class="kv-soft">Story and question surfaces. The sentence being narrated takes kv-mark.</p><div class="ref-demo">
+<div class="kv-card"><p class="kv-text-body-l">She did not even notice the gentle rain outside, until she stepped onto the porch. <mark class="kv-mark">Right before her eyes, drooping jasmine buds popped open.</mark> Diya gasped.</p></div>
+</div><details><summary>Markup</summary><pre><code>&lt;div class=&quot;kv-card&quot;&gt;&lt;p class=&quot;kv-text-body-l&quot;&gt;She did not even notice the gentle rain outside, until she stepped onto the porch. &lt;mark class=&quot;kv-mark&quot;&gt;Right before her eyes, drooping jasmine buds popped open.&lt;/mark&gt; Diya gasped.&lt;/p&gt;&lt;/div&gt;</code></pre></details></section>
+</section>
+<section id="guide" class="ref-prose">
+<h2 id="use-it">Use it</h2>
+<pre tabindex="0"><code class="language-html">&lt;html lang=&quot;en&quot; dir=&quot;ltr&quot; data-theme=&quot;day&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://sbmadhav.com/design-system/kalvettu/v/1.0.0/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://sbmadhav.com/design-system/kalvettu/v/1.0.0/components.css&quot;&gt;
+&lt;body class=&quot;kv-root kv-ground&quot;&gt;
+</code></pre>
+<ul>
+<li>Pin a version. <code>/design-system/kalvettu/v/&lt;version&gt;/</code> never changes; the same files without <code>v/&lt;version&gt;/</code> are the latest.</li>
+<li>Set <code>data-theme="night"</code> on the root for the Night theme. Night does not follow the system setting: the app chooses it.</li>
+<li>Set <code>lang</code> and <code>dir</code> on the root from the chosen language. See Direction.</li>
+<li>Build tools can read <code>tokens.json</code> (same folder) and map it into their own theme, for example a Tailwind theme. Use the token names, never copies of the values.</li>
+<li>Fonts are self-hosted in <code>/design-system/kalvettu/fonts/</code>: Latin, Tamil and Arabic in 1.0.0. <code>tokens.css</code> declares them with <code>unicode-range</code>, so a page only downloads the scripts it shows.</li>
+</ul>
+<h2 id="where-it-comes-from">Where it comes from</h2>
+<div class="ref-table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>What we take from it</th>
+<th>Where it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thiruvalluvar Statue, Kanyakumari</td>
+<td>133 feet for 133 chapters: a 38 foot pedestal (the Book of Virtue) under a 95 foot figure (Wealth and Love). Three raised fingers for the three books. A palm-leaf manuscript in the left hand.</td>
+<td><code>pedestal</code> and <code>figure</code> proportions on every full-screen layout. The three-stroke book mark. Palm leaf as the reading surface.</td>
+</tr>
+<tr>
+<td>Valluvar Kottam, Chennai</td>
+<td>All 1,330 couplets cut into granite. A stone temple chariot rising in tiers from a base carved with the 133 chapters.</td>
+<td>The Slab. The three book blocks on the splash, sized 38 : 70 : 25. <code>karungal</code> granite for the app shell.</td>
+</tr>
+<tr>
+<td>Chola temples and bronzes, Thanjavur</td>
+<td>Inscriptions running along the moulded plinth. Paintings on lime plaster. Copper-alloy bronzes.</td>
+<td>The plinth rule under bars and slabs. <code>venkalam</code>, <code>patina</code>, <code>kaavi</code> and <code>manjal</code>.</td>
+</tr>
+<tr>
+<td>Palm-leaf manuscripts</td>
+<td>Letters are cut with a stylus, then rubbed with lampblack so they show. Leaves are strung on a cord through punched holes.</td>
+<td>The motion rule "incise, then ink". Leaf strips with cord holes. The Garland of beads on a cord.</td>
+</tr>
+<tr>
+<td>The threshold of a Tamil home</td>
+<td>A kolam drawn at the door each morning. Jasmine. Rain.</td>
+<td>The ground: a kolam pattern, floating jasmine, and small things from the kural on screen.</td>
+</tr>
+<tr>
+<td>Sangam landscapes (tinai)</td>
+<td>Five lands: hills, forest, farmland, seashore, dry land.</td>
+<td>Five <code>tinai-*</code> colours for illustration tags only.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sketch, never photograph.</strong> The ground may carry small line sketches of Thiruvalluvar's face, drawn by us in <code>venkalam</code> and never behind text. Do not trace the official portrait, and do not use photographs of the statue, the chariot or a temple as backgrounds.</p>
+<h2 id="principles">Principles</h2>
+<ol>
+<li><strong>The verse is the monument.</strong> The kural is the largest, most formal thing on the screen. Everything else is plinth.</li>
+<li><strong>Seven words on two lines.</strong> Every kural keeps its two lines in every layout and every language. Take the line break from the data; never re-break a kural.</li>
+<li><strong>Stone holds, leaf carries.</strong> Granite (<code>karungal</code>) is for things that stay put: app bar, stage, slab. Palm leaf (<code>olai</code>, <code>sangu</code>) is for things you read and touch.</li>
+<li><strong>Virtue is the base.</strong> Full-screen layouts split 38 to 95: a pedestal that carries the controls, a figure that carries the picture or the verse.</li>
+<li><strong>Every script is first class.</strong> Nothing in this system depends on Latin letters, capital letters or left-to-right reading.</li>
+<li><strong>Alive, not busy.</strong> The ground moves gently; the content never does. Nothing animates behind text a child is reading.</li>
+</ol>
+<h2 id="colour">Colour</h2>
+<ul>
+<li>Page ground is <code>olai</code>. Cards and tiles are <code>sangu</code>. Text is <code>mai</code>, secondary text <code>mai-soft</code>.</li>
+<li><code>karungal</code> is the shell. On it use <code>on-karungal</code>, <code>on-karungal-soft</code> and <code>karungal-line</code> only.</li>
+<li><code>manjal</code> means "do this" or "selected". It is always a fill with <code>on-manjal</code> text and, on a light ground, a 2px <code>mai</code> edge so the control reads at 3:1.</li>
+<li><code>kaavi</code> means "you are here": the current bead, the current tab, links, record. It also edges a wrong answer, always with words.</li>
+<li><code>manjal-wash</code> marks the sentence being read and a correct answer.</li>
+<li><code>venkalam</code> is ornament: moulding strokes, the cord, the kolam, the book mark, small labels. <code>patina</code> is information.</li>
+<li><code>tinai-*</code> never carry meaning alone. Pair each with a text label.</li>
+<li>Colours that must be told apart differ in lightness. Right and wrong answers also differ in words.</li>
+<li>Never write a raw colour in a page or a component. <code>build.py</code> checks every text pairing above at 4.5:1 and every control edge at 3:1 in both themes.</li>
+</ul>
+<h2 id="type">Type</h2>
+<div class="ref-table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Family</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kural (always Tamil)</td>
+<td>Tiro Tamil</td>
+<td>A literary book face. Regular weight, never bold, never letter-spaced.</td>
+</tr>
+<tr>
+<td>Display, Latin</td>
+<td>Castoro</td>
+<td>The Latin companion to the Tiro faces. Regular weight: set <code>font-weight: 400</code> on headings.</td>
+</tr>
+<tr>
+<td>Display, other scripts</td>
+<td>Tiro Tamil, Tiro Devanagari Hindi, Amiri (Arabic, 700 for headings), Frank Ruhl Libre (Hebrew), Noto Nastaliq Urdu</td>
+<td>Each language gets the book face of its own tradition.</td>
+</tr>
+<tr>
+<td>Text and controls</td>
+<td>Noto Sans with its script siblings</td>
+<td>One voice across all 48 languages.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>No all caps and no letter-spacing: most of our scripts have no capitals, and tracking breaks Tamil, Devanagari and Arabic.</li>
+<li>Smallest size is 13px. Story text is 17px.</li>
+<li>Line height by script: Latin 1.5 to 1.65, Tamil and Devanagari 1.6 to 1.7, Arabic and Hebrew 1.8 to 1.9, Nastaliq 2.2.</li>
+<li>Raise Arabic, Urdu and Hebrew sizes by about 10% to match the visual size of Latin.</li>
+<li>Labels grow up to 40% in translation. Buttons size to their text and wrap; never truncate.</li>
+<li><strong>Tamil never overflows.</strong> A Tamil word is never broken and never clipped. Containers size to the word and wrap to another row when a line is full.</li>
+<li>Use the type tokens: <code>font: var(--text-title)</code>, or the classes <code>kv-text-title</code> and so on.</li>
+</ul>
+<h2 id="shape-and-motif">Shape and motif</h2>
+<ul>
+<li><strong>Leaf strip</strong> (<code>kv-leaf</code>): a wide, low rectangle in <code>olai-deep</code>, <code>radius-leaf</code>, with one cord hole near each end. Holds the kural's words.</li>
+<li><strong>Slab</strong> (<code>kv-slab</code>): a <code>karungal</code> panel, <code>radius-leaf</code>, <code>incise</code> shadow, sitting on a plinth rule.</li>
+<li><strong>Plinth rule</strong> (<code>kv-plinth</code>): three stacked bands under bars and slabs: a hairline, a rounded 6px bar, a hairline. <code>venkalam</code> on leaf; on granite <code>karungal-line</code> hairlines with a <code>manjal</code> bar (<code>kv-plinth--stone</code>).</li>
+<li><strong>Bead</strong> (<code>kv-bead</code>): a circle on a 2px cord. Ten beads are one chapter.</li>
+<li><strong>Book mark</strong>: three upright strokes on a base line. The strokes are the three books.</li>
+</ul>
+<h3>The ground</h3>
+<p>The page ground is built in layers, back to front (<code>kv-ground</code>):</p>
+<ol>
+<li><code>olai</code> with <strong>leaf grain</strong>: a faint horizontal line every 7px, 5% <code>venkalam</code>.</li>
+<li>A <strong>kolam</strong> (<code>kv-kolam</code>): a looping line around a dot, tiled every 56px in <code>venkalam</code> at 16%.</li>
+<li><strong>Floating things</strong> in the page margins only, 4 to 8 per screen: jasmine flowers that bob (<code>kv-float</code>), and one small thing from the kural on screen, for example raindrops for the chapter on rain (<code>kv-drip</code>). The kural chooses the thing; default to jasmine alone.</li>
+<li><strong>Sketches</strong> (<code>kv-sketch</code>): two or three small line sketches of Thiruvalluvar's face that draw themselves, stay, then fade.</li>
+</ol>
+<p>Layers 3 and 4 move at three depths as the page scrolls (<code>kv-parallax</code>). The whole ground is decoration: <code>aria-hidden="true"</code>, <code>pointer-events: none</code>, never under body text, and still with Reduce Motion on.</p>
+<h2 id="direction">Direction</h2>
+<p>This is the rule set that matters most. The app runs in 48 languages; Arabic, Hebrew and Urdu read right to left.</p>
+<ol>
+<li>Set <code>lang</code> and <code>dir</code> on the root element from the chosen language. Nothing else switches direction.</li>
+<li>Lay out with flex, grid and logical properties only: <code>margin-inline</code>, <code>padding-inline</code>, <code>inset-inline-start</code>, <code>border-start-start-radius</code>, <code>text-align: start</code>. No <code>left</code>, <code>right</code>, <code>ml-*</code>, <code>pr-*</code> or <code>text-left</code> in layout code. <code>build.py</code> fails on a physical property in <code>components.css</code>.</li>
+<li>In a right-to-left language <strong>everything mirrors</strong>: brand to the right, controls to the left, columns swap sides, the Garland counts from the right, back and next arrows flip, sheets and drawers open from the other edge, and <strong>the audio player mirrors too</strong>: play on the right, parts and progress running right to left.</li>
+<li><strong>Two things never mirror</strong>, each inside its own <code>dir="ltr"</code> island:</li>
+<li>The kural. Tamil reads left to right in every language, so the first word is always the left tile and the ink sweep on the verse runs left to right.</li>
+<li>Time readouts and numbers inside them (<code>kv-time</code>). Format numbers with <code>Intl.NumberFormat</code> for the language; do not hard-code digits.</li>
+<li>Wrap any run of another script inside a sentence in <code>&lt;bdi&gt;</code> (a Tamil word, a Latin name inside Arabic).</li>
+<li>Icons that point (chevron, arrow, back, send, the play triangle) flip: give them <code>kv-points</code>. Icons that do not point (pause, star, lock, speaker, lamp) stay.</li>
+<li>Translate the chrome, not only the content: every label, title and <code>aria-label</code>.</li>
+<li>Test every screen in English, Tamil, Arabic and Urdu before it ships.</li>
+</ol>
+<h2 id="motion">Motion</h2>
+<p>One idea for content: <strong>incise, then ink</strong>. Content appears faint, as if cut by a stylus (<code>kv-cut</code>), then a dark sweep passes from the reading start and it turns to <code>mai</code> (<code>kv-ink</code>).</p>
+<ul>
+<li>Durations 400 to 900ms, ease-out. No bounce, no spin.</li>
+<li>Beads slide along the cord. Blocks rise from the plinth (<code>kv-rise</code>). Leaves grow from their start edge (<code>kv-leaf-in</code>).</li>
+<li>The splash runs once, in five beats: leaves, incise, ink, the three books rise, closing line. About 4.5 seconds. The title and Begin are visible from the first frame and a tap skips it.</li>
+<li>The ground floats slowly (7 to 10 seconds a cycle) and drifts on scroll at three depths.</li>
+<li>With Reduce Motion on, show the final state at once and stop the ground.</li>
+</ul>
+<h2 id="components">Components</h2>
+<p>Live examples with their markup are on the reference page. The rules:</p>
+<ul>
+<li><strong>Button</strong> (<code>kv-btn</code>): a pill that sizes to its label and wraps. <code>--primary</code> (<code>manjal</code>, one per screen), plain (outline), <code>--mark</code> (<code>kaavi</code>, record), <code>--quiet</code> (underlined link). 48px tall on phones, 44px minimum elsewhere.</li>
+<li><strong>Garland</strong> (<code>kv-garland</code>, <code>kv-bead</code>): the chapter's ten kurals as beads on a cord. It is the only pager. Current bead <code>aria-current="page"</code>, done beads <code>is-done</code>. Wraps to two rows of five on phones; never scrolls sideways.</li>
+<li><strong>Leaf and word tiles</strong> (<code>kv-leaf</code>, <code>kv-word</code>): the kural as tappable words on two leaf strips, one strip per line of the kural. Each tile holds the Tamil word and a syllable guide in the reader's script. Tiles size to their word and wrap. The selected tile is <code>aria-pressed="true"</code>.</li>
+<li><strong>Slab</strong> (<code>kv-slab</code>, <code>kv-verse</code>): a kural as an inscription on granite, for kurals with no picture, the splash and share cards. One per screen, on a plinth rule.</li>
+<li><strong>Player</strong> (<code>kv-player</code>): one play button and a track cut into the narration's parts (Story, Kural, Meaning), each sized by its real duration and tappable. No rewind, forward, loop or mute. With no narration, do not render it: show "Read this one together".</li>
+<li><strong>App bar and mode switch</strong> (<code>kv-bar</code>, <code>kv-switch</code>): granite, with a plinth rule along its lower edge. Brand, the Listen, Read, Make switch, language, garland count, Library, Grown-ups.</li>
+<li><strong>Card and highlight</strong> (<code>kv-card</code>, <code>kv-mark</code>): <code>sangu</code> surfaces for story and questions; <code>manjal-wash</code> for the sentence being read.</li>
+</ul>
+<h2 id="icons">Icons</h2>
+<p>2px rounded stroke, 24px grid, drawn in <code>currentColor</code>. No emoji anywhere: they render differently on every device and read differently across cultures.</p>
+<h2 id="words">Words</h2>
+<p>Sentence case. Short sentences a seven-year-old can read aloud. Name things by what the child does: Listen, Read, Make, Your turn. Tamil terms appear with their meaning the first time: "amizhtham, the nectar of our world". No em dashes.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Thiruvalluvar Statue: https://en.wikipedia.org/wiki/Thiruvalluvar_Statue</li>
+<li>The palm-leaf manuscript in the statue's hand: https://www.hinduismtoday.com/magazine/december-1993/1993-12-stunning-statue-coming-to-cape-comorin/</li>
+<li>Valluvar Kottam: https://en.wikipedia.org/wiki/Valluvar_Kottam and https://chennai.nic.in/tourist-place/valluvarkottam/</li>
+<li>Inscriptions along the base of the Brihadisvara temple: https://mcid.mcah.columbia.edu/node/233499</li>
+<li>Chola materials: https://www.thehistoryofart.org/global/cultures/chola-art/</li>
+</ul>
+</section>
+</main>
+<footer class="ref-foot">Code MIT, guidelines CC BY 4.0, fonts SIL Open Font License 1.1. <a href="https://github.com/sbmadhav/design-system/tree/main/kalvettu">Source on GitHub</a>.</footer>
+<script src="reference.js"></script>
+</body>
+</html>
