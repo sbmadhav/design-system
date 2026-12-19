@@ -37,6 +37,8 @@ from typing import NamedTuple
 from urllib.parse import urljoin, urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from publish import source_of  # noqa: E402
 LIVE = "https://sbmadhav.com/design-system/"
 PROBLEMS = ("not-loaded", "unknown-release", "differs", "redefined", "http-error")
 TEMPORARY = (408, 429)  # and every 5xx
@@ -49,10 +51,10 @@ class Source(NamedTuple):
     families: tuple = ()  # names that start like this belong to the tokens even when no release defines them
 
     def versions(self):
-        return json.loads((ROOT / self.prefix / "versions.json").read_text(encoding="utf-8"))
+        return json.loads(source_of(self.prefix + "versions.json").read_text(encoding="utf-8"))
 
     def release(self, version):
-        path = ROOT / self.prefix / "v" / version / self.file
+        path = source_of(f"{self.prefix}v/{version}/{self.file}")
         return path.read_bytes() if path.exists() else b""  # an early release can lack a theme added later
 
 
@@ -181,7 +183,7 @@ def text(body):
 @functools.lru_cache(maxsize=None)
 def own_files():
     """Every stylesheet this repo has published: never a site's own CSS, wherever the copy is served from."""
-    return {p.read_bytes() for d in ("v", "kalvettu/v", "core/v") for p in (ROOT / d).rglob("*.css")}
+    return {p.read_bytes() for d in ("v", "kalvettu/v", "core/v") for p in source_of(d).rglob("*.css")}
 
 
 # Checking one site

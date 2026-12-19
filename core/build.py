@@ -3,10 +3,12 @@
 
     python3 core/build.py [--check-immutable <git ref>]
 
-The repo's build.py runs this last, after tokens.css and kalvettu/tokens.css are written, because theme stylesheets are
+The repo's scripts/build.py runs this after the themes' own builds have written their tokens.css, because theme stylesheets are
 resolved from those files. Needs the markdown package (pip install markdown).
 
-Sources: contract.json, structure.css, core.js, themes/*.json, template.html, reference.js, README.md.
+Sources: contract.json, structure.css, core.js, template.html, reference.js, README.md, and ../themes/*/theme.json. Paths
+inside a theme.json, and in the comments of the files written here, are published ones (scripts/publish.py): both are
+part of released files, so they keep their wording.
 Checks: every theme fills every role, every {token} exists, contrast in every scheme, no raw colours in a theme map
 or in structure.css, logical properties only, no unknown or unused role, published versions unchanged."""
 import html, json, pathlib, re, shutil, subprocess, sys
@@ -15,13 +17,16 @@ import markdown
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent
+sys.path.insert(0, str(REPO / "scripts"))
+from publish import source_of  # noqa: E402
+
 CONTRACT = json.loads((HERE / "contract.json").read_text(encoding="utf-8"))
 VERSION = CONTRACT["version"]
 ROLES = {r["name"]: r for g in CONTRACT["groups"] for r in g["roles"]}
 SETTINGS = CONTRACT["settings"]  # a card and the app bar: places where some roles may differ from the page
 SETTING_ROLES = [n for n, r in ROLES.items() if r.get("setting")]
 OPTIONAL = {"default", "same"}
-MAPS = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "themes").glob("*.json"))]
+MAPS = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((REPO / "themes").glob("*/theme.json"))]
 PUBLISHED = ["core.css", "core.js", "contract.json"] + [f"themes/{t['id']}.css" for t in MAPS]
 RAW = re.compile(r"#[0-9A-Fa-f]{3,8}\b|\brgba?\(|\bhsla?\(")
 PHYSICAL = re.compile(r"(?<![\w-])(?:margin|padding|border|inset)-(?:left|right)\b|(?<![\w-])(?:left|right)\s*:"
@@ -55,9 +60,9 @@ def sources(t):
     """The theme's tokens in each of its schemes, and its @font-face rules. Tokens come from a generated tokens.css,
     or are written in the map itself when the theme has no token files in this repo."""
     if isinstance(t["tokens"], dict):
-        faces = re.findall(r"^@font-face .*$", (REPO / t["fonts"]["from"]).read_text(encoding="utf-8"), re.M)
+        faces = re.findall(r"^@font-face .*$", source_of(t["fonts"]["from"]).read_text(encoding="utf-8"), re.M)
         return {s: t["tokens"] for s in t["schemes"]}, [f for f in faces if any(re.search(rf'font-family: "?{n}"?;', f) for n in t["fonts"]["families"])]
-    css = (REPO / t["tokens"]).read_text(encoding="utf-8")
+    css = source_of(t["tokens"]).read_text(encoding="utf-8")
     found, out, tokens = blocks(css), {}, {}
     for scheme, s in t["schemes"].items():  # dark adds to light, as it does in the page
         for wanted in s["selectors"]:
@@ -112,7 +117,7 @@ for t in MAPS:
             css += (f"\n/* {s['name']}, when the system is {scheme} and the page has not asked for {base['name']} */\n@media (prefers-color-scheme: {scheme}) {{\n"
                     f"  {me}:not([data-theme=\"{base['value']}\"]) {{\n{declare(values[scheme], scheme, '    ')}\n  }}\n}}\n")
         css += f"\n/* {s['name']} */\n{me}[data-theme=\"{s['value']}\"] {{\n{declare(values[scheme], scheme)}\n}}\n"
-    (HERE / "themes" / f"{t['id']}.css").write_text(css, encoding="utf-8")
+    source_of(f"core/themes/{t['id']}.css").write_text(css, encoding="utf-8")
 
 # ---------- core.css ----------
 STRUCTURE = (HERE / "structure.css").read_text(encoding="utf-8")
@@ -292,7 +297,7 @@ page = f"""<!doctype html>
 vdir = HERE / "v" / VERSION
 for f in PUBLISHED:
     (vdir / f).parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(HERE / f, vdir / f)
+    shutil.copyfile(source_of(f"core/{f}"), vdir / f)
 extra = sorted(p.relative_to(vdir).as_posix() for p in vdir.rglob("*") if p.is_file() and p.relative_to(vdir).as_posix() not in PUBLISHED)
 problems += [f"v/{VERSION}/{f} is not a published file: remove it" for f in extra]
 versions = sorted((p.name for p in (HERE / "v").iterdir() if re.fullmatch(r"\d+\.\d+\.\d+", p.name)), key=lambda v: tuple(map(int, v.split("."))))

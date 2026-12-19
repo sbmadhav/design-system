@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] Ran `python3 scripts/build.py` and committed what it generated (`tokens.css`, `index.html`, `template.html`, `v/<version>/`, `versions.json`)
+- [ ] Ran `python3 scripts/build.py` and committed what it generated
 - [ ] Changed a published file? Bumped `version` in `tokens.json` (published versions under `v/` never change)
 - [ ] Behavior changes update or add the matching Playwright test in `tests/e2e/`, and `npx playwright test` passes
 - [ ] Tokens only, no raw hex

@@ -4,10 +4,10 @@ paddings are tokens, control heights are tokens, and versions.json lists every r
     python3 -m unittest discover -s tests/unit"""
 import json, pathlib, re, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-CSS = (ROOT / "components.css").read_text()
-TOKENS = (ROOT / "tokens.css").read_text()
-VERSIONS = json.loads((ROOT / "versions.json").read_text())
+HARBOR = pathlib.Path(__file__).resolve().parent.parent.parent / "themes/harbor"
+CSS = (HARBOR / "components.css").read_text()
+TOKENS = (HARBOR / "tokens.css").read_text()
+VERSIONS = json.loads((HARBOR / "versions.json").read_text())
 
 # (selector, declarations) for every rule, including those inside @media blocks; comments removed first
 FLAT = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
@@ -75,7 +75,7 @@ class Tokens(unittest.TestCase):
         self.assertEqual(VERSIONS["latest"], "2.2.0")
         for v in ["2.1.0", "2.2.0"]:
             self.assertIn(v, VERSIONS["versions"])
-            self.assertTrue((ROOT / "v" / v / "components.css").is_file(), f"v/{v}/components.css")
+            self.assertTrue((HARBOR / "v" / v / "components.css").is_file(), f"v/{v}/components.css")
 
 
 class EveryValueAToken(unittest.TestCase):

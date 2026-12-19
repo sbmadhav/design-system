@@ -2,9 +2,9 @@
 """Kalvettu design system: generate tokens.css, index.html, v/<version>/ and versions.json from tokens.json
 and README.md, then check them.
 
-    python3 kalvettu/build.py [--check-immutable <git ref>]
+    python3 themes/kalvettu/build.py [--check-immutable <git ref>]
 
-The repo's build.py runs this as its last step, so `python3 build.py`, the pre-commit hook and CI cover both
+The repo's scripts/build.py runs this, so `python3 scripts/build.py`, the pre-commit hook and CI cover both
 design systems. Needs the markdown package (pip install markdown).
 
 Sources (edit these): tokens.json, README.md, components.css, reference.js, motifs/, fonts/.
@@ -18,7 +18,7 @@ import html, json, pathlib, re, shutil, subprocess, sys
 import markdown
 
 HERE = pathlib.Path(__file__).resolve().parent
-REPO = HERE.parent
+REPO = HERE.parent.parent
 BASE = "/design-system/kalvettu/"
 T = json.loads((HERE / "tokens.json").read_text(encoding="utf-8"))
 NAME, VERSION = T["name"], T["version"]

@@ -5,8 +5,8 @@ import { test, expect } from './fixtures';
 /* The reference page at /design-system/: it is generated from README.md and tokens.json by build.py,
    so these checks read tokens.json from this checkout and compare the live page against it. */
 
-const REPO = path.resolve(__dirname, '..', '..', '..');
-const tokens = JSON.parse(readFileSync(path.join(REPO, 'tokens.json'), 'utf8'));
+const HARBOR = path.resolve(__dirname, '..', '..', '..', 'themes', 'harbor');
+const tokens = JSON.parse(readFileSync(path.join(HARBOR, 'tokens.json'), 'utf8'));
 const COLORS: { name: string; value: { daybreak: string; 'deep-space': string } }[] = tokens.color.tokens;
 
 test('reference page renders cleanly: headings, swatches and components', async ({ page, issues }) => {

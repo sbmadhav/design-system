@@ -1,6 +1,6 @@
 # Repo layout: published paths stay, everything else has a folder
 
-Status: proposed (2026-12-19).
+Status: accepted (2026-12-19). Points 1 and 2 were replaced the same day by [ADR 0004](0004-themes-folders.md): published files moved into `themes/`, and a build keeps their URLs. Points 3 and 4 stand.
 
 GitHub Pages publishes this repo as it is, so a file's path is its URL. The root mixed files that other sites load with tools, tests and notes that nobody should load, and `_config.yml` had to name each of those one by one.
 

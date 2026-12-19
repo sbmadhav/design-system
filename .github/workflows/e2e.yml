@@ -38,19 +38,12 @@ jobs:
         if: github.event_name == 'push'
         working-directory: .
         run: |
-          files="tokens.css components.css index.html versions.json core/core.css core/index.html"
           for i in $(seq 1 45); do
-            pending=""
-            for f in $files; do
-              want=$(sha256sum "$f" | cut -d' ' -f1)
-              got=$(curl -fsSL "$BASE_URL/design-system/$f?deploy-check=$GITHUB_SHA-$i" | sha256sum | cut -d' ' -f1) || got=""
-              [ "$want" = "$got" ] || pending="$pending $f"
-            done
-            if [ -z "$pending" ]; then echo "Live site matches $GITHUB_SHA"; exit 0; fi
-            echo "Attempt $i: waiting for$pending"
+            if python3 scripts/publish.py --live; then echo "Live site matches $GITHUB_SHA"; exit 0; fi
+            echo "Attempt $i: waiting"
             sleep 20
           done
-          echo "::warning::Live files still differ from $GITHUB_SHA after about 15 minutes ($pending). Testing what is live."
+          echo "::warning::Live files still differ from $GITHUB_SHA after about 15 minutes. Testing what is live."
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:

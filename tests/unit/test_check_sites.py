@@ -10,13 +10,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import check_sites  # noqa: E402
 
 DS = "https://sbmadhav.com/design-system/"
-LATEST = json.loads((ROOT / "versions.json").read_text())["latest"]
+LATEST = json.loads((ROOT / "themes/harbor/versions.json").read_text())["latest"]
 OLD = "2.1.0"
 PAGE = "https://example.test/"
 
 
 def release(version, name="tokens.css"):
-    return (ROOT / "v" / version / name).read_bytes()
+    return (ROOT / "themes/harbor/v" / version / name).read_bytes()
 
 
 def link(*hrefs):
@@ -262,10 +262,6 @@ class TheList(unittest.TestCase):
             if site["theme"] == "harbor":
                 for names in site.get("overrides", {}).values():
                     self.assertLessEqual({n.removeprefix("--") for n in names}, tokens)
-
-    def test_the_check_stays_out_of_the_published_site(self):
-        excluded = (ROOT / "_config.yml").read_text().splitlines()
-        self.assertIn("  - scripts/", excluded)
 
 
 if __name__ == "__main__":

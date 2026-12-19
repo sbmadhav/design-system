@@ -1,6 +1,6 @@
-// Serves this checkout at /design-system/ for local end-to-end runs. Everything else (/assets/ fonts, the
+// Serves this checkout's build (_site/) at /design-system/ for local end-to-end runs. Everything else (/assets/ fonts, the
 // Explore menu, analytics, the profile photo) comes from the live site, so the pages run as on sbmadhav.com
-// but with this branch's files. Run python3 scripts/build.py first so the generated files are current.
+// but with this branch's files. Run python3 scripts/build.py first.
 //   node tests/e2e/local-server.mjs [port]          (default 8123)
 //   BASE_URL=http://127.0.0.1:8123 npx playwright test
 import http from 'node:http';
@@ -8,14 +8,11 @@ import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = await realpath(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'));
+const root = await realpath(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '_site')).catch(() => { throw new Error('No _site/: run python3 scripts/build.py first'); });
 const port = +(process.argv[2] || process.env.PORT || 8123);
 const LIVE = 'https://sbmadhav.com';
 const PREFIX = '/design-system/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.py': 'text/x-python', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
-// Repo-only paths that GitHub Pages does not publish (see _config.yml exclude)
-const BLOCKED = /^\/(scripts|docs|tests|node_modules|__pycache__|\.git|\.github|\.githooks)(\/|$)|^\/(CLAUDE|README|LICENSE-CONTENT)\.md$|^\/(LICENSE|_config\.yml|\.gitignore)$|^\/(kalvettu|core)\/(build\.py|README\.md)$/;
-
 async function proxy(req, res) {
   const r = await fetch(LIVE + req.url, { redirect: 'manual' });
   const headers = {};
@@ -32,7 +29,7 @@ http.createServer(async (req, res) => {
     if (pathname === '/design-system') { res.writeHead(301, { location: PREFIX + url.search }); return res.end(); }
     if (!pathname.startsWith(PREFIX)) return await proxy(req, res);
     // Resolve dot segments and encoded separators, follow symlinks (realpath), and only then check that the
-    // file is inside the checkout (root + separator) and not repo-only, so nothing can hide behind "..", "%2F"
+    // file is inside _site/ (root + separator), so nothing can hide behind "..", "%2F"
     // or a link that points elsewhere.
     const inside = q => q === root || q.startsWith(root + path.sep);
     let p = path.resolve(root, '.' + '/' + pathname.slice(PREFIX.length));
@@ -42,7 +39,6 @@ http.createServer(async (req, res) => {
     p = await realpath(p).catch(() => null);
     if (!p) { res.writeHead(404); return res.end('Not found'); }
     if (!inside(p)) { res.writeHead(403); return res.end(); }
-    if (BLOCKED.test('/' + path.relative(root, p).split(path.sep).join('/'))) { res.writeHead(404); return res.end('Not found'); }
     const body = await readFile(p).catch(() => null);
     if (!body) { res.writeHead(404); return res.end('Not found'); }
     res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-cache' });

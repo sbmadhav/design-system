@@ -2,11 +2,11 @@
     python3 -m unittest discover -s tests/unit"""
 import pathlib, sys, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(ROOT))
+HARBOR = pathlib.Path(__file__).resolve().parent.parent.parent / "themes/harbor"
+sys.path.insert(0, str(HARBOR))
 import compose  # noqa: E402
 
-PARTIAL = (ROOT / "header.html").read_text()
+PARTIAL = (HARBOR / "header.html").read_text()
 NAV = '<nav class="md-nav"><a href="#a">A</a></nav>'
 
 
@@ -26,7 +26,7 @@ class GoodPages(unittest.TestCase):
         self.assertEqual(compose.compose(once, PARTIAL), once)
 
     def test_template_and_partial_are_valid(self):
-        compose.compose((ROOT / "template.html").read_text(), PARTIAL)
+        compose.compose((HARBOR / "template.html").read_text(), PARTIAL)
 
 
 class BadPages(unittest.TestCase):
@@ -70,7 +70,7 @@ class BadPages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             f = pathlib.Path(d, "p.html"); src = page(f"<!-- slot:nav -->{NAV}")
             f.write_text(src)
-            r = subprocess.run([sys.executable, str(ROOT / "compose.py"), str(ROOT / "header.html"), str(f)], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, str(HARBOR / "compose.py"), str(HARBOR / "header.html"), str(f)], capture_output=True, text=True)
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("never closed", r.stderr)
             self.assertEqual(f.read_text(), src)

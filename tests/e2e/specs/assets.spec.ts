@@ -5,8 +5,8 @@ import { test, expect } from './fixtures';
 /* Published files: other pages across sbmadhav.com link these paths, so they must stay served.
    Pure HTTP checks, so they run once (chromium project). */
 
-const REPO = path.resolve(__dirname, '..', '..', '..');
-const ICONS = readdirSync(path.join(REPO, 'icons')).filter(f => f.endsWith('.svg')).sort();
+const HARBOR = path.resolve(__dirname, '..', '..', '..', 'themes', 'harbor');
+const ICONS = readdirSync(path.join(HARBOR, 'icons')).filter(f => f.endsWith('.svg')).sort();
 
 test.describe('published files', () => {
   test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'chromium', 'HTTP-only checks run once, in the chromium project'));
@@ -42,7 +42,7 @@ test.describe('published files', () => {
       }
     }
     // The live file is the committed one
-    expect(j).toEqual(JSON.parse(readFileSync(path.join(REPO, 'tokens.json'), 'utf8')));
+    expect(j).toEqual(JSON.parse(readFileSync(path.join(HARBOR, 'tokens.json'), 'utf8')));
   });
 
   test(`every icon in icons/ is served (${ICONS.length} files)`, async ({ request }) => {
@@ -59,7 +59,7 @@ test.describe('published files', () => {
   });
 
   test('icons referenced by index.html and README.md exist in icons/', async () => {
-    const src = readFileSync(path.join(REPO, 'index.html'), 'utf8') + readFileSync(path.join(REPO, 'README.md'), 'utf8');
+    const src = readFileSync(path.join(HARBOR, 'index.html'), 'utf8') + readFileSync(path.join(HARBOR, 'README.md'), 'utf8');
     const refs = [...new Set([...src.matchAll(/icons\/([\w-]+\.svg)/g)].map(m => m[1]))];
     expect(refs.length).toBeGreaterThan(0);
     for (const r of refs) expect(ICONS, `icons/${r}`).toContain(r);
@@ -77,8 +77,8 @@ test.describe('published files', () => {
   });
 
   test('versions.json lists the current version, and each pinned file matches the latest and this checkout', async ({ request }) => {
-    const local = JSON.parse(readFileSync(path.join(REPO, 'versions.json'), 'utf8'));
-    const version = JSON.parse(readFileSync(path.join(REPO, 'tokens.json'), 'utf8')).version;
+    const local = JSON.parse(readFileSync(path.join(HARBOR, 'versions.json'), 'utf8'));
+    const version = JSON.parse(readFileSync(path.join(HARBOR, 'tokens.json'), 'utf8')).version;
     const r = await request.get('/design-system/versions.json');
     expect(r.status()).toBe(200);
     const live = await r.json();
@@ -90,17 +90,17 @@ test.describe('published files', () => {
       expect(pinned.status(), f).toBe(200);
       const body = await pinned.text();
       expect(body, `v/${version}/${f} equals the latest /design-system/${f}`).toBe(await (await request.get(`/design-system/${f}`)).text());
-      expect(body, `v/${version}/${f} equals this checkout`).toBe(readFileSync(path.join(REPO, 'v', version, f), 'utf8'));
+      expect(body, `v/${version}/${f} equals this checkout`).toBe(readFileSync(path.join(HARBOR, 'v', version, f), 'utf8'));
     }
     expect((await request.get(`/design-system/v/${version}/tokens.css`)).headers()['content-type']).toMatch(/^text\/css/);
     expect((await request.get(`/design-system/v/${version}/header.js`)).headers()['content-type']).toMatch(/javascript/);
   });
 
   test('every published version is still served, unchanged', async ({ request }) => {
-    const { versions, files } = JSON.parse(readFileSync(path.join(REPO, 'versions.json'), 'utf8'));
+    const { versions, files } = JSON.parse(readFileSync(path.join(HARBOR, 'versions.json'), 'utf8'));
     for (const v of versions as string[]) {
       for (const f of files as string[]) {
-        const local = path.join(REPO, 'v', v, f);
+        const local = path.join(HARBOR, 'v', v, f);
         let want: string;
         try { want = readFileSync(local, 'utf8'); } catch { continue; } // a file added in a later version
         const r = await request.get(`/design-system/v/${v}/${f}`);
@@ -110,8 +110,8 @@ test.describe('published files', () => {
     }
   });
 
-  test('repo-only files are not published (_config.yml exclude)', async ({ request }) => {
-    for (const f of ['README.md', 'CLAUDE.md', 'scripts/build.py', 'scripts/sites.json', 'tests/e2e/package.json', 'tests/e2e/playwright.config.ts', 'docs/adr/0001-versioned-releases-and-shared-header.md']) {
+  test('repo-only files are not published (scripts/publish.py)', async ({ request }) => {
+    for (const f of ['README.md', 'CLAUDE.md', 'scripts/build.py', 'scripts/sites.json', 'build.py', 'themes/harbor/tokens.css', 'themes/kalvettu/tokens.css', 'tests/e2e/package.json', 'tests/e2e/playwright.config.ts', 'docs/adr/0001-versioned-releases-and-shared-header.md']) {
       expect((await request.get(`/design-system/${f}`)).status(), f).toBe(404);
     }
   });
