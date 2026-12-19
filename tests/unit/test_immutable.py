@@ -1,10 +1,10 @@
-"""build.py --check-immutable: a version published in git REF may not gain, lose or change a file.
+"""themes/harbor/build.py --check-immutable: a version published in git REF may not gain, lose or change a file.
 Builds a throwaway copy of the repo in a temporary git repository. Needs the markdown package.
     python3 -m unittest discover -s tests/unit"""
 import json, os, pathlib, shutil, subprocess, sys, tempfile, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-SOURCES = ["scripts/build.py", "compose.py", "tokens.json", "README.md", "header.html", "music.html", "header.js", "components.css", "template.html", "icons"]
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent / "themes/harbor"
+SOURCES = ["build.py", "compose.py", "tokens.json", "README.md", "header.html", "music.html", "header.js", "components.css", "template.html", "icons"]
 # Git hooks export GIT_DIR, GIT_INDEX_FILE and friends. Without removing them, the git commands below would act
 # on the repository being committed to instead of the throwaway one (a real hazard: the pre-commit hook runs this).
 ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -18,10 +18,9 @@ class Immutable(unittest.TestCase):
         self.d = pathlib.Path(self.tmp.name)
         for s in SOURCES:
             src = ROOT / s
-            (self.d / s).parent.mkdir(parents=True, exist_ok=True)
             (shutil.copytree if src.is_dir() else shutil.copyfile)(src, self.d / s)
         self.version = json.loads((self.d / "tokens.json").read_text())["version"]
-        self.run_ok([sys.executable, "scripts/build.py"])
+        self.run_ok([sys.executable, "build.py"])
         self.run_ok(GIT + ["init", "-q"])
         top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=self.d, env=ENV, capture_output=True, text=True).stdout.strip()
         assert pathlib.Path(top).resolve() == self.d.resolve(), f"refusing to run: git resolves to {top}, not the temp repo"
@@ -37,7 +36,7 @@ class Immutable(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def check(self):
-        return subprocess.run([sys.executable, "scripts/build.py", "--check-immutable", "HEAD"], cwd=self.d, env=ENV, capture_output=True, text=True)
+        return subprocess.run([sys.executable, "build.py", "--check-immutable", "HEAD"], cwd=self.d, env=ENV, capture_output=True, text=True)
 
     def test_unchanged_passes(self):
         self.assertEqual(self.check().returncode, 0)

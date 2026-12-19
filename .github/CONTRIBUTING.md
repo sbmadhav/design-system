@@ -7,7 +7,7 @@ Thanks for taking the time to help. This repo holds the tokens, components and p
 - Accessibility fixes: contrast that misses WCAG 2.1 AA in either scheme, focus styles, reduced motion.
 - Bug fixes in `components.css` and `template.html`, in either color scheme or in kid mode.
 - Clearer guidelines in `README.md` (it is also the source of the reference page).
-- Fixes to `scripts/build.py`.
+- Fixes to the build scripts.
 
 ## What is not
 
@@ -41,18 +41,18 @@ git config core.hooksPath .githooks   # turn on the pre-commit hook
 python3 scripts/build.py
 ```
 
-To preview with fonts and the site chrome, run `node tests/e2e/local-server.mjs` and open http://127.0.0.1:8123/design-system/. It serves this checkout and takes everything else (fonts, the Explore menu) from the live site.
+To preview with fonts and the site chrome, run `python3 scripts/build.py`, then `node tests/e2e/local-server.mjs`, and open http://127.0.0.1:8123/design-system/. It serves the built site and takes everything else (fonts, the Explore menu) from the live site.
 
 ## Checks
 
 | Check | Command |
 |---|---|
 | Generated files are current, contrast, token coverage, no raw colours | `python3 scripts/build.py && git diff --exit-code` |
-| Published versions are unchanged | `python3 scripts/build.py --check-immutable origin/main` |
+| Published URLs and versions are unchanged | `python3 scripts/build.py --check-immutable origin/main` |
 | Unit tests (compose.py, the immutable-version check) | `python3 -m unittest discover -s tests/unit` |
 | End-to-end tests | `cd tests/e2e && npm ci && npx playwright test` |
 
-`tokens.json` and `README.md` are the sources; `tokens.css`, `index.html`, the header block in `template.html`, `v/<version>/` and `versions.json` are generated. Never edit the generated files by hand. Run `python3 scripts/build.py` and commit what it changes with your change. The pre-commit hook and CI both run this check.
+Harbor's files are in `themes/harbor/`: `tokens.json` and `README.md` are the sources; `tokens.css`, `index.html`, the header block in `template.html`, `v/<version>/` and `versions.json` are generated. Never edit the generated files by hand. Run `python3 scripts/build.py` and commit what it changes with your change. The pre-commit hook and CI both run this check.
 
 Every release is also published at `/design-system/v/<version>/`, and a published version never changes. If your change touches a published file (`tokens.css`, `tokens.json`, `components.css`, `header.html`, `music.html`, `header.js`, `compose.py`), bump `version` in `tokens.json`: a patch for a fix, a minor version for anything new, a major version for a rename or removal. See `docs/adr/0001-versioned-releases-and-shared-header.md`.
 
@@ -74,7 +74,7 @@ The tests run against the live https://sbmadhav.com/design-system/ by default. S
 
 ## Repo-only files
 
-GitHub Pages publishes every file it is not told to skip. If you add a file that is not part of the published design system, add it to `exclude` in `_config.yml`.
+`scripts/publish.py` decides what is published: every file in `core/`, `themes/harbor/` and `themes/kalvettu/`, except each folder's `build.py` and `README.md`. Keep a file that is not part of the published design system out of those folders.
 
 ## Security problems
 

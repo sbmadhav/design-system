@@ -5,7 +5,8 @@ The immutability tests build a throwaway copy in a temporary git repository. Nee
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-K = ROOT / "kalvettu"
+HARBOR = ROOT / "themes/harbor"
+K = ROOT / "themes/kalvettu"
 TOKENS = json.loads((K / "tokens.json").read_text(encoding="utf-8"))
 CSS = (K / "tokens.css").read_text(encoding="utf-8")
 COMPONENTS = (K / "components.css").read_text(encoding="utf-8")
@@ -128,8 +129,8 @@ class Apart(unittest.TestCase):
 
     def test_harbor_does_not_load_kalvettu(self):
         for f in ("tokens.css", "components.css", "template.html", "header.html", "header.js"):
-            self.assertNotIn("kalvettu", (ROOT / f).read_text(encoding="utf-8").lower(), f)
-        page = (ROOT / "index.html").read_text(encoding="utf-8")  # its guide may link to Kalvettu
+            self.assertNotIn("kalvettu", (HARBOR / f).read_text(encoding="utf-8").lower(), f)
+        page = (HARBOR / "index.html").read_text(encoding="utf-8")  # its guide may link to Kalvettu
         self.assertNotRegex(page, r'<(?:link|script|img)\b[^>]*kalvettu')
 
     def test_kalvettu_does_not_load_harbor(self):
@@ -137,19 +138,14 @@ class Apart(unittest.TestCase):
             for other in ("/design-system/tokens.css", "/design-system/components.css", "/design-system/header.js", "kidmode", "/assets/explore.js"):
                 self.assertNotIn(other, text)
 
-    def test_repo_only_files_stay_out_of_the_published_site(self):
-        config = (ROOT / "_config.yml").read_text(encoding="utf-8")
-        for f in ("kalvettu/build.py", "kalvettu/README.md"):
-            self.assertIn(f"- {f}\n", config)
-
 
 class Immutable(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.d = pathlib.Path(self.tmp.name)
-        shutil.copytree(K, self.d / "kalvettu")
-        self.k = self.d / "kalvettu"
-        self.run_ok([sys.executable, "kalvettu/build.py"])
+        shutil.copytree(K, self.d / "themes/kalvettu")
+        self.k = self.d / "themes/kalvettu"
+        self.run_ok([sys.executable, "themes/kalvettu/build.py"])
         self.run_ok(GIT + ["init", "-q"])
         top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=self.d, env=ENV, capture_output=True, text=True).stdout.strip()
         assert pathlib.Path(top).resolve() == self.d.resolve(), f"refusing to run: git resolves to {top}, not the temp repo"
@@ -164,7 +160,7 @@ class Immutable(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def check(self):
-        return subprocess.run([sys.executable, "kalvettu/build.py", "--check-immutable", "HEAD"], cwd=self.d, env=ENV, capture_output=True, text=True)
+        return subprocess.run([sys.executable, "themes/kalvettu/build.py", "--check-immutable", "HEAD"], cwd=self.d, env=ENV, capture_output=True, text=True)
 
     def bump(self):
         t = json.loads((self.k / "tokens.json").read_text(encoding="utf-8"))
@@ -184,14 +180,14 @@ class Immutable(unittest.TestCase):
             f.write("\n.kv-new { display: block; }\n")
         r = self.check()
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn(f"kalvettu/v/{VERSION}/components.css differs from HEAD", r.stderr)
+        self.assertIn(f"themes/kalvettu/v/{VERSION}/components.css differs from HEAD", r.stderr)
 
     def test_adding_a_file_to_an_older_version_fails(self):
         self.bump()
         (self.k / "v" / VERSION / "extra.js").write_text("alert(1)")
         r = self.check()
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn(f"kalvettu/v/{VERSION}/extra.js was added", r.stderr)
+        self.assertIn(f"themes/kalvettu/v/{VERSION}/extra.js was added", r.stderr)
 
     def test_deleting_an_older_version_fails(self):
         self.bump()
@@ -204,7 +200,7 @@ class Immutable(unittest.TestCase):
         (self.k / "motifs" / "kolam.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>")
         r = self.check()
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("kalvettu/motifs/kolam.svg differs from HEAD", r.stderr)
+        self.assertIn("themes/kalvettu/motifs/kolam.svg differs from HEAD", r.stderr)
 
 
 if __name__ == "__main__":

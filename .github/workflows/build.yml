@@ -1,5 +1,7 @@
 name: Build
 
+# Build and check on every pull request and push; on main, publish _site/ to GitHub Pages.
+
 on:
   push:
     branches: [main]
@@ -13,6 +15,9 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
@@ -24,6 +29,8 @@ jobs:
         run: pip install markdown
 
       - name: Build
+
+# Build and check on every pull request and push; on main, publish _site/ to GitHub Pages.
         run: python3 scripts/build.py
 
       - name: Unit tests (compose.py, the immutable-version check)
@@ -36,9 +43,9 @@ jobs:
             exit 1
           }
 
-      # A version published under v/ never changes (docs/adr/0001). Compare with the base branch on pull
+      # A URL that pages use never goes away, and a version published under v/ never changes (docs/adr/0001). Compare with the base branch on pull
       # requests and with the previous commit on pushes; a change to a published file needs a new version.
-      - name: Published versions are unchanged
+      - name: Published URLs and versions are unchanged
         if: github.event_name != 'workflow_dispatch'
         env:
           EVENT: ${{ github.event_name }}
@@ -55,3 +62,38 @@ jobs:
             echo "No base commit to compare with"; exit 0
           fi
           python3 scripts/build.py --check-immutable "$base"
+
+      # The repo's folders are not its URLs (docs/adr/0004), so Pages must publish _site/. If it published the branch
+      # instead, every stylesheet other sites load would be a 404. This keeps such a change from being merged.
+      - name: Pages deploys from GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          [ "$type" = "workflow" ] || {
+            echo "::error::GitHub Pages publishes from a branch (build_type: $type). In Settings, Pages, set Source to GitHub Actions, then re-run this job. Do not merge before that."
+            exit 1
+          }
+
+      - name: Keep the built site for the deploy
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

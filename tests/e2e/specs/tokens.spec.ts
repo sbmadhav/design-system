@@ -5,9 +5,9 @@ import { test, expect, type Page } from './fixtures';
 /* Tokens: every token in tokens.json is emitted by tokens.css (themed ones in each of the five scheme blocks),
    resolves in the browser in both schemes, and the category colours meet AA and stay distinct in both. */
 
-const REPO = path.resolve(__dirname, '..', '..', '..');
-const T = JSON.parse(readFileSync(path.join(REPO, 'tokens.json'), 'utf8'));
-const CSS = readFileSync(path.join(REPO, 'tokens.css'), 'utf8');
+const HARBOR = path.resolve(__dirname, '..', '..', '..', 'themes', 'harbor');
+const T = JSON.parse(readFileSync(path.join(HARBOR, 'tokens.json'), 'utf8'));
+const CSS = readFileSync(path.join(HARBOR, 'tokens.css'), 'utf8');
 type Tok = { name: string; value: string | Record<string, string> };
 const THEMED: string[] = [...T.color.tokens, ...T.shadow.tokens, ...T.theme.tokens, ...T.effect.tokens].map((t: Tok) => t.name);
 const STATIC: string[] = ['spacing', 'radius', 'size', 'z', 'motion'].flatMap(g => T[g].tokens.map((t: Tok) => t.name));

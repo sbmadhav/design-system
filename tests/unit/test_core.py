@@ -5,9 +5,11 @@ import json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 C = ROOT / "core"
+sys.path.insert(0, str(ROOT / "scripts"))
+from publish import source_of  # noqa: E402
 CONTRACT = json.loads((C / "contract.json").read_text(encoding="utf-8"))
 ROLES = {r["name"]: r for g in CONTRACT["groups"] for r in g["roles"]}
-THEMES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (C / "themes").glob("*.json")}
+THEMES = {p.parent.name: json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "themes").glob("*/theme.json")}
 STRUCTURE = re.sub(r"/\*.*?\*/", "", (C / "structure.css").read_text(encoding="utf-8"), flags=re.S)
 CORE = (C / "core.css").read_text(encoding="utf-8")
 
@@ -18,7 +20,7 @@ GIT = ["git", "-c", "user.email=test@example.com", "-c", "user.name=test", "-c",
 
 
 def css(theme):
-    return (C / "themes" / f"{theme}.css").read_text(encoding="utf-8")
+    return (ROOT / "themes" / theme / "theme.css").read_text(encoding="utf-8")
 
 
 class Headless(unittest.TestCase):
@@ -62,13 +64,13 @@ class Themes(unittest.TestCase):
         self.assertEqual({n for n in THEMES if "prefers-color-scheme" in css(n)}, {"harbor"})
 
     def test_values_come_from_the_themes_own_tokens(self):
-        harbor = {t["name"]: t["value"]["daybreak"] for t in json.loads((ROOT / "tokens.json").read_text())["color"]["tokens"]}
-        kalvettu = {t["name"]: t["value"]["day"] for t in json.loads((ROOT / "kalvettu/tokens.json").read_text())["color"]["tokens"]}
+        harbor = {t["name"]: t["value"]["daybreak"] for t in json.loads((ROOT / "themes/harbor/tokens.json").read_text())["color"]["tokens"]}
+        kalvettu = {t["name"]: t["value"]["day"] for t in json.loads((ROOT / "themes/kalvettu/tokens.json").read_text())["color"]["tokens"]}
         self.assertIn(f"--ds-primary: {harbor['coral']};", css("harbor"))
         self.assertIn(f"--ds-primary: {kalvettu['manjal']};", css("kalvettu"))
 
     def test_links_to_patterns_have_targets(self):
-        pages = {"/design-system/": ROOT / "index.html", "/design-system/kalvettu/": ROOT / "kalvettu/index.html"}
+        pages = {"/design-system/": ROOT / "themes/harbor/index.html", "/design-system/kalvettu/": ROOT / "themes/kalvettu/index.html"}
         for t in THEMES.values():
             for p in t["patterns"]:
                 if "href" in p:
@@ -81,8 +83,8 @@ class Build(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.d = pathlib.Path(self.tmp.name)
         shutil.copytree(C, self.d / "core", ignore=shutil.ignore_patterns("__pycache__"))
-        (self.d / "kalvettu").mkdir()
-        for f in ("tokens.css", "kalvettu/tokens.css"):
+        for f in ("scripts/publish.py", "themes/harbor/tokens.css", "themes/kalvettu/tokens.css", *(f"themes/{t}/theme.json" for t in THEMES)):
+            (self.d / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / f, self.d / f)
         for cmd in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "published"]):
             subprocess.run(GIT + cmd, cwd=self.d, env=ENV, check=True, capture_output=True)
@@ -108,23 +110,23 @@ class Build(unittest.TestCase):
         self.assertEqual(self.build().returncode, 0, self.build().stderr)
 
     def test_a_missing_role_fails(self):
-        self.edit("core/themes/kalvettu.json", lambda t: t["roles"].pop("primary"))
+        self.edit("themes/kalvettu/theme.json", lambda t: t["roles"].pop("primary"))
         self.fails("role primary is missing")
 
     def test_an_unknown_token_fails(self):
-        self.edit("core/themes/harbor.json", lambda t: t["roles"].update(primary="{salmon}"))
+        self.edit("themes/harbor/theme.json", lambda t: t["roles"].update(primary="{salmon}"))
         self.fails("salmon is not one of the theme's tokens")
 
     def test_a_raw_colour_in_a_map_fails(self):
-        self.edit("core/themes/harbor.json", lambda t: t["roles"].update(primary="#ff0000"))
+        self.edit("themes/harbor/theme.json", lambda t: t["roles"].update(primary="#ff0000"))
         self.fails("has a raw colour")
 
     def test_low_contrast_inside_a_card_fails(self):
-        self.edit("core/themes/santa.json", lambda t: t["card"].pop("text"))  # snow text on a cream card
+        self.edit("themes/santa/theme.json", lambda t: t["card"].pop("text"))  # snow text on a cream card
         self.fails("card-text on card is")
 
     def change_a_harbor_token(self):
-        p = self.d / "tokens.css"
+        p = self.d / "themes/harbor/tokens.css"
         p.write_text(p.read_text(encoding="utf-8").replace("--radius-lg: 22px", "--radius-lg: 23px"), encoding="utf-8")
 
     def test_changing_a_theme_token_without_a_new_core_version_fails(self):
@@ -142,13 +144,8 @@ class Published(unittest.TestCase):
         versions = json.loads((C / "versions.json").read_text(encoding="utf-8"))
         self.assertEqual(versions["latest"], CONTRACT["version"])
         for f in versions["files"]:
-            self.assertEqual((C / "v" / versions["latest"] / f).read_bytes(), (C / f).read_bytes(), f)
+            self.assertEqual((C / "v" / versions["latest"] / f).read_bytes(), source_of(f"core/{f}").read_bytes(), f)
         self.assertIn(f"/core/v/{CONTRACT['version']}/core.css", (C / "template.html").read_text(encoding="utf-8"))
-
-    def test_repo_only_files_stay_out_of_the_published_site(self):
-        config = (ROOT / "_config.yml").read_text(encoding="utf-8")
-        for f in ("core/build.py", "core/README.md"):
-            self.assertIn(f"- {f}\n", config)
 
 
 if __name__ == "__main__":

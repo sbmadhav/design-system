@@ -249,7 +249,7 @@
 <p>Each change sends a <code>ds:change</code> or <code>ds:scheme</code> event. Nothing is saved: remembering a choice is the page's job.</p>
 <h2 class="ds-heading">Make a theme</h2>
 <ol>
-<li>Copy a file in <code>core/themes/</code>, and give it a new <code>id</code> and <code>name</code>.</li>
+<li>Copy a <code>theme.json</code> from the repo's <code>themes/</code> into a folder of its own, <code>themes/&lt;id&gt;/</code>, and give it a new <code>id</code> and <code>name</code>.</li>
 <li>Point <code>tokens</code> at the theme's own <code>tokens.css</code> and list the selectors of each scheme's block. A theme with no token files here writes its tokens in the map instead, as Call Santa does. One scheme is enough.</li>
 <li>Fill every role in the contract with one of the theme's tokens, written <code>{token}</code>. Never a raw colour. Roles marked optional may be left out.</li>
 <li>If a card or the app bar has different colours from the page, list only the roles that differ under <code>card</code> or <code>shell</code>. Call Santa's cream cards on a night page work this way.</li>
