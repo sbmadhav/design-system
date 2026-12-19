@@ -60,10 +60,10 @@ Two themes ship: **Day** (palm leaf) is the default; **Night** (lamp) is for Lis
 
 | Role | Family | Notes |
 |---|---|---|
-| Kural (always Tamil) | Tiro Tamil | A literary book face. Regular weight, never bold, never letter-spaced. |
-| Display, Latin | Castoro | The Latin companion to the Tiro faces. Regular weight: set `font-weight: 400` on headings. |
-| Display, other scripts | Tiro Tamil, Tiro Devanagari Hindi, Amiri (Arabic, 700 for headings), Frank Ruhl Libre (Hebrew), Noto Nastaliq Urdu | Each language gets the book face of its own tradition. |
-| Text and controls | Noto Sans with its script siblings | One voice across all 48 languages. |
+| Kural (always Tamil) | Baloo Thambi 2 (fallback Tiro Tamil) | Soft-edged, rounded Tamil face. Regular weight, never bold, never letter-spaced. |
+| Display, Latin | Fredoka | Warm, rounded display face for children's storybooks. |
+| Display, other scripts | Baloo Thambi 2, Tiro Devanagari Hindi, Amiri (Arabic, 700 for headings), Frank Ruhl Libre (Hebrew), Noto Nastaliq Urdu | Each language gets a warm, legible face of its own tradition. |
+| Text and controls | Nunito with Noto Sans script siblings | Soft-edged, rounded voice across all 48 languages. |
 
 - No all caps and no letter-spacing: most of our scripts have no capitals, and tracking breaks Tamil, Devanagari and Arabic.
 - Smallest size is 13px. Story text is 17px.
