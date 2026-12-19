@@ -9,6 +9,8 @@ exclude:
   - LICENSE
   - LICENSE-CONTENT.md
   - build.py
+  - kalvettu/build.py
+  - kalvettu/README.md
   - e2e/
   - docs/
   - tests/
