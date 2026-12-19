@@ -1,6 +1,6 @@
 name: E2E
 
-# Playwright end-to-end tests (e2e/) against the live site, sbmadhav.com/design-system/.
+# Playwright end-to-end tests (tests/e2e/) against the live site, sbmadhav.com/design-system/.
 # On a push to main, first wait until GitHub Pages serves the pushed files.
 
 on:
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: e2e
+        working-directory: tests/e2e
     env:
       BASE_URL: ${{ inputs.base_url || 'https://sbmadhav.com' }}
     steps:
@@ -56,7 +56,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: e2e/package-lock.json
+          cache-dependency-path: tests/e2e/package-lock.json
 
       - run: npm ci
 
@@ -68,5 +68,5 @@ jobs:
         if: failure()
         with:
           name: playwright-report
-          path: e2e/playwright-report
+          path: tests/e2e/playwright-report
           retention-days: 14

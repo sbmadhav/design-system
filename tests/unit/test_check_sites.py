@@ -1,12 +1,12 @@
 """check_sites.py: what it reports for a site, its exit codes, and the rules sites.json must keep. No network: pages
 come from a dictionary, and the published files from v/ in this checkout.
-    python3 -m unittest discover -s tests"""
+    python3 -m unittest discover -s tests/unit"""
 import contextlib, io, json, pathlib, sys, unittest
 from unittest import mock
 from urllib.parse import urlsplit
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 import check_sites  # noqa: E402
 
 DS = "https://sbmadhav.com/design-system/"
@@ -242,7 +242,7 @@ class ExitCodes(unittest.TestCase):
 
 
 class TheList(unittest.TestCase):
-    SITES = json.loads((ROOT / "sites.json").read_text())["sites"]
+    SITES = json.loads((ROOT / "scripts/sites.json").read_text())["sites"]
 
     def test_sites_json_is_valid(self):
         self.assertEqual(check_sites.list_errors(self.SITES), [])
@@ -265,8 +265,7 @@ class TheList(unittest.TestCase):
 
     def test_the_check_stays_out_of_the_published_site(self):
         excluded = (ROOT / "_config.yml").read_text().splitlines()
-        for name in ("check_sites.py", "sites.json"):
-            self.assertIn(f"  - {name}", excluded)
+        self.assertIn("  - scripts/", excluded)
 
 
 if __name__ == "__main__":

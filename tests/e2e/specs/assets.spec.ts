@@ -5,7 +5,7 @@ import { test, expect } from './fixtures';
 /* Published files: other pages across sbmadhav.com link these paths, so they must stay served.
    Pure HTTP checks, so they run once (chromium project). */
 
-const REPO = path.resolve(__dirname, '..', '..');
+const REPO = path.resolve(__dirname, '..', '..', '..');
 const ICONS = readdirSync(path.join(REPO, 'icons')).filter(f => f.endsWith('.svg')).sort();
 
 test.describe('published files', () => {
@@ -111,7 +111,7 @@ test.describe('published files', () => {
   });
 
   test('repo-only files are not published (_config.yml exclude)', async ({ request }) => {
-    for (const f of ['README.md', 'CLAUDE.md', 'build.py', 'e2e/package.json', 'e2e/playwright.config.ts', 'docs/adr/0001-versioned-releases-and-shared-header.md']) {
+    for (const f of ['README.md', 'CLAUDE.md', 'scripts/build.py', 'scripts/sites.json', 'tests/e2e/package.json', 'tests/e2e/playwright.config.ts', 'docs/adr/0001-versioned-releases-and-shared-header.md']) {
       expect((await request.get(`/design-system/${f}`)).status(), f).toBe(404);
     }
   });

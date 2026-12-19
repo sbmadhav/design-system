@@ -48,7 +48,7 @@ Each change sends a `ds:change` or `ds:scheme` event. Nothing is saved: remember
 2. Point `tokens` at the theme's own `tokens.css` and list the selectors of each scheme's block. A theme with no token files here writes its tokens in the map instead, as Call Santa does. One scheme is enough.
 3. Fill every role in the contract with one of the theme's tokens, written `{token}`. Never a raw colour. Roles marked optional may be left out.
 4. If a card or the app bar has different colours from the page, list only the roles that differ under `card` or `shell`. Call Santa's cream cards on a night page work this way.
-5. Run `python3 build.py`. It fails if a role is missing, a token does not exist, or a pairing misses WCAG 2.1 AA on the page, in a card or in the app bar.
+5. Run `python3 scripts/build.py`. It fails if a role is missing, a token does not exist, or a pairing misses WCAG 2.1 AA on the page, in a card or in the app bar.
 
 <!-- repo-only -->
 <!-- Everything below this line is left out of the reference page by build.py. -->

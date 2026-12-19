@@ -29,7 +29,7 @@ jobs:
       - name: Check the sites
         run: |
           code=0
-          python3 check_sites.py > report.txt || code=$?
+          python3 scripts/check_sites.py > report.txt || code=$?
           cat report.txt
           { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ "$code" = 3 ]; then

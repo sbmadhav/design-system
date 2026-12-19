@@ -24,15 +24,15 @@ jobs:
         run: pip install markdown
 
       - name: Build
-        run: python3 build.py
+        run: python3 scripts/build.py
 
       - name: Unit tests (compose.py, the immutable-version check)
-        run: python3 -m unittest discover -s tests -v
+        run: python3 -m unittest discover -s tests/unit -v
 
       - name: Generated files are committed
         run: |
           git diff --exit-code || {
-            echo "::error::build.py changed the files above. Run python3 build.py, then commit the results."
+            echo "::error::build.py changed the files above. Run python3 scripts/build.py, then commit the results."
             exit 1
           }
 
@@ -54,4 +54,4 @@ jobs:
           else
             echo "No base commit to compare with"; exit 0
           fi
-          python3 build.py --check-immutable "$base"
+          python3 scripts/build.py --check-immutable "$base"

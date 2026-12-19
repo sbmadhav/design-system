@@ -1,10 +1,10 @@
 """Kalvettu (kalvettu/): the rules its tokens, components and published versions must keep.
 Kalvettu and Harbor are two themes of the headless core; these tests also check that their patterns stay apart.
 The immutability tests build a throwaway copy in a temporary git repository. Needs the markdown package.
-    python3 -m unittest discover -s tests"""
+    python3 -m unittest discover -s tests/unit"""
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 K = ROOT / "kalvettu"
 TOKENS = json.loads((K / "tokens.json").read_text(encoding="utf-8"))
 CSS = (K / "tokens.css").read_text(encoding="utf-8")
