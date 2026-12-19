@@ -1,10 +1,10 @@
 """The rules components.css and the generated tokens.css must keep (design system 2.2): the focus ring follows the
 element's shape, the header's auto margin is scoped to the non-tabs header, the 2.2 classes and tokens exist,
 paddings are tokens, control heights are tokens, and versions.json lists every release.
-    python3 -m unittest discover -s tests"""
+    python3 -m unittest discover -s tests/unit"""
 import json, pathlib, re, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CSS = (ROOT / "components.css").read_text()
 TOKENS = (ROOT / "tokens.css").read_text()
 VERSIONS = json.loads((ROOT / "versions.json").read_text())

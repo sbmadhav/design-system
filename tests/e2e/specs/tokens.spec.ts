@@ -5,7 +5,7 @@ import { test, expect, type Page } from './fixtures';
 /* Tokens: every token in tokens.json is emitted by tokens.css (themed ones in each of the five scheme blocks),
    resolves in the browser in both schemes, and the category colours meet AA and stay distinct in both. */
 
-const REPO = path.resolve(__dirname, '..', '..');
+const REPO = path.resolve(__dirname, '..', '..', '..');
 const T = JSON.parse(readFileSync(path.join(REPO, 'tokens.json'), 'utf8'));
 const CSS = readFileSync(path.join(REPO, 'tokens.css'), 'utf8');
 type Tok = { name: string; value: string | Record<string, string> };

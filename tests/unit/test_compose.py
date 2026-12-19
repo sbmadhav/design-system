@@ -1,8 +1,8 @@
 """compose.py: slot markers must be exact pairs, or the page's own header content would be silently lost.
-    python3 -m unittest discover -s tests"""
+    python3 -m unittest discover -s tests/unit"""
 import pathlib, sys, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 import compose  # noqa: E402
 

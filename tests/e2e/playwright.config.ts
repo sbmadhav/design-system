@@ -7,7 +7,7 @@ import { defineConfig, devices } from '@playwright/test';
 export const BASE_URL = (process.env.BASE_URL || 'https://sbmadhav.com').replace(/\/$/, '');
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './specs',
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,

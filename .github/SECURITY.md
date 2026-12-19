@@ -16,7 +16,7 @@ Only the owner sees the report. This is a personal project kept by one person, s
 
 ## What is in scope
 
-The files served at https://sbmadhav.com/design-system/ (`tokens.css`, `components.css`, `template.html`, the reference page) and `build.py`. Every page on sbmadhav.com loads the CSS from here, so a problem in it can affect the whole site.
+The files served at https://sbmadhav.com/design-system/ (`tokens.css`, `components.css`, `template.html`, the reference page) and `scripts/build.py`. Every page on sbmadhav.com loads the CSS from here, so a problem in it can affect the whole site.
 
 Only the live site, built from the default branch, is supported. Older commits are not patched.
 

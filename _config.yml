@@ -4,18 +4,13 @@
 exclude:
   - CLAUDE.md
   - README.md
-  - CONTRIBUTING.md
-  - SECURITY.md
   - LICENSE
   - LICENSE-CONTENT.md
-  - build.py
-  - check_sites.py
-  - sites.json
+  - scripts/
   - kalvettu/build.py
   - kalvettu/README.md
   - core/build.py
   - core/README.md
-  - e2e/
   - docs/
   - tests/
   - .gitignore

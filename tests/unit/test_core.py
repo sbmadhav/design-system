@@ -1,9 +1,9 @@
 """The headless core (core/): it has no look of its own, every theme fills the whole contract, and published versions
 never change. The build tests run on a throwaway copy in a temporary git repository. Needs the markdown package.
-    python3 -m unittest discover -s tests"""
+    python3 -m unittest discover -s tests/unit"""
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 C = ROOT / "core"
 CONTRACT = json.loads((C / "contract.json").read_text(encoding="utf-8"))
 ROLES = {r["name"]: r for g in CONTRACT["groups"] for r in g["roles"]}

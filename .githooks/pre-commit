@@ -17,10 +17,10 @@ python3 -c 'import markdown' 2>/dev/null || fail "build.py needs the markdown pa
 
 # Fingerprint of unstaged changes before and after the build
 before=$(git diff --binary --no-ext-diff | git hash-object --stdin)
-python3 build.py >/dev/null || fail "build.py failed"
+python3 scripts/build.py >/dev/null || fail "build.py failed"
 after=$(git diff --binary --no-ext-diff | git hash-object --stdin)
 
-python3 -m unittest discover -s tests >/dev/null 2>&1 || fail "unit tests failed: python3 -m unittest discover -s tests"
+python3 -m unittest discover -s tests/unit >/dev/null 2>&1 || fail "unit tests failed: python3 -m unittest discover -s tests/unit"
 
 if [ "$before" != "$after" ]; then
   git diff --stat >&2

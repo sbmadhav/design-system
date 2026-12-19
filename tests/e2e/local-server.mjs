@@ -1,20 +1,20 @@
 // Serves this checkout at /design-system/ for local end-to-end runs. Everything else (/assets/ fonts, the
 // Explore menu, analytics, the profile photo) comes from the live site, so the pages run as on sbmadhav.com
-// but with this branch's files. Run python3 build.py first so the generated files are current.
-//   node e2e/local-server.mjs [port]          (default 8123)
+// but with this branch's files. Run python3 scripts/build.py first so the generated files are current.
+//   node tests/e2e/local-server.mjs [port]          (default 8123)
 //   BASE_URL=http://127.0.0.1:8123 npx playwright test
 import http from 'node:http';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = await realpath(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
+const root = await realpath(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'));
 const port = +(process.argv[2] || process.env.PORT || 8123);
 const LIVE = 'https://sbmadhav.com';
 const PREFIX = '/design-system/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.py': 'text/x-python', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 // Repo-only paths that GitHub Pages does not publish (see _config.yml exclude)
-const BLOCKED = /^\/(e2e|docs|tests|node_modules|__pycache__|\.git|\.github|\.githooks)(\/|$)|^\/(CLAUDE|README|CONTRIBUTING|SECURITY|LICENSE-CONTENT)\.md$|^\/(LICENSE|build\.py|_config\.yml|\.gitignore)$|^\/(kalvettu|core)\/(build\.py|README\.md)$/;
+const BLOCKED = /^\/(scripts|docs|tests|node_modules|__pycache__|\.git|\.github|\.githooks)(\/|$)|^\/(CLAUDE|README|LICENSE-CONTENT)\.md$|^\/(LICENSE|_config\.yml|\.gitignore)$|^\/(kalvettu|core)\/(build\.py|README\.md)$/;
 
 async function proxy(req, res) {
   const r = await fetch(LIVE + req.url, { redirect: 'manual' });

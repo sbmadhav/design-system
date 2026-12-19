@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check that each site in sites.json uses this repo's design tokens.
 
-    python3 check_sites.py            one line per site
-    python3 check_sites.py --latest   also exit 4 when a site uses an older release than the latest
+    python3 scripts/check_sites.py            one line per site
+    python3 scripts/check_sites.py --latest   also exit 4 when a site uses an older release than the latest
 
 Exit codes, the same as scripts/check-tokens.py in sbmadhav.github.io: 0 fine, 1 a real problem, 3 a fetch failed
 so a site could not be fully checked, 4 an older release (--latest only). 2 means sites.json or the command is
@@ -36,7 +36,7 @@ import urllib.error, urllib.request
 from typing import NamedTuple
 from urllib.parse import urljoin, urlsplit
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIVE = "https://sbmadhav.com/design-system/"
 PROBLEMS = ("not-loaded", "unknown-release", "differs", "redefined", "http-error")
 TEMPORARY = (408, 429)  # and every 5xx
@@ -344,7 +344,7 @@ def main(argv=None, sites=None, fetch=fetch):
     parser.add_argument("--latest", action="store_true", help="exit 4 when a site uses an older release than the latest")
     args = parser.parse_args(argv)
     if sites is None:
-        sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
+        sites = json.loads((ROOT / "scripts/sites.json").read_text(encoding="utf-8"))["sites"]
     errors = list_errors(sites)
     if errors:
         print("check_sites: sites.json is wrong\n  " + "\n  ".join(errors), file=sys.stderr)

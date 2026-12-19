@@ -7,7 +7,7 @@ Thanks for taking the time to help. This repo holds the tokens, components and p
 - Accessibility fixes: contrast that misses WCAG 2.1 AA in either scheme, focus styles, reduced motion.
 - Bug fixes in `components.css` and `template.html`, in either color scheme or in kid mode.
 - Clearer guidelines in `README.md` (it is also the source of the reference page).
-- Fixes to `build.py`.
+- Fixes to `scripts/build.py`.
 
 ## What is not
 
@@ -38,21 +38,21 @@ pip3 install markdown
 git clone https://github.com/<you>/design-system.git
 cd design-system
 git config core.hooksPath .githooks   # turn on the pre-commit hook
-python3 build.py
+python3 scripts/build.py
 ```
 
-To preview with fonts and the site chrome, run `node e2e/local-server.mjs` and open http://127.0.0.1:8123/design-system/. It serves this checkout and takes everything else (fonts, the Explore menu) from the live site.
+To preview with fonts and the site chrome, run `node tests/e2e/local-server.mjs` and open http://127.0.0.1:8123/design-system/. It serves this checkout and takes everything else (fonts, the Explore menu) from the live site.
 
 ## Checks
 
 | Check | Command |
 |---|---|
-| Generated files are current, contrast, token coverage, no raw colours | `python3 build.py && git diff --exit-code` |
-| Published versions are unchanged | `python3 build.py --check-immutable origin/main` |
-| Unit tests (compose.py, the immutable-version check) | `python3 -m unittest discover -s tests` |
-| End-to-end tests | `cd e2e && npm ci && npx playwright test` |
+| Generated files are current, contrast, token coverage, no raw colours | `python3 scripts/build.py && git diff --exit-code` |
+| Published versions are unchanged | `python3 scripts/build.py --check-immutable origin/main` |
+| Unit tests (compose.py, the immutable-version check) | `python3 -m unittest discover -s tests/unit` |
+| End-to-end tests | `cd tests/e2e && npm ci && npx playwright test` |
 
-`tokens.json` and `README.md` are the sources; `tokens.css`, `index.html`, the header block in `template.html`, `v/<version>/` and `versions.json` are generated. Never edit the generated files by hand. Run `python3 build.py` and commit what it changes with your change. The pre-commit hook and CI both run this check.
+`tokens.json` and `README.md` are the sources; `tokens.css`, `index.html`, the header block in `template.html`, `v/<version>/` and `versions.json` are generated. Never edit the generated files by hand. Run `python3 scripts/build.py` and commit what it changes with your change. The pre-commit hook and CI both run this check.
 
 Every release is also published at `/design-system/v/<version>/`, and a published version never changes. If your change touches a published file (`tokens.css`, `tokens.json`, `components.css`, `header.html`, `music.html`, `header.js`, `compose.py`), bump `version` in `tokens.json`: a patch for a fix, a minor version for anything new, a major version for a rename or removal. See `docs/adr/0001-versioned-releases-and-shared-header.md`.
 
@@ -60,9 +60,9 @@ If you change a color, say so in the pull request: the home page in sbmadhav.git
 
 ## Tests
 
-Every change that affects behavior updates or adds the matching Playwright test in `e2e/` in the same commit. Run `cd e2e && npx playwright test` before pushing (first time: `npm ci && npx playwright install chromium webkit`).
+Every change that affects behavior updates or adds the matching Playwright test in `tests/e2e/` in the same commit. Run `cd tests/e2e && npx playwright test` before pushing (first time: `npm ci && npx playwright install chromium webkit`).
 
-The tests run against the live https://sbmadhav.com/design-system/ by default. Set `BASE_URL` to test another host, such as the local server: `node e2e/local-server.mjs &` then `BASE_URL=http://127.0.0.1:8123 npx playwright test`.
+The tests run against the live https://sbmadhav.com/design-system/ by default. Set `BASE_URL` to test another host, such as the local server: `node tests/e2e/local-server.mjs &` then `BASE_URL=http://127.0.0.1:8123 npx playwright test`.
 
 ## Style rules
 
@@ -82,4 +82,4 @@ Do not open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE), the same license as the rest of this repo.
+By contributing, you agree that your contribution is licensed under the [MIT License](../LICENSE), the same license as the rest of this repo.

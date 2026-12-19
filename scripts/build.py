@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the design system's generated files from its sources, then check them.
 
-    python3 build.py                           build and check
-    python3 build.py --check-immutable REF     also fail if a published version under v/ differs from git REF
+    python3 scripts/build.py                           build and check
+    python3 scripts/build.py --check-immutable REF     also fail if a published version under v/ differs from git REF
 
 Reads  tokens.json, README.md, header.html, components.css, music.html, header.js, compose.py
 Writes tokens.css     (CSS custom properties, Daybreak default, Deep Space for dark)
@@ -22,9 +22,10 @@ frame-ancestors, report-uri or sandbox.
 import base64, hashlib, html, itertools, json, math, pathlib, re, shutil, subprocess, sys
 import markdown
 
-import compose
+HERE = pathlib.Path(__file__).resolve().parent.parent  # the repo root: sources and published files live there
+sys.path.insert(0, str(HERE))
+import compose  # noqa: E402  (published at the root, so it stays there)
 
-HERE = pathlib.Path(__file__).parent
 T = json.loads((HERE / "tokens.json").read_text())
 VERSION = T["version"]
 COLORS = T["color"]["tokens"]

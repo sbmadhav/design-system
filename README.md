@@ -49,20 +49,20 @@ The decision and its alternatives are in `docs/adr/0001-versioned-releases-and-s
 | `template.html` | A starter page wired up with the shared header, the theme button and kid mode. |
 | `index.html` | The reference page at /design-system/: color modes side by side, category colours, type, spacing, tokens, live components, icons and these guidelines. Generated. |
 | `v/<version>/`, `versions.json` | The published, immutable copy of each release, and the list of releases. Generated. |
-| `build.py` | Regenerates `tokens.css`, `index.html`, the header in `template.html` and `v/<version>/`, then checks contrast, token coverage and raw colours: `python3 build.py`. |
+| `scripts/build.py` | Regenerates `tokens.css`, `index.html`, the header in `template.html` and `v/<version>/`, then checks contrast, token coverage and raw colours: `python3 scripts/build.py`. |
 | `core/` | The headless core, the contract a theme fills, and the theme stylesheets. It has its own versions. |
 | `icons/` | The 18 line icons and Bolt the mascot as SVG files. |
 
 ### This repo
 
-The design system lives in its own repo, [sbmadhav/design-system](https://github.com/sbmadhav/design-system), and GitHub Pages publishes it as a project site. Under the user site's custom domain that is **sbmadhav.com/design-system/**, the same URLs every page already links. `_config.yml` keeps `README.md`, `CLAUDE.md` and `build.py` out of the published site; `tokens.json` is published so other repos can read it.
+The design system lives in its own repo, [sbmadhav/design-system](https://github.com/sbmadhav/design-system), and GitHub Pages publishes it as a project site. Under the user site's custom domain that is **sbmadhav.com/design-system/**, the same URLs every page already links. `_config.yml` keeps `README.md`, `CLAUDE.md`, `scripts/`, `docs/` and `tests/` out of the published site; `tokens.json` is published so other repos can read it.
 
-- **Build.** `pip install markdown`, then `python3 build.py`. Commit the generated files (`tokens.css`, `index.html`, `template.html`, `v/<version>/`, `versions.json`) with the change that produced them.
-- **Release.** Any change to a published file needs a new `version` in `tokens.json` (semver, see Versions). `build.py` writes `v/<version>/`; CI fails if a version already on `main` would gain, lose or change a file (`python3 build.py --check-immutable origin/main`). Unit tests for that check, for `compose.py` and for the rules `components.css` must keep (the focus ring's shape, tokens for every padding and control height, the 2.2 classes) live in `tests/`: `python3 -m unittest discover -s tests`.
-- **Content-Security-Policy.** `build.py` writes a `<meta http-equiv="Content-Security-Policy">` into `index.html` with the sha256 of each inline script, so never edit it by hand. It allows this origin and GoatCounter's beacon host only; a new origin needs a change to `CSP` in `build.py`, and `e2e/tests/csp.spec.ts` fails on any violation. `template.html` carries no policy: pages copied from it get theirs from their own repo's build.
+- **Build.** `pip install markdown`, then `python3 scripts/build.py`. Commit the generated files (`tokens.css`, `index.html`, `template.html`, `v/<version>/`, `versions.json`) with the change that produced them.
+- **Release.** Any change to a published file needs a new `version` in `tokens.json` (semver, see Versions). `build.py` writes `v/<version>/`; CI fails if a version already on `main` would gain, lose or change a file (`python3 scripts/build.py --check-immutable origin/main`). Unit tests for that check, for `compose.py` and for the rules `components.css` must keep (the focus ring's shape, tokens for every padding and control height, the 2.2 classes) live in `tests/`: `python3 -m unittest discover -s tests/unit`.
+- **Content-Security-Policy.** `build.py` writes a `<meta http-equiv="Content-Security-Policy">` into `index.html` with the sha256 of each inline script, so never edit it by hand. It allows this origin and GoatCounter's beacon host only; a new origin needs a change to `CSP` in `build.py`, and `tests/e2e/specs/csp.spec.ts` fails on any violation. `template.html` carries no policy: pages copied from it get theirs from their own repo's build.
 - **Checks.** `build.py` fails if an accent fill or `-strong` shade misses its contrast floor or a category colour misses AA in either scheme, if a token is missing from a scheme block of `tokens.css`, or if a hand-written file uses a raw colour. A pre-commit hook in `.githooks/` and the workflow in `.github/workflows/build.yml` both run it and fail if it changed a file. Enable the hook once per clone: `git config core.hooksPath .githooks`.
 - **Shared files from the site.** Fonts (`/assets/fonts/`), the profile photo, the app icon, the Explore menu (`/assets/explore.js`) and analytics (`/assets/analytics.js`) are served by the sbmadhav.github.io repo. Keep those paths there.
-- **Preview locally.** Absolute `/assets/` and `/design-system/` paths need the whole site. Run `node e2e/local-server.mjs` and open http://127.0.0.1:8123/design-system/: it serves this checkout and takes everything else from the live site. The end-to-end tests run against it with `BASE_URL=http://127.0.0.1:8123`.
+- **Preview locally.** Absolute `/assets/` and `/design-system/` paths need the whole site. Run `node tests/e2e/local-server.mjs` and open http://127.0.0.1:8123/design-system/: it serves this checkout and takes everything else from the live site. The end-to-end tests run against it with `BASE_URL=http://127.0.0.1:8123`.
 - **The site's color check.** The home page inlines its colors for a fast first paint. sbmadhav.github.io keeps a pinned copy of `tokens.json` and compares against it; after changing a color here, refresh that copy there with `python3 scripts/check-tokens.py --refresh`.
 
 The interactive version of this system, with live previews of every component, is kept privately in Claude.
@@ -543,16 +543,30 @@ Part of [sbmadhav.com](https://sbmadhav.com). GitHub Pages publishes this repo (
 
 `main` is protected: every change from someone else arrives as a pull request, needs the owner's review and passing checks, and nothing merges without approval.
 
+### Layout
+
+| Folder | What it holds | Published |
+|---|---|---|
+| root files, `v/`, `icons/` | Harbor: tokens, components, header, template, and every release | Yes, at `/design-system/` |
+| `core/` | The headless core and the theme stylesheets | Yes, at `/design-system/core/` |
+| `kalvettu/` | Kalvettu's tokens, patterns and fonts | Yes, at `/design-system/kalvettu/` |
+| `scripts/` | The build, the site check and its list | No |
+| `tests/unit/`, `tests/e2e/` | Python unit tests, Playwright end-to-end tests | No |
+| `docs/adr/` | Decisions | No |
+| `.github/`, `.githooks/` | Workflows, contributing and security notes, the pre-commit hook | No |
+
+A published path is a URL that other sites pin, so it never moves ([ADR 0003](docs/adr/0003-repo-layout.md)).
+
 ### Kalvettu, a second design system
 
-The `kalvettu/` folder holds a separate design system, published at https://sbmadhav.com/design-system/kalvettu/. It is for Thirukkural for kids of all ages ([sbmadhav/ceyarkai-kural](https://github.com/sbmadhav/ceyarkai-kural)), not for sbmadhav.com: its own tokens, self-hosted fonts, components (`kv-` classes), two themes (Day and Night) and right-to-left rules. Nothing in it changes the Madhav system, and the two never load on the same page. Its guidelines are in [kalvettu/README.md](kalvettu/README.md); `python3 build.py` builds and checks both systems.
+The `kalvettu/` folder holds a separate design system, published at https://sbmadhav.com/design-system/kalvettu/. It is for Thirukkural for kids of all ages ([sbmadhav/ceyarkai-kural](https://github.com/sbmadhav/ceyarkai-kural)), not for sbmadhav.com: its own tokens, self-hosted fonts, components (`kv-` classes), two themes (Day and Night) and right-to-left rules. Nothing in it changes the Madhav system, and the two never load on the same page. Its guidelines are in [kalvettu/README.md](kalvettu/README.md); `python3 scripts/build.py` builds and checks both systems.
 
 ### Which sites use the tokens
 
-`sites.json` lists the public sites that should use these tokens. `check_sites.py` fetches each one and prints one line per site (Python standard library only):
+`scripts/sites.json` lists the public sites that should use these tokens. `check_sites.py` fetches each one and prints one line per site (Python standard library only):
 
 ```sh
-python3 check_sites.py            # add --latest to exit 4 when a site uses an older release
+python3 scripts/check_sites.py            # add --latest to exit 4 when a site uses an older release
 ```
 
 | Line starts with | Meaning | Exit code |
@@ -567,7 +581,7 @@ The workflow `.github/workflows/sites.yml` runs it every Monday and on demand, a
 
 ### Contributing
 
-Accessibility fixes, bug fixes and clearer guidelines are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change, and [SECURITY.md](SECURITY.md) to report a security problem privately.
+Accessibility fixes, bug fixes and clearer guidelines are welcome. See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for how to propose a change, and [SECURITY.md](.github/SECURITY.md) to report a security problem privately.
 
 ### License
 
