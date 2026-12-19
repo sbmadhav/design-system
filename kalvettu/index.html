@@ -191,7 +191,8 @@
 <li>Set <code>data-theme="night"</code> on the root for the Night theme. Night does not follow the system setting: the app chooses it.</li>
 <li>Set <code>lang</code> and <code>dir</code> on the root from the chosen language. See Direction.</li>
 <li>Build tools can read <code>tokens.json</code> (same folder) and map it into their own theme, for example a Tailwind theme. Use the token names, never copies of the values.</li>
-<li>Fonts are self-hosted in <code>/design-system/kalvettu/fonts/</code>: Latin, Tamil and Arabic in 1.0.0. <code>tokens.css</code> declares them with <code>unicode-range</code>, so a page only downloads the scripts it shows.</li>
+<li>Fonts are self-hosted in <code>/design-system/kalvettu/fonts/</code>: Latin (with extended Latin and Vietnamese), Tamil and Arabic in 1.0.0. <code>tokens.css</code> declares them with <code>unicode-range</code>, so a page only downloads the scripts it shows. Other scripts use the reader's system fonts until their files are added here.</li>
+<li>An app that must work offline (a PWA, a packaged app) copies one version's <code>tokens.css</code> and <code>components.css</code>, plus <code>fonts/</code> and <code>motifs/</code>, into its own build and replaces the <code>/design-system/kalvettu/</code> path prefix in the two CSS files with its own. Change nothing else in them.</li>
 </ul>
 <h2 id="where-it-comes-from">Where it comes from</h2>
 <div class="ref-table" tabindex="0" role="region" aria-label="Table"><table>

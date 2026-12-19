@@ -19,7 +19,8 @@ Two themes ship: **Day** (palm leaf) is the default; **Night** (lamp) is for Lis
 - Set `data-theme="night"` on the root for the Night theme. Night does not follow the system setting: the app chooses it.
 - Set `lang` and `dir` on the root from the chosen language. See Direction.
 - Build tools can read `tokens.json` (same folder) and map it into their own theme, for example a Tailwind theme. Use the token names, never copies of the values.
-- Fonts are self-hosted in `/design-system/kalvettu/fonts/`: Latin, Tamil and Arabic in 1.0.0. `tokens.css` declares them with `unicode-range`, so a page only downloads the scripts it shows.
+- Fonts are self-hosted in `/design-system/kalvettu/fonts/`: Latin (with extended Latin and Vietnamese), Tamil and Arabic in 1.0.0. `tokens.css` declares them with `unicode-range`, so a page only downloads the scripts it shows. Other scripts use the reader's system fonts until their files are added here.
+- An app that must work offline (a PWA, a packaged app) copies one version's `tokens.css` and `components.css`, plus `fonts/` and `motifs/`, into its own build and replaces the `/design-system/kalvettu/` path prefix in the two CSS files with its own. Change nothing else in them.
 
 ## Where it comes from
 

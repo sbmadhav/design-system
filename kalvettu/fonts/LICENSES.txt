@@ -4,9 +4,9 @@ Self-hosted so that pages using Kalvettu make no third-party requests. Every fam
 
 | Family | Files | Fontsource package |
 |---|---|---|
-| Castoro | `castoro-latin-400-normal.woff2` | `@fontsource/castoro` 5.3.2 |
+| Castoro | `castoro-latin-400-normal.woff2`, `castoro-latin-ext-400-normal.woff2` | `@fontsource/castoro` 5.3.2 |
 | Tiro Tamil | `tiro-tamil-tamil-400-normal.woff2` | `@fontsource/tiro-tamil` 5.3.1 |
-| Noto Sans | `noto-sans-latin-400-normal.woff2`, `noto-sans-latin-600-normal.woff2` | `@fontsource/noto-sans` 5.3.1 |
+| Noto Sans | `noto-sans-latin-400-normal.woff2`, `noto-sans-latin-600-normal.woff2`, `noto-sans-latin-ext-400-normal.woff2`, `noto-sans-latin-ext-600-normal.woff2`, `noto-sans-vietnamese-400-normal.woff2`, `noto-sans-vietnamese-600-normal.woff2` | `@fontsource/noto-sans` 5.3.1 |
 | Noto Sans Tamil | `noto-sans-tamil-tamil-400-normal.woff2`, `noto-sans-tamil-tamil-600-normal.woff2` | `@fontsource/noto-sans-tamil` 5.3.1 |
 | Amiri | `amiri-arabic-400-normal.woff2`, `amiri-arabic-700-normal.woff2` | `@fontsource/amiri` 5.3.1 |
 | Noto Sans Arabic | `noto-sans-arabic-arabic-400-normal.woff2`, `noto-sans-arabic-arabic-600-normal.woff2` | `@fontsource/noto-sans-arabic` 5.3.1 |
