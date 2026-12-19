@@ -2,11 +2,11 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 
-/* The headless core at /design-system/core/: the same markup under Harbor, Kalvettu, Call Santa and no theme at all. */
+/* The headless core at /design-system/core/: the same markup under every theme and no theme at all. */
 
 const URL = '/design-system/core/';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const THEMES = ['harbor', 'kalvettu', 'santa'];
+const THEMES = ['harbor', 'kalvettu', 'santa', 'vedic-math'];
 const bg = (page: Page, sel: string) => page.locator(sel).first().evaluate(el => getComputedStyle(el).backgroundColor);
 const pick = async (page: Page, theme: string) => {
   await page.locator(`[data-set="theme"] button[value="${theme}"]`).click();
@@ -26,9 +26,9 @@ test('the page loads cleanly and each theme restyles the same markup', async ({ 
   const seen = new Set<string>();
   for (const t of THEMES) {
     await pick(page, t);
-    seen.add(await bg(page, '#components .ds-btn--primary'));
+    seen.add(await page.locator('#components').evaluate(el => ['.ds-btn--primary', '.ds-link'].map(s => getComputedStyle(el.querySelector(s)!)).map(c => c.backgroundColor + c.color).join()));
   }
-  expect(seen.size, 'three different primary colours').toBe(3);
+  expect(seen.size, 'a button and link of its own in each theme').toBe(THEMES.length);
   expect(issues.console).toEqual([]);
   expect(issues.failed).toEqual([]);
 });
@@ -40,7 +40,7 @@ test('a themed block keeps its own look whatever the page theme is', async ({ pa
     return [p.id, b.backgroundColor, b.boxShadow, b.fontFamily, c.backgroundColor, c.color, c.borderRadius].join('|');
   }));
   const before = await look();
-  expect(before).toHaveLength(5);
+  expect(before).toHaveLength(7);
   for (const t of THEMES) { await pick(page, t); expect(await look(), `inside ${t}`).toEqual(before); }
 });
 

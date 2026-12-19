@@ -1,0 +1,45 @@
+{
+  "id": "vedic-math",
+  "name": "Learn Vedic Math",
+  "extends": "harbor",
+  "summary": "Harbor with a blue and a purple of its own, for a mental math game from age 4 to adult: purple for the sutras, one colour for each Mode.",
+  "site": "https://learnvedicmath.com/",
+  "tokens": "vedic-math/tokens.css",
+  "reference": "/design-system/vedic-math/",
+  "referenceLabel": "Learn Vedic Math reference",
+  "patterns": [
+    {
+      "name": "Dawn sky",
+      "classes": "lv-sky",
+      "summary": "A warm glow on the horizon by day, a purple one at night",
+      "href": "/design-system/vedic-math/#sky"
+    },
+    {
+      "name": "Start button",
+      "classes": "lv-play",
+      "summary": "The one big call to action, with a ring that glows out",
+      "href": "/design-system/vedic-math/#start"
+    },
+    {
+      "name": "Mode cards",
+      "classes": "lv-modes, lv-mode",
+      "summary": "Explorer, Challenger and Pro, each a link in its own colour",
+      "href": "/design-system/vedic-math/#modes"
+    },
+    {
+      "name": "Two ways",
+      "classes": "lv-ways, lv-way, lv-board",
+      "summary": "One sum worked the school way and the sutra way",
+      "href": "/design-system/vedic-math/#ways"
+    },
+    {
+      "name": "Sutra card",
+      "classes": "lv-sutras, lv-sutra",
+      "summary": "A trick in plain English, its Sanskrit name, its meaning and one example",
+      "href": "/design-system/vedic-math/#sutras"
+    }
+  ],
+  "roles": {
+    "link": "{sky-strong}"
+  }
+}

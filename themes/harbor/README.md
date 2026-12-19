@@ -8,7 +8,8 @@ The system itself is headless: structure, states, accessibility and behaviour, w
 |---|---|---|
 | **Harbor** | sbmadhav.com: professional enough for recruiters, fun enough for kids | The shared header, kid mode, Bolt, raised tiles, category colours. All on this page. |
 | **Kalvettu** | Thirukkural for kids of all ages | The Garland, leaf and word tiles, the Slab, the player. See [its reference](kalvettu/). |
-| **Call Santa** | [callfromnorthpole.live](https://callfromnorthpole.live/) | The string of lights, snowfall, the golden ticket. They live with that site. |
+| **Call Santa** | [callfromnorthpole.live](https://callfromnorthpole.live/) | The string of lights, snowfall, the golden ticket. See [its reference](santa/). |
+| **Learn Vedic Math** | [learnvedicmath.com](https://learnvedicmath.com/) | Harbor with a blue and a purple of its own. Mode cards, two ways, sutra cards. See [its reference](vedic-math/). |
 
 **Which one to use.** A new product, or a page that may change its look, starts from the [core template](core/template.html) and picks a theme. A page of sbmadhav.com starts from the Harbor template below, because it needs the shared header and kid mode.
 

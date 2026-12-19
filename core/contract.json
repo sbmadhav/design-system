@@ -1,6 +1,6 @@
 {
   "name": "Headless core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "about": "The roles a theme fills. core.css styles every ds- component with these and nothing else. A role with a default, or marked same, may be left out of a theme; every other role is required. Fallbacks are system colours and fonts, so an unthemed page works. A role marked setting can differ inside a card or the app bar: a theme lists only the ones that do, and the rest keep the page's value.",
   "groups": [
     {

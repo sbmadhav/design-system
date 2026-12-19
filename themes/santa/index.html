@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ds-theme="santa">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Santa: a theme of the Madhav design system</title>
+<meta name="description" content="A phone line to the North Pole: a pine-dark snowy night, cream cards with dark ink, and red pill buttons on a hard shadow.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../core/core.css">
+<link rel="stylesheet" href="../core/themes/santa.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .ref-demo { padding: var(--ds-space-l); border: 1px dashed var(--ds-edge); border-radius: var(--ds-radius-surface); }
+  .ref-demo > :is(.ds-card, .ds-bar, .ds-field) { flex: 1 1 260px; }
+  .ref-panel { box-sizing: border-box; padding: var(--ds-space-l); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-surface); background: var(--ds-page); }
+  .ref-list { display: flex; flex-direction: column; gap: var(--ds-space-s); margin: 0; padding: 0; list-style: none; }
+  .ref-body p { margin: 0; }
+  .ref-body code { font-family: ui-monospace, monospace; font-size: .875em; overflow-wrap: anywhere; }
+  .ref-body pre { margin: var(--ds-space-s) 0 0; padding: var(--ds-space-m); overflow-x: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-field); background: var(--ds-control); color: var(--ds-text); direction: ltr; text-align: start; }
+  .ref-body summary { inline-size: fit-content; min-block-size: 24px; cursor: pointer; }
+  .ref-table { overflow-x: auto; }
+  .ref-table table { border-collapse: collapse; inline-size: 100%; font: var(--ds-text-caption); }
+  .ref-table :is(th, td) { padding: var(--ds-space-s); border-block-end: 1px solid var(--ds-line); text-align: start; vertical-align: top; }
+  .ref-guide > :is(p, ul, ol) { max-inline-size: var(--ds-measure); }
+  .ref-guide > :is(ul, ol) { margin: 0; padding-inline-start: var(--ds-space-l); }
+  .ref-guide > h2 { margin-block-start: var(--ds-space-l); }
+
+  .ref-bar { position: relative; z-index: 2; }
+  .ref-body main { position: relative; z-index: 1; }
+  .ref-body main > section { scroll-margin-block-start: var(--ds-space-l); }
+  .ref-cover { display: grid; gap: var(--ds-space-xl); align-items: center; }
+  @media (min-width: 900px) { .ref-cover:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
+  .ref-swatch { display: flex; gap: var(--ds-space-m); align-items: flex-start; }
+  .ref-chips { flex: none; display: flex; overflow: hidden; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-field); }
+  .ref-chips span { inline-size: 36px; block-size: 56px; }
+  .ref-chips span:only-child { inline-size: 56px; }
+  .ref-spec { padding-block-end: var(--ds-space-m); border-block-end: 1px solid var(--ds-line); overflow-wrap: anywhere; }
+  .ref-demo > :is(div, ul, ol, figure) { flex: 1 1 100%; min-inline-size: 0; }
+</style>
+</head>
+<body class="ds-root ds-page ref-body">
+<a class="ds-skip" href="#main">Skip to content</a>
+<div class="cs-sky" aria-hidden="true"><div class="cs-snow"></div><div class="cs-snow cs-snow--far"></div></div>
+<header class="ds-bar ref-bar">
+<a class="ds-bar__brand" href="#main">Call Santa</a>
+<div class="ds-seg" role="group" aria-label="Reading direction" data-ds-choice data-set="dir"><button type="button" value="ltr" aria-pressed="true">Left to right</button><button type="button" value="rtl" aria-pressed="false">Right to left</button></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle data-set="motion">Motion<span class="ds-switch__track"></span></button>
+
+<a class="ds-btn" href="/design-system/core/">All themes</a>
+<svg class="cs-lights" viewBox="0 0 2640 30" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+<g id="bar-bulbs"><path d="M0 3Q30 16 60 3Q90 16 120 3Q150 16 180 3Q210 16 240 3" fill="none" stroke="var(--wire)" stroke-width="2"/><g>
+<g class="cs-bulb"><rect x="27.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="30" cy="18" rx="4.6" ry="6.4" fill="var(--candy)"/></g>
+<g class="cs-bulb"><rect x="87.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="90" cy="18" rx="4.6" ry="6.4" fill="var(--gold)"/></g>
+<g class="cs-bulb"><rect x="147.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="150" cy="18" rx="4.6" ry="6.4" fill="var(--mint)"/></g>
+<g class="cs-bulb"><rect x="207.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="210" cy="18" rx="4.6" ry="6.4" fill="var(--snow)"/></g>
+</g></g>
+<use href="#bar-bulbs" x="240"/><use href="#bar-bulbs" x="480"/><use href="#bar-bulbs" x="720"/><use href="#bar-bulbs" x="960"/><use href="#bar-bulbs" x="1200"/><use href="#bar-bulbs" x="1440"/><use href="#bar-bulbs" x="1680"/><use href="#bar-bulbs" x="1920"/><use href="#bar-bulbs" x="2160"/><use href="#bar-bulbs" x="2400"/>
+</svg>
+</header>
+<main id="main" tabindex="-1">
+<section class="ds-section"><div class="ds-wrap ref-cover">
+<div class="ds-stack">
+<span class="ds-tag">Version 1.0.0</span>
+<h1 class="ds-display">Call Santa</h1>
+<p class="ds-lede">Call Santa is the look of <a class="ds-link" href="https://callfromnorthpole.live/">callfromnorthpole.live</a>, a phone line to the North Pole that a grown-up sets up and a child calls. It is a pine-dark snowy night with warm, bright things in it.</p>
+<p class="ds-lede">It is a theme of the <a class="ds-link" href="/design-system/core/">headless core</a>. Buttons, cards, fields and dialogs are the core's. This page holds the colours, the rules and the five patterns that are only Call Santa's.</p>
+<div class="ds-row"><a class="ds-btn ds-btn--primary" href="#patterns">See the patterns</a><a class="ds-btn" href="https://callfromnorthpole.live/">Visit the site</a></div>
+<nav class="ds-nav" aria-label="Sections"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#guide">Guide</a></nav>
+</div>
+<div class="ds-card ds-stack cs-candy" style="text-align: center">
+<h2 class="ds-title">Your North Pole code</h2>
+<p class="cs-ticket" role="img" aria-label="Code 2 5 1 2 2 6">251226</p>
+<p class="ds-caption">Read it out when Pip the elf asks.</p>
+</div>
+</div></section>
+<section class="ds-section" id="colour"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">Colour</h2>
+<p class="ds-lede">One scheme: night. Cream cards carry dark ink, so each has its own text, edge and focus colours.</p>
+<div class="ds-grid" style="--ds-column: 300px; --ds-gap: var(--ds-space-l)">
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #0c2a27"></span></span><div><code>--night</code><p>The page ground</p><p class="ds-caption">#0c2a27</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #061816"></span></span><div><code>--deep</code><p>App bar, and the foot of the sky</p><p class="ds-caption">#061816</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #1b5548"></span></span><div><code>--dusk</code><p>The glow at the top of the sky</p><p class="ds-caption">#1b5548</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #14402f"></span></span><div><code>--pine</code><p>Edges and pressed controls on cream</p><p class="ds-caption">#14402f</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #174a40"></span></span><div><code>--pine-mid</code><p>A chip under the pointer, at night</p><p class="ds-caption">#174a40</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #e2efe8"></span></span><div><code>--pine-soft</code><p>A chip under the pointer, on cream</p><p class="ds-caption">#e2efe8</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #1f8a5c"></span></span><div><code>--green</code><p>Progress on cream</p><p class="ds-caption">#1f8a5c</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #f7f4ee"></span></span><div><code>--snow</code><p>Text at night</p><p class="ds-caption">#f7f4ee</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #fbf7ef"></span></span><div><code>--cream</code><p>Cards and dialogs</p><p class="ds-caption">#fbf7ef</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #ffffff"></span></span><div><code>--white</code><p>Text on red, fields on cream</p><p class="ds-caption">#ffffff</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #14211f"></span></span><div><code>--ink</code><p>Text on cream, gold and mint</p><p class="ds-caption">#14211f</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #55635f"></span></span><div><code>--muted</code><p>Secondary text on cream</p><p class="ds-caption">#55635f</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #c3d2cd"></span></span><div><code>--muted-on-dark</code><p>Secondary text at night</p><p class="ds-caption">#c3d2cd</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #d42f37"></span></span><div><code>--red</code><p>The main button. One on a screen</p><p class="ds-caption">#d42f37</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #a81f27"></span></span><div><code>--red-deep</code><p>The hard shadow under red</p><p class="ds-caption">#a81f27</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #a4262c"></span></span><div><code>--berry</code><p>Errors on cream</p><p class="ds-caption">#a4262c</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #ff9aa0"></span></span><div><code>--blush</code><p>Errors at night</p><p class="ds-caption">#ff9aa0</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #ffd27a"></span></span><div><code>--gold</code><p>Where you are, tags, the focus ring at night, the ticket</p><p class="ds-caption">#ffd27a</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #8fe3c7"></span></span><div><code>--mint</code><p>Done, progress and links at night</p><p class="ds-caption">#8fe3c7</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #0f5a43"></span></span><div><code>--link</code><p>Links on cream</p><p class="ds-caption">#0f5a43</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #1f6f8a"></span></span><div><code>--lake</code><p>The focus ring on cream</p><p class="ds-caption">#1f6f8a</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #ddd5c5"></span></span><div><code>--line</code><p>Hairlines on cream</p><p class="ds-caption">#ddd5c5</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #2a4f49"></span></span><div><code>--bead</code><p>A step that is still to come</p><p class="ds-caption">#2a4f49</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: rgba(247,244,238,.5)"></span></span><div><code>--snow-edge</code><p>The edge of a control at night</p><p class="ds-caption">rgba(247,244,238,.5)</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: rgba(247,244,238,.2)"></span></span><div><code>--snow-line</code><p>Hairlines at night</p><p class="ds-caption">rgba(247,244,238,.2)</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: rgba(6,24,22,.45)"></span></span><div><code>--deep-veil</code><p>Fill of a control at night</p><p class="ds-caption">rgba(6,24,22,.45)</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: rgba(6,24,22,.85)"></span></span><div><code>--scrim</code><p>Behind an open dialog</p><p class="ds-caption">rgba(6,24,22,.85)</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: rgba(0,0,0,.32)"></span></span><div><code>--shade</code><p>The soft shadow under a card</p><p class="ds-caption">rgba(0,0,0,.32)</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #e2373f"></span></span><div><code>--candy</code><p>Candy stripes and red bulbs. Decoration only: text goes on red</p><p class="ds-caption">#e2373f</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #ffe09c"></span></span><div><code>--gold-light</code><p>The top of the golden ticket</p><p class="ds-caption">#ffe09c</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #d9a53c"></span></span><div><code>--gold-deep</code><p>The hard shadow under gold</p><p class="ds-caption">#d9a53c</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #04110f"></span></span><div><code>--wire</code><p>The wire and caps of the lights</p><p class="ds-caption">#04110f</p></div></div>
+</div></div></section>
+<section class="ds-section" id="type"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">Type</h2>
+<div class="ref-spec"><p style="font: var(--ds-text-display)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-display</code> Hero headline</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-heading)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-heading</code> Section heading</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-title)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-title</code> Card title</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-lede)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-lede</code> Opening paragraph</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-body)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-body</code> Running text</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-label)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-label</code> Buttons, chips and labels</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-caption)">Pip picks up. Santa is on his way.</p><p class="ds-caption"><code>--ds-text-caption</code> Captions and hints</p></div>
+</div></section>
+<section class="ds-section" id="components"><div class="ds-wrap ds-stack ds-stack--wide">
+<div class="ds-stack"><h2 class="ds-heading">Components</h2><p class="ds-lede">These come from the <a class="ds-link" href="/design-system/core/#components">headless core</a>, which lists them all. Nothing here is written for this theme.</p></div>
+<section class="ds-stack"><h3 class="ds-title">Buttons and chips</h3><div class="ref-demo ds-row">
+<button class="ds-btn ds-btn--primary" type="button">Begin</button>
+<button class="ds-btn" type="button">Not now</button>
+<button class="ds-btn ds-btn--quiet" type="button">Why we ask</button>
+<button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button>
+<span class="ds-tag">Section label</span>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Buttons and chips"><code>&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot;&gt;Begin&lt;/button&gt;
+&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot;&gt;Not now&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--quiet&quot; type=&quot;button&quot;&gt;Why we ask&lt;/button&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; data-ds-toggle aria-pressed=&quot;true&quot;&gt;Stories&lt;/button&gt;
+&lt;span class=&quot;ds-tag&quot;&gt;Section label&lt;/span&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Card, field and progress</h3><div class="ref-demo ds-row">
+<article class="ds-card ds-stack"><h4 class="ds-title">A card</h4>
+<p class="ds-caption">Text, controls and focus rings take the card's own roles.</p>
+<div class="ds-field"><label class="ds-label" for="nick">Nickname</label>
+<input class="ds-input" id="nick" placeholder="Swift Otter"></div>
+<div class="ds-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Card, field and progress"><code>&lt;article class=&quot;ds-card ds-stack&quot;&gt;&lt;h4 class=&quot;ds-title&quot;&gt;A card&lt;/h4&gt;
+&lt;p class=&quot;ds-caption&quot;&gt;Text, controls and focus rings take the card&#x27;s own roles.&lt;/p&gt;
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;nick&quot;&gt;Nickname&lt;/label&gt;
+&lt;input class=&quot;ds-input&quot; id=&quot;nick&quot; placeholder=&quot;Swift Otter&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Progress&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;60&quot;&gt;&lt;span style=&quot;--ds-value: 60%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;button class=&quot;ds-switch&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; data-ds-toggle&gt;Sound&lt;span class=&quot;ds-switch__track&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/article&gt;</code></pre></details></section>
+</div></section>
+<section class="ds-section" id="patterns"><div class="ds-wrap ds-stack ds-stack--wide">
+<div class="ds-stack"><h2 class="ds-heading">Patterns</h2><p class="ds-lede">Only this theme has these. They need its own stylesheets: see the guide below.</p></div>
+<div id="lights"><section class="ds-stack"><h3 class="ds-title">String of lights</h3><p class="ds-caption">Bulbs that hang from the app bar and twinkle. <code>cs-lights</code></p><div class="ref-demo ds-row">
+<svg class="cs-lights" viewBox="0 0 2640 30" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+<g id="bulbs"><path d="M0 3Q30 16 60 3Q90 16 120 3Q150 16 180 3Q210 16 240 3" fill="none" stroke="var(--wire)" stroke-width="2"/><g>
+<g class="cs-bulb"><rect x="27.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="30" cy="18" rx="4.6" ry="6.4" fill="var(--candy)"/></g>
+<g class="cs-bulb"><rect x="87.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="90" cy="18" rx="4.6" ry="6.4" fill="var(--gold)"/></g>
+<g class="cs-bulb"><rect x="147.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="150" cy="18" rx="4.6" ry="6.4" fill="var(--mint)"/></g>
+<g class="cs-bulb"><rect x="207.5" y="8.5" width="5" height="4" rx="1" fill="var(--wire)"/><ellipse cx="210" cy="18" rx="4.6" ry="6.4" fill="var(--snow)"/></g>
+</g></g>
+<use href="#bulbs" x="240"/><use href="#bulbs" x="480"/><use href="#bulbs" x="720"/><use href="#bulbs" x="960"/><use href="#bulbs" x="1200"/><use href="#bulbs" x="1440"/><use href="#bulbs" x="1680"/><use href="#bulbs" x="1920"/><use href="#bulbs" x="2160"/><use href="#bulbs" x="2400"/>
+</svg>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: String of lights"><code>&lt;svg class=&quot;cs-lights&quot; viewBox=&quot;0 0 2640 30&quot; preserveAspectRatio=&quot;xMidYMin slice&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;g id=&quot;bulbs&quot;&gt;&lt;path d=&quot;M0 3Q30 16 60 3Q90 16 120 3Q150 16 180 3Q210 16 240 3&quot; fill=&quot;none&quot; stroke=&quot;var(--wire)&quot; stroke-width=&quot;2&quot;/&gt;&lt;g&gt;
+&lt;g class=&quot;cs-bulb&quot;&gt;&lt;rect x=&quot;27.5&quot; y=&quot;8.5&quot; width=&quot;5&quot; height=&quot;4&quot; rx=&quot;1&quot; fill=&quot;var(--wire)&quot;/&gt;&lt;ellipse cx=&quot;30&quot; cy=&quot;18&quot; rx=&quot;4.6&quot; ry=&quot;6.4&quot; fill=&quot;var(--candy)&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;cs-bulb&quot;&gt;&lt;rect x=&quot;87.5&quot; y=&quot;8.5&quot; width=&quot;5&quot; height=&quot;4&quot; rx=&quot;1&quot; fill=&quot;var(--wire)&quot;/&gt;&lt;ellipse cx=&quot;90&quot; cy=&quot;18&quot; rx=&quot;4.6&quot; ry=&quot;6.4&quot; fill=&quot;var(--gold)&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;cs-bulb&quot;&gt;&lt;rect x=&quot;147.5&quot; y=&quot;8.5&quot; width=&quot;5&quot; height=&quot;4&quot; rx=&quot;1&quot; fill=&quot;var(--wire)&quot;/&gt;&lt;ellipse cx=&quot;150&quot; cy=&quot;18&quot; rx=&quot;4.6&quot; ry=&quot;6.4&quot; fill=&quot;var(--mint)&quot;/&gt;&lt;/g&gt;
+&lt;g class=&quot;cs-bulb&quot;&gt;&lt;rect x=&quot;207.5&quot; y=&quot;8.5&quot; width=&quot;5&quot; height=&quot;4&quot; rx=&quot;1&quot; fill=&quot;var(--wire)&quot;/&gt;&lt;ellipse cx=&quot;210&quot; cy=&quot;18&quot; rx=&quot;4.6&quot; ry=&quot;6.4&quot; fill=&quot;var(--snow)&quot;/&gt;&lt;/g&gt;
+&lt;/g&gt;&lt;/g&gt;
+&lt;use href=&quot;#bulbs&quot; x=&quot;240&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;480&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;720&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;960&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;1200&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;1440&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;1680&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;1920&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;2160&quot;/&gt;&lt;use href=&quot;#bulbs&quot; x=&quot;2400&quot;/&gt;
+&lt;/svg&gt;</code></pre></details></section></div>
+<div id="snowfall"><section class="ds-stack"><h3 class="ds-title">Snowfall</h3><p class="ds-caption">Still stars and two slow layers of snow. <code>cs-sky, cs-snow</code></p><div class="ref-demo ds-row">
+<div style="position: relative; block-size: 180px">
+<div class="cs-sky" style="position: absolute" aria-hidden="true"><div class="cs-snow"></div><div class="cs-snow cs-snow--far"></div></div>
+</div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Snowfall"><code>&lt;div style=&quot;position: relative; block-size: 180px&quot;&gt;
+&lt;div class=&quot;cs-sky&quot; style=&quot;position: absolute&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;cs-snow&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cs-snow cs-snow--far&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details></section></div>
+<div id="voices"><section class="ds-stack"><h3 class="ds-title">The three voices</h3><p class="ds-caption">Pip the elf, Santa and Mrs. Claus, side by side. <code>cs-cast</code></p><div class="ref-demo ds-row">
+<ul class="cs-cast">
+<li><span class="cs-face" aria-hidden="true">P</span>Pip</li>
+<li><span class="cs-face" aria-hidden="true">S</span>Santa</li>
+<li><span class="cs-face" aria-hidden="true">M</span>Mrs. Claus</li>
+</ul>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: The three voices"><code>&lt;ul class=&quot;cs-cast&quot;&gt;
+&lt;li&gt;&lt;span class=&quot;cs-face&quot; aria-hidden=&quot;true&quot;&gt;P&lt;/span&gt;Pip&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;cs-face&quot; aria-hidden=&quot;true&quot;&gt;S&lt;/span&gt;Santa&lt;/li&gt;
+&lt;li&gt;&lt;span class=&quot;cs-face&quot; aria-hidden=&quot;true&quot;&gt;M&lt;/span&gt;Mrs. Claus&lt;/li&gt;
+&lt;/ul&gt;</code></pre></details></section></div>
+<div id="ticket"><section class="ds-stack"><h3 class="ds-title">Golden ticket</h3><p class="ds-caption">The six-digit code a family reads out on the call. <code>cs-ticket, cs-candy</code></p><div class="ref-demo ds-row">
+<div class="ds-card ds-stack cs-candy" style="text-align: center">
+<h4 class="ds-title">Say this code on the call</h4>
+<p class="cs-ticket" role="img" aria-label="Code 4 0 7 1 9 3">407193</p>
+</div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Golden ticket"><code>&lt;div class=&quot;ds-card ds-stack cs-candy&quot; style=&quot;text-align: center&quot;&gt;
+&lt;h4 class=&quot;ds-title&quot;&gt;Say this code on the call&lt;/h4&gt;
+&lt;p class=&quot;cs-ticket&quot; role=&quot;img&quot; aria-label=&quot;Code 4 0 7 1 9 3&quot;&gt;407193&lt;/p&gt;
+&lt;/div&gt;</code></pre></details></section></div>
+<div id="beads"><section class="ds-stack"><h3 class="ds-title">Set-up beads</h3><p class="ds-caption">Numbered beads on a line, gold for where you are. <code>cs-steps</code></p><div class="ref-demo ds-row">
+<ol class="cs-steps" aria-label="Setting up">
+<li class="is-done">Sign in<span class="ds-sr-only">, done</span></li>
+<li aria-current="step">Add your child</li>
+<li>Make the first call</li>
+</ol>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Set-up beads"><code>&lt;ol class=&quot;cs-steps&quot; aria-label=&quot;Setting up&quot;&gt;
+&lt;li class=&quot;is-done&quot;&gt;Sign in&lt;span class=&quot;ds-sr-only&quot;&gt;, done&lt;/span&gt;&lt;/li&gt;
+&lt;li aria-current=&quot;step&quot;&gt;Add your child&lt;/li&gt;
+&lt;li&gt;Make the first call&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details></section></div>
+</div></section>
+<section class="ds-section" id="guide"><div class="ds-wrap ds-stack ref-guide">
+<h2 class="ds-heading">Use it</h2>
+<pre tabindex="0" role="region" aria-label="Code sample"><code class="language-html">&lt;html lang=&quot;en&quot; data-ds-theme=&quot;santa&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/core/v/1.1.0/core.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/core/v/1.1.0/themes/santa.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/santa/v/1.0.0/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/santa/v/1.0.0/components.css&quot;&gt;
+&lt;body class=&quot;ds-root ds-page&quot;&gt;
+</code></pre>
+<ul>
+<li>The first two files are enough for a page without patterns. The last two add the tokens by name and the <code>cs-</code> classes.</li>
+<li>Pin a version. <code>/design-system/santa/v/&lt;version&gt;/</code> never changes; the same files without <code>v/&lt;version&gt;/</code> are the latest.</li>
+<li>It is always night. There is no light scheme, and the system setting changes nothing.</li>
+<li>A site on another domain copies the files and the two font families, and changes nothing else in them. The site adds its own Nunito; without it the body text is Nunito Sans.</li>
+</ul>
+<h2 class="ds-heading">Principles</h2>
+<ol>
+<li><strong>Night outside, paper inside.</strong> The page is dark. Anything a parent reads closely or fills in sits on a cream card with dark ink.</li>
+<li><strong>One red button.</strong> Red is the next thing to do, so a screen has one. The hard shadow under it makes it look pressable.</li>
+<li><strong>Gold is where you are.</strong> The current step, the code to say, a tag. Mint is what is done.</li>
+<li><strong>Decoration stays out of the way.</strong> Snow, stars and lights never sit over text, never take a tap, and are hidden from screen readers.</li>
+</ol>
+<h2 class="ds-heading">Colour</h2>
+<ul>
+<li>Text at night is <code>snow</code>, secondary text <code>muted-on-dark</code>. On a card it is <code>ink</code> and <code>muted</code>. The core switches them, so use the <code>--ds-</code> roles and not the tokens for text.</li>
+<li><code>candy</code> is for stripes and bulbs. White text needs <code>red</code>, which is darker.</li>
+<li><code>gold</code> and <code>mint</code> always carry <code>ink</code>.</li>
+<li>Never tell done from current by colour alone: done also has a tick, and current has <code>aria-current="step"</code>.</li>
+</ul>
+<h2 class="ds-heading">Type</h2>
+<p>Fredoka for headings, buttons and labels. Nunito for running text at 17px. No text below 14px, and no all caps.</p>
+<h2 class="ds-heading">Patterns</h2>
+<ul>
+<li><strong>String of lights</strong> (<code>cs-lights</code>): hangs from the app bar, which needs <code>position: relative</code> or <code>sticky</code>. One on a page.</li>
+<li><strong>Snowfall</strong> (<code>cs-sky</code>, <code>cs-snow</code>): fixed behind the page. Give the content <code>position: relative</code> and a <code>z-index</code> so it sits above.</li>
+<li><strong>The three voices</strong> (<code>cs-cast</code>): always in the order Pip, Santa, Mrs. Claus, with Santa larger. The letters here stand in for the portraits, which belong to the site and are not in this repo.</li>
+<li><strong>Golden ticket</strong> (<code>cs-ticket</code>, on a <code>cs-candy</code> card): a six-digit code. Give it an <code>aria-label</code> with spaces between the digits, so it is read digit by digit. It stays left to right in every language.</li>
+<li><strong>Set-up beads</strong> (<code>cs-steps</code>): two to four steps. Mark finished ones <code>is-done</code>, with the word for screen readers.</li>
+</ul>
+<h2 class="ds-heading">Motion</h2>
+<p>Snow falls in 22 and 34 seconds, bulbs fade in 3.2. With reduced motion, or with <code>motion-paused</code> on the root element, the snow is gone and the bulbs stay lit. A page with snow needs a way to pause it.</p>
+<h2 class="ds-heading">Words</h2>
+<p>Short, warm and plain. Speak to the parent on the page and leave the jokes to Pip on the phone. No em dashes, and no emoji.</p>
+</div></section>
+</main>
+<script src="../core/core.js" defer></script>
+<script src="../core/theme-page.js" defer></script>
+</body>
+</html>

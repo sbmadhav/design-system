@@ -42,8 +42,8 @@ class Headless(unittest.TestCase):
 
 
 class Themes(unittest.TestCase):
-    def test_the_three_themes_ship(self):
-        self.assertEqual(set(THEMES), {"harbor", "kalvettu", "santa"})
+    def test_the_four_themes_ship(self):
+        self.assertEqual(set(THEMES), {"harbor", "kalvettu", "santa", "vedic-math"})
 
     def test_a_theme_sets_every_role_in_every_block_so_a_nested_theme_inherits_nothing(self):
         settings = [f"{s['name']}-{n}" for s in CONTRACT["settings"] for n, r in ROLES.items() if r.get("setting")]
@@ -60,8 +60,8 @@ class Themes(unittest.TestCase):
             for sel in re.findall(r"^\s*([^\s@}-][^{;\n]*)\{", text, re.M):
                 self.assertTrue(sel.startswith(f'[data-ds-theme="{name}"]'), sel)
 
-    def test_only_harbor_follows_the_system_scheme(self):
-        self.assertEqual({n for n in THEMES if "prefers-color-scheme" in css(n)}, {"harbor"})
+    def test_only_harbor_and_the_theme_that_extends_it_follow_the_system_scheme(self):
+        self.assertEqual({n for n in THEMES if "prefers-color-scheme" in css(n)}, {"harbor", "vedic-math"})
 
     def test_values_come_from_the_themes_own_tokens(self):
         harbor = {t["name"]: t["value"]["daybreak"] for t in json.loads((ROOT / "themes/harbor/tokens.json").read_text())["color"]["tokens"]}
@@ -70,7 +70,8 @@ class Themes(unittest.TestCase):
         self.assertIn(f"--ds-primary: {kalvettu['manjal']};", css("kalvettu"))
 
     def test_links_to_patterns_have_targets(self):
-        pages = {"/design-system/": ROOT / "themes/harbor/index.html", "/design-system/kalvettu/": ROOT / "themes/kalvettu/index.html"}
+        pages = {"/design-system/": ROOT / "themes/harbor/index.html", "/design-system/kalvettu/": ROOT / "themes/kalvettu/index.html",
+                 "/design-system/santa/": ROOT / "themes/santa/index.html", "/design-system/vedic-math/": ROOT / "themes/vedic-math/index.html"}
         for t in THEMES.values():
             for p in t["patterns"]:
                 if "href" in p:
@@ -83,7 +84,7 @@ class Build(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.d = pathlib.Path(self.tmp.name)
         shutil.copytree(C, self.d / "core", ignore=shutil.ignore_patterns("__pycache__"))
-        for f in ("scripts/publish.py", "themes/harbor/tokens.css", "themes/kalvettu/tokens.css", *(f"themes/{t}/theme.json" for t in THEMES)):
+        for f in ("scripts/publish.py", "scripts/themes.py", *(f"themes/{t}/{f}" for t in THEMES for f in ("theme.json", "tokens.css"))):
             (self.d / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / f, self.d / f)
         for cmd in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "published"]):

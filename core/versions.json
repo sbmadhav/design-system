@@ -1,7 +1,8 @@
 {
-  "latest": "1.0.0",
+  "latest": "1.1.0",
   "versions": [
-    "1.0.0"
+    "1.0.0",
+    "1.1.0"
   ],
   "files": [
     "core.css",
@@ -9,6 +10,7 @@
     "contract.json",
     "themes/harbor.css",
     "themes/kalvettu.css",
-    "themes/santa.css"
+    "themes/santa.css",
+    "themes/vedic-math.css"
   ]
 }

@@ -22,6 +22,10 @@ PINNED = {
     "kalvettu/v/1.0.0/components.css": "themes/kalvettu/v/1.0.0/components.css",
     "kalvettu/fonts/castoro-latin-400-normal.woff2": "themes/kalvettu/fonts/castoro-latin-400-normal.woff2",
     "kalvettu/motifs/kolam.svg": "themes/kalvettu/motifs/kolam.svg",
+    "santa/tokens.css": "themes/santa/tokens.css",
+    "santa/v/1.0.0/components.css": "themes/santa/v/1.0.0/components.css",
+    "vedic-math/index.html": "themes/vedic-math/index.html",
+    "vedic-math/v/1.0.0/tokens.css": "themes/vedic-math/v/1.0.0/tokens.css",
     "core/core.css": "core/core.css",
     "core/themes/santa.css": "themes/santa/theme.css",
     "core/themes/harbor.json": "themes/harbor/theme.json",
@@ -43,7 +47,8 @@ class Urls(unittest.TestCase):
     def test_repo_only_files_have_no_url(self):
         for path in ("README.md", "CLAUDE.md", "LICENSE", ".gitignore", "scripts/build.py", "scripts/sites.json", "docs/adr/0004-themes-folders.md",
                      "tests/unit/test_publish.py", "tests/e2e/package.json", ".github/SECURITY.md", "core/build.py", "core/README.md",
-                     "themes/harbor/build.py", "themes/harbor/README.md", "themes/kalvettu/build.py", "themes/kalvettu/README.md"):
+                     "themes/harbor/build.py", "themes/harbor/README.md", "themes/kalvettu/build.py", "themes/kalvettu/README.md",
+                     "themes/santa/README.md", "themes/santa/patterns.html", "themes/vedic-math/patterns.html"):
             self.assertIsNone(publish.url_of(path), path)
 
 
