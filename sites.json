@@ -1,0 +1,38 @@
+{
+  "note": "The public sites check_sites.py checks. Hand-written. List public URLs only: this repo is public.",
+  "sites": [
+    {
+      "url": "https://sbmadhav.com/",
+      "theme": "harbor",
+      "loads": "linked"
+    },
+    {
+      "url": "https://sbmadhav.com/word-chain/",
+      "theme": "harbor",
+      "loads": "linked"
+    },
+    {
+      "url": "https://sbmadhav.com/state-of-voice-agents/",
+      "theme": "harbor",
+      "loads": "linked"
+    },
+    {
+      "url": "https://learnvedicmath.com/",
+      "theme": "harbor",
+      "loads": "self-hosted",
+      "path": "/ds/{version}/tokens.css",
+      "ownFonts": true,
+      "overrides": {
+        "/theme/learnvedicmath.css": ["--sky", "--plum", "--sky-strong", "--plum-strong"]
+      }
+    },
+    {
+      "url": "https://callfromnorthpole.live/",
+      "theme": "santa",
+      "loads": "linked",
+      "known": {
+        "not-loaded": "has its own copy of the tokens, and has not moved to the Call Santa theme yet"
+      }
+    }
+  ]
+}

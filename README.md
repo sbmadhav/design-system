@@ -547,6 +547,24 @@ Part of [sbmadhav.com](https://sbmadhav.com). GitHub Pages publishes this repo (
 
 The `kalvettu/` folder holds a separate design system, published at https://sbmadhav.com/design-system/kalvettu/. It is for Thirukkural for kids of all ages ([sbmadhav/ceyarkai-kural](https://github.com/sbmadhav/ceyarkai-kural)), not for sbmadhav.com: its own tokens, self-hosted fonts, components (`kv-` classes), two themes (Day and Night) and right-to-left rules. Nothing in it changes the Madhav system, and the two never load on the same page. Its guidelines are in [kalvettu/README.md](kalvettu/README.md); `python3 build.py` builds and checks both systems.
 
+### Which sites use the tokens
+
+`sites.json` lists the public sites that should use these tokens. `check_sites.py` fetches each one and prints one line per site (Python standard library only):
+
+```sh
+python3 check_sites.py            # add --latest to exit 4 when a site uses an older release
+```
+
+| Line starts with | Meaning | Exit code |
+|---|---|---|
+| `OK` | It uses the latest release | 0 |
+| `OLDER` | It uses an older release. Pages pin a version on purpose, so this is a warning | 0, or 4 with `--latest` |
+| `KNOWN` | A gap listed under `known` in `sites.json`, with its reason | 0 |
+| `FAIL` | It loads no tokens or a version that was never released, its copy differs from the release, it redefines a token that `overrides` does not allow, or it answers with an error such as 404 | 1 |
+| `UNCHECKED` | A fetch failed, so the site could not be fully checked | 3 |
+
+The workflow `.github/workflows/sites.yml` runs it every Monday and on demand, and fails only on `FAIL`. To add a site, add it to `sites.json` (public URLs only); the fields are described at the top of `check_sites.py`.
+
 ### Contributing
 
 Accessibility fixes, bug fixes and clearer guidelines are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change, and [SECURITY.md](SECURITY.md) to report a security problem privately.
