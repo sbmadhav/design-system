@@ -85,7 +85,7 @@
 <p>Kalvettu (கல்வெட்டு, "stone inscription") is the design system for Thirukkural for kids of all ages: a 48-language reader of the 1,330 kurals for ages 2 to 12. It takes its colours, proportions and shapes from the places where the Kural physically lives: cut in granite, written on palm leaf, cast in bronze, read by lamplight.</p>
 <p>It is a separate system from the Madhav design system that shares this repo. It has its own tokens, fonts, components and rules, and nothing here applies to sbmadhav.com pages.</p>
 <p>Two themes ship: <strong>Day</strong> (palm leaf) is the default; <strong>Night</strong> (lamp) is for Listen mode and bedtime.</p>
-<p class="kv-text-caption kv-soft">Version 1.0.0 · <a href="tokens.json">tokens.json</a> · <a href="tokens.css">tokens.css</a> · <a href="components.css">components.css</a></p>
+<p class="kv-text-caption kv-soft">Version 1.1.0 · <a href="tokens.json">tokens.json</a> · <a href="tokens.css">tokens.css</a> · <a href="components.css">components.css</a></p>
 <nav aria-label="Sections"><a href="#swatches">Colour</a><a href="#specimens">Type</a><a href="#scale">Scale</a><a href="#kit">Components</a><a href="#direction">Direction</a><a href="#use-it">Use it</a></nav>
 </div>
 <div class="ref-monument" aria-hidden="true"><span style="background: var(--karungal)"></span><span style="background: var(--manjal)"></span><span style="background: var(--patina)"></span><span style="background: var(--kaavi)"></span><span style="background: var(--olai-deep)"></span><span style="background: var(--venkalam)"></span></div>
@@ -131,7 +131,7 @@
 </section>
 <section id="scale"><h2>Spacing, radius, shadow and proportion</h2>
 <h3>Spacing</h3><div class="ref-row"><figure><span class="ref-bar" style="inline-size: var(--space-1)"></span><figcaption><code>space-1</code> 4px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-2)"></span><figcaption><code>space-2</code> 8px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-3)"></span><figcaption><code>space-3</code> 12px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-4)"></span><figcaption><code>space-4</code> 16px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-6)"></span><figcaption><code>space-6</code> 24px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-8)"></span><figcaption><code>space-8</code> 32px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-12)"></span><figcaption><code>space-12</code> 48px</figcaption></figure><figure><span class="ref-bar" style="inline-size: var(--space-16)"></span><figcaption><code>space-16</code> 64px</figcaption></figure></div>
-<h3>Radius</h3><div class="ref-row"><figure><span class="ref-box" style="border-radius: var(--radius-leaf)"></span><figcaption><code>radius-leaf</code> 6px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-tile)"></span><figcaption><code>radius-tile</code> 10px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-card)"></span><figcaption><code>radius-card</code> 14px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-bead)"></span><figcaption><code>radius-bead</code> 999px</figcaption></figure></div>
+<h3>Radius</h3><div class="ref-row"><figure><span class="ref-box" style="border-radius: var(--radius-leaf)"></span><figcaption><code>radius-leaf</code> 12px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-tile)"></span><figcaption><code>radius-tile</code> 14px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-card)"></span><figcaption><code>radius-card</code> 20px</figcaption></figure><figure><span class="ref-box" style="border-radius: var(--radius-bead)"></span><figcaption><code>radius-bead</code> 999px</figcaption></figure></div>
 <h3>Shadow</h3><div class="ref-row"><figure><span class="ref-box" style="box-shadow: var(--incise); border-color: var(--line)"></span><figcaption><code>incise</code></figcaption></figure><figure><span class="ref-box" style="box-shadow: var(--lift); border-color: var(--line)"></span><figcaption><code>lift</code></figcaption></figure></div>
 <h3>Proportion</h3><div class="ref-split"><span style="inline-size: var(--pedestal); background: var(--kaavi); color: var(--on-kaavi)">pedestal 38</span><span style="inline-size: var(--figure); background: var(--karungal)">figure 95</span></div>
 </section>
@@ -270,23 +270,23 @@
 <tbody>
 <tr>
 <td>Kural (always Tamil)</td>
-<td>Tiro Tamil</td>
-<td>A literary book face. Regular weight, never bold, never letter-spaced.</td>
+<td>Baloo Thambi 2 (fallback Tiro Tamil)</td>
+<td>Soft-edged, rounded Tamil face. Regular weight, never bold, never letter-spaced.</td>
 </tr>
 <tr>
 <td>Display, Latin</td>
-<td>Castoro</td>
-<td>The Latin companion to the Tiro faces. Regular weight: set <code>font-weight: 400</code> on headings.</td>
+<td>Fredoka</td>
+<td>Warm, rounded display face for children's storybooks.</td>
 </tr>
 <tr>
 <td>Display, other scripts</td>
-<td>Tiro Tamil, Tiro Devanagari Hindi, Amiri (Arabic, 700 for headings), Frank Ruhl Libre (Hebrew), Noto Nastaliq Urdu</td>
-<td>Each language gets the book face of its own tradition.</td>
+<td>Baloo Thambi 2, Tiro Devanagari Hindi, Amiri (Arabic, 700 for headings), Frank Ruhl Libre (Hebrew), Noto Nastaliq Urdu</td>
+<td>Each language gets a warm, legible face of its own tradition.</td>
 </tr>
 <tr>
 <td>Text and controls</td>
-<td>Noto Sans with its script siblings</td>
-<td>One voice across all 48 languages.</td>
+<td>Nunito with Noto Sans script siblings</td>
+<td>Soft-edged, rounded voice across all 48 languages.</td>
 </tr>
 </tbody>
 </table></div>

@@ -10,6 +10,9 @@ Self-hosted so that pages using Kalvettu make no third-party requests. Every fam
 | Noto Sans Tamil | `noto-sans-tamil-tamil-400-normal.woff2`, `noto-sans-tamil-tamil-600-normal.woff2` | `@fontsource/noto-sans-tamil` 5.3.1 |
 | Amiri | `amiri-arabic-400-normal.woff2`, `amiri-arabic-700-normal.woff2` | `@fontsource/amiri` 5.3.1 |
 | Noto Sans Arabic | `noto-sans-arabic-arabic-400-normal.woff2`, `noto-sans-arabic-arabic-600-normal.woff2` | `@fontsource/noto-sans-arabic` 5.3.1 |
+| Fredoka | `fredoka-latin-500.woff2`, `fredoka-latin-600.woff2`, `fredoka-latin-ext-500.woff2` | `@fontsource/fredoka` 5.x (SIL OFL 1.1) |
+| Nunito | `nunito-latin-400.woff2`, `nunito-latin-600.woff2`, `nunito-latin-ext-400.woff2`, `nunito-latin-ext-600.woff2` | `@fontsource/nunito` 5.x (SIL OFL 1.1) |
+| Baloo Thambi 2 | `baloo-thambi-2-tamil-400.woff2`, `baloo-thambi-2-tamil-600.woff2` | `@fontsource/baloo-thambi-2` 5.x (SIL OFL 1.1) |
 
 ## Licences
 
