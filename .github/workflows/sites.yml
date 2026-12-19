@@ -1,0 +1,39 @@
+name: Sites
+
+# Weekly: does every site in sites.json still use this repo's design tokens (check_sites.py)?
+# Fails on a real problem. Known gaps and older releases are printed and pass; a failed fetch is a warning.
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sites-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.x"
+
+      - name: Check the sites
+        run: |
+          code=0
+          python3 check_sites.py > report.txt || code=$?
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" = 3 ]; then
+            echo "::warning::Some sites could not be fetched, so they were not fully checked. See UNCHECKED in the log."
+            exit 0
+          fi
+          exit "$code"

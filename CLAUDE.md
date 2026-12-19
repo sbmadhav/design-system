@@ -44,7 +44,13 @@ A headless core (`core/`) with three themes, Harbor, Kalvettu and Call Santa, pl
 - `build.py` itself fails if an accent fill or `-strong` shade misses its contrast floor, if a category colour misses AA (or two get too alike) in either scheme, if a token is missing from a scheme block of `tokens.css`, or if a hand-written file has a raw colour. `tests/test_components.py` holds the rules `components.css` must keep (the focus ring's shape, tokens for every padding and control height, the classes each release adds).
 - Pre-commit hook in `.githooks/pre-commit`; enable it with `git config core.hooksPath .githooks`. It runs `build.py` and fails if that changed a file (stage the regenerated files and commit again).
 - `.github/workflows/build.yml` runs the same check on pushes and pull requests to `main`, plus `build.py --check-immutable <base>` so a published version cannot gain, lose or change a file, and the unit tests in `tests/` (`python3 -m unittest discover -s tests`, also in the pre-commit hook).
-- `_config.yml` keeps `README.md`, `CLAUDE.md`, `build.py`, `e2e/`, `docs/`, `tests/`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` and `LICENSE-CONTENT.md` out of the published site.
+- `_config.yml` keeps `README.md`, `CLAUDE.md`, `build.py`, `check_sites.py`, `sites.json`, `e2e/`, `docs/`, `tests/`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` and `LICENSE-CONTENT.md` out of the published site.
+
+## Sites that use the tokens
+
+- `python3 check_sites.py` fetches every site in `sites.json` and prints one line per site: no tokens loaded, an older release (a warning), a self-hosted copy that differs from the release, or a token redefined outside the allowed `overrides`. Exit codes: 0 fine, 1 a real problem, 3 a fetch failed, 4 an older release (`--latest` only). `.github/workflows/sites.yml` runs it weekly.
+- `sites.json` is hand-written and public: list public URLs only, never a private repo. A gap that is accepted for now goes under that site's `known`, with a reason; remove it once the script says it is closed.
+- Tests: `tests/test_check_sites.py` (no network).
 
 ## End-to-end tests
 
