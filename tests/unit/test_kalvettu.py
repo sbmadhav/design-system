@@ -131,6 +131,8 @@ class Apart(unittest.TestCase):
         for f in ("tokens.css", "components.css", "template.html", "header.html", "header.js"):
             self.assertNotIn("kalvettu", (HARBOR / f).read_text(encoding="utf-8").lower(), f)
         page = (HARBOR / "index.html").read_text(encoding="utf-8")  # its guide may link to Kalvettu
+        # Its theme band draws a card in each theme through the core, so only the core's stylesheet for Kalvettu may load
+        page = page.replace('<link rel="stylesheet" href="core/themes/kalvettu.css">', "")
         self.assertNotRegex(page, r'<(?:link|script|img)\b[^>]*kalvettu')
 
     def test_kalvettu_does_not_load_harbor(self):
