@@ -1,0 +1,116 @@
+{
+  "id": "harbor",
+  "name": "Harbor",
+  "summary": "The look of sbmadhav.com: cool slate, coral, teal and amber, chunky edges and a solid ledge under every control.",
+  "tokens": "tokens.css",
+  "reference": "/design-system/",
+  "followsSystem": true,
+  "schemes": {
+    "light": {
+      "name": "Daybreak",
+      "value": "light",
+      "selectors": [
+        ":root"
+      ]
+    },
+    "dark": {
+      "name": "Deep Space",
+      "value": "dark",
+      "selectors": [
+        ":root[data-theme=\"dark\"]"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "name": "Shared header",
+      "classes": "md-header",
+      "summary": "Bolt's head, section links, Explore, the sun or moon button and the Music pill",
+      "href": "/design-system/#guide"
+    },
+    {
+      "name": "Kid mode",
+      "classes": "pro, kid",
+      "summary": "Every line of copy written twice, swapped by one switch",
+      "href": "/design-system/#guide"
+    },
+    {
+      "name": "Bolt and the bubble",
+      "classes": "md-bolt, md-bubble",
+      "summary": "The mascot and his speech bubble",
+      "href": "/design-system/#guide"
+    },
+    {
+      "name": "Raised tile",
+      "classes": "md-tile",
+      "summary": "A card-sized control: grades, games, belts",
+      "href": "/design-system/#components"
+    },
+    {
+      "name": "Category colours",
+      "classes": "cat-*",
+      "summary": "Six hues for things that must be told apart",
+      "href": "/design-system/#categories"
+    }
+  ],
+  "roles": {
+    "page": "{page}",
+    "ground": "{bg}",
+    "card": "{card}",
+    "shell": "{bg}",
+    "scrim": "{scrim}",
+    "text": "{ink}",
+    "text-soft": "{ink-muted}",
+    "line": "{line}",
+    "control": "{card}",
+    "edge": "{edge}",
+    "link": "{teal-strong}",
+    "wrong": "{coral-strong}",
+    "focus": "{focus}",
+    "selected": "{ink}",
+    "on-selected": "{bg}",
+    "hover": "{sun}",
+    "on-hover": "{on-accent}",
+    "fill": "{teal-strong}",
+    "track": "{line}",
+    "primary": "{primary-bg}",
+    "on-primary": "{on-accent}",
+    "primary-edge": "{primary-border}",
+    "tag": "{sun}",
+    "on-tag": "{on-accent}",
+    "mark": "{sun}",
+    "on-mark": "{on-accent}",
+    "radius-control": "{radius-pill}",
+    "radius-field": "{radius-sm}",
+    "radius-surface": "{radius-lg}",
+    "radius-dialog": "{radius-xl}",
+    "shadow-control": "{shadow-ledge}",
+    "shadow-control-hover": "{shadow-ledge-hover}",
+    "shadow-control-press": "{shadow-ledge-press}",
+    "lift-hover": "0 -2px",
+    "lift-press": "0 2px",
+    "shadow-surface": "{shadow-card}",
+    "shadow-dialog": "{shadow-modal}",
+    "text-display": "{text-display-l}",
+    "text-heading": "{text-heading}",
+    "text-title": "{text-card-title}",
+    "text-lede": "{text-lede}",
+    "text-body": "{text-body}",
+    "text-label": "{text-label}",
+    "text-caption": "{text-small}",
+    "tracking-heading": "{tracking-heading}",
+    "space-xs": "{space-1}",
+    "space-s": "{space-2}",
+    "space-m": "{space-4}",
+    "space-l": "{space-6}",
+    "space-xl": "{space-9}",
+    "space-section": "{space-section}",
+    "control-height": "{control-height}",
+    "content-max": "{content-max}",
+    "measure": "{measure-prose}",
+    "duration": "{duration-fast}",
+    "duration-slow": "{duration-slow}",
+    "ease": "{ease-out}"
+  },
+  "referenceLabel": "Harbor reference"
+}

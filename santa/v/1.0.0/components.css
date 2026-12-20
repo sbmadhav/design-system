@@ -1,0 +1,59 @@
+/* Call Santa patterns: what only this theme has. Load after core.css, the Call Santa theme and tokens.css.
+   Tokens and --ds- roles only. Inside a card the plain roles already hold the card's values. */
+
+/* ---------- Sky: still stars and two slow layers of snow that only move by a transform ---------- */
+.cs-sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 60px, var(--gold), transparent),
+    radial-gradient(1.5px 1.5px at 210px 150px, color-mix(in srgb, var(--white) 70%, transparent), transparent),
+    radial-gradient(2px 2px at 320px 40px, var(--mint), transparent),
+    radial-gradient(1.5px 1.5px at 130px 250px, color-mix(in srgb, var(--white) 60%, transparent), transparent);
+  background-size: 380px 320px; }
+.cs-snow { --cs-size: 260px; position: absolute; inset-inline: 0; inset-block: calc(-1 * var(--cs-size)) 0; opacity: .5; animation: cs-fall 22s linear infinite;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, var(--white), transparent),
+    radial-gradient(2px 2px at 90px 120px, var(--white), transparent),
+    radial-gradient(3px 3px at 160px 70px, var(--white), transparent),
+    radial-gradient(3px 3px at 60px 170px, color-mix(in srgb, var(--white) 70%, transparent), transparent);
+  background-size: var(--cs-size) var(--cs-size); }
+.cs-snow--far { --cs-size: 180px; opacity: .28; animation-duration: 34s; }
+@keyframes cs-fall { to { transform: translateY(var(--cs-size)); } }
+
+/* ---------- String of lights: hangs from the lower edge of a positioned app bar ---------- */
+.cs-lights { display: block; inline-size: 100%; block-size: 30px; pointer-events: none; }
+.ds-bar > .cs-lights { position: absolute; inset-inline-start: 0; inset-block-start: 100%; }
+.cs-bulb { animation: cs-twinkle 3.2s ease-in-out infinite; }
+.cs-bulb:nth-child(2) { animation-delay: -.8s; }
+.cs-bulb:nth-child(3) { animation-delay: -1.6s; }
+.cs-bulb:nth-child(4) { animation-delay: -2.4s; }
+@keyframes cs-twinkle { 50% { opacity: .45; } }
+
+/* ---------- The three voices: the middle one is larger ---------- */
+.cs-cast { display: flex; justify-content: center; align-items: flex-end; gap: var(--ds-space-m); margin: 0; padding: 0; list-style: none; }
+.cs-cast > li { display: grid; justify-items: center; gap: var(--ds-space-s); font: var(--ds-text-label); text-align: center; }
+.cs-face { display: grid; place-items: center; inline-size: 68px; block-size: 68px; overflow: hidden; border: 4px solid var(--white); border-radius: 50%; background: var(--mint); color: var(--ink); font: var(--ds-text-heading); box-shadow: 0 8px 18px var(--shade); }
+.cs-cast > li:nth-child(2) .cs-face { inline-size: 92px; block-size: 92px; background: var(--red); color: var(--white); }
+.cs-cast > li:nth-child(3) .cs-face { background: var(--gold); }
+
+/* ---------- Golden ticket: a six-digit code, on a card with a candy-stripe edge ---------- */
+.cs-candy { border-block-start: 10px solid transparent; background: linear-gradient(var(--ds-card), var(--ds-card)) padding-box, repeating-linear-gradient(135deg, var(--candy) 0 14px, var(--white) 14px 28px) border-box; }
+.cs-ticket { position: relative; align-self: center; box-sizing: border-box; inline-size: fit-content; max-inline-size: 100%; margin: var(--ds-space-s) auto; padding-block: var(--ds-space-m); padding-inline: 1.15em .95em; border-radius: var(--ds-radius-field); background: linear-gradient(var(--gold-light), var(--gold)); color: var(--ink); font: var(--ds-text-display); font-size: clamp(1.7rem, 8vw, 3rem); font-variant-numeric: tabular-nums; letter-spacing: .2em; line-height: 1.1; white-space: nowrap; direction: ltr; outline: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent); outline-offset: -9px; box-shadow: 0 6px 0 var(--gold-deep), 0 16px 26px color-mix(in srgb, var(--ink) 18%, transparent); }
+.cs-ticket::before, .cs-ticket::after { content: ""; position: absolute; inset-block-start: calc(50% - 13px); inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--ds-card); }
+.cs-ticket::before { inset-inline-start: -13px; }
+.cs-ticket::after { inset-inline-end: -13px; }
+
+/* ---------- Set-up beads: is-done, then aria-current="step", then what is still to come ---------- */
+.cs-steps { display: flex; margin: 0; padding: 0; list-style: none; counter-reset: cs-step; }
+.cs-steps > li { position: relative; flex: 1 1 0; min-inline-size: 0; padding-block-start: 52px; padding-inline: var(--ds-space-xs); counter-increment: cs-step; color: var(--ds-text-soft); font: var(--ds-text-label); font-size: .95rem; text-align: center; overflow-wrap: anywhere; }
+.cs-steps > li::before { content: counter(cs-step); position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: calc(50% - 20px); display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--bead); color: var(--snow); box-shadow: 0 0 0 4px var(--night); }
+.cs-steps > li + li::after { content: ""; position: absolute; inset-block-start: 17px; inset-inline-end: 50%; inline-size: 100%; block-size: 6px; background: var(--bead); }
+.cs-steps > .is-done { color: var(--ds-text); }
+.cs-steps > .is-done::before { content: "\2713"; background: var(--mint); color: var(--ink); }
+.cs-steps > li + :is(.is-done, [aria-current="step"])::after { background: var(--mint); }
+.cs-steps > [aria-current="step"] { color: var(--gold); }
+.cs-steps > [aria-current="step"]::before { background: var(--gold); color: var(--ink); }
+
+/* Still when the reader asks for it: snow goes, lights stay lit */
+@media (prefers-reduced-motion: reduce) { .cs-snow { display: none; } .cs-bulb { animation: none; } }
+html.motion-paused .cs-snow { display: none; }
+html.motion-paused .cs-bulb { animation: none; }

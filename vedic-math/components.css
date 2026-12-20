@@ -1,0 +1,52 @@
+/* Learn Vedic Math patterns: what only this theme has. Load after core.css, the Learn Vedic Math theme, Harbor's tokens.css
+   and this theme's tokens.css. Tokens and --ds- roles only. */
+
+/* ---------- Dawn sky: a fixed wash behind the page, warm by day and purple at night. ---------- */
+.lv-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(140% 55% at 50% 108%, color-mix(in srgb, light-dark(var(--sun), var(--plum)) 20%, transparent), transparent 70%),
+    radial-gradient(90% 36% at 50% 104%, color-mix(in srgb, light-dark(var(--coral), var(--sky)) 12%, transparent), transparent 75%); }
+
+/* ---------- Start button: one on a page ---------- */
+.lv-play { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 64px; padding-block: var(--ds-space-s); padding-inline: 32px; border: 2px solid var(--ds-primary-edge); border-radius: var(--ds-radius-control); background: var(--ds-primary); color: var(--ds-on-primary); font: 800 clamp(1.25rem, 3vw, 1.45rem)/1.1 var(--font-sans); text-decoration: none; box-shadow: var(--ds-shadow-control); transition: translate var(--ds-duration) var(--ds-ease), box-shadow var(--ds-duration) var(--ds-ease); }
+.lv-play svg { flex: none; inline-size: 1.1em; block-size: 1.1em; }
+.lv-play::after { content: ""; position: absolute; inset: -3px; border: 3px solid var(--coral); border-radius: inherit; opacity: 0; pointer-events: none; animation: lv-ring 4s ease-out infinite; }
+@keyframes lv-ring { 0% { opacity: .75; transform: none; } 32%, 100% { opacity: 0; transform: scale(1.1, 1.45); } }
+
+/* ---------- Mode cards: the whole card is one link ---------- */
+.lv-modes, .lv-sutras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--ds-space-m); margin: 0; padding: 0; list-style: none; }
+.lv-modes > li, .lv-sutras > li { display: flex; min-inline-size: 0; }
+.lv-mode, .lv-sutra { flex: 1; min-inline-size: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 2px solid var(--ds-edge); border-radius: var(--ds-radius-surface); background: var(--ds-card); color: var(--ds-text); text-decoration: none; overflow-wrap: anywhere; box-shadow: var(--ds-shadow-control); transition: translate var(--ds-duration) var(--ds-ease), box-shadow var(--ds-duration) var(--ds-ease); }
+.lv-mode { border-block-start: 10px solid var(--lv-mode); }
+.lv-mode--sun { --lv-mode: var(--sun); }
+.lv-mode--sky { --lv-mode: var(--sky); }
+.lv-mode--plum { --lv-mode: var(--plum); }
+.lv-mode__top { display: flex; align-items: center; gap: 12px; }
+.lv-mode__icon { display: grid; place-items: center; flex: none; inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--lv-mode); color: var(--on-accent); }
+.lv-mode__icon svg { inline-size: 30px; block-size: 30px; }
+.lv-mode__go { display: inline-flex; align-items: center; align-self: flex-start; gap: var(--ds-space-s); min-block-size: 44px; margin-block-start: auto; padding-inline: var(--ds-space-m); border: 2px solid var(--ds-edge); border-radius: var(--ds-radius-control); background: var(--lv-mode); color: var(--on-accent); font: var(--ds-text-label); }
+.lv-mode__go svg { flex: none; inline-size: 1.1em; block-size: 1.1em; }
+:is(.lv-play, .lv-mode, .lv-sutra):hover { translate: var(--ds-lift-hover); box-shadow: var(--ds-shadow-control-hover); }
+:is(.lv-play, .lv-mode, .lv-sutra):active { translate: var(--ds-lift-press); box-shadow: var(--ds-shadow-control-press); }
+
+/* ---------- Two ways: the sutra side is purple ---------- */
+.lv-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--ds-space-m); }
+.lv-way { min-inline-size: 0; box-sizing: border-box; margin: 0; padding: 20px; border: 2px solid var(--ds-edge); border-radius: var(--ds-radius-surface); background: var(--ds-card); color: var(--ds-text); }
+.lv-way--sutra { border-color: var(--plum); }
+.lv-way ol { margin: 0; padding-inline-start: 1.3em; }
+.lv-way li { margin-block: var(--ds-space-xs); overflow-wrap: anywhere; }
+.lv-sanskrit { display: block; color: var(--plum-strong); font-weight: 700; }
+.lv-way > .lv-sum { margin: var(--ds-space-s) 0; font: 600 1.6rem/1.2 var(--display); }
+/* Numbers read left to right in every language, so the board and the sum carry dir="ltr" */
+.lv-board { display: inline-grid; grid-template-columns: auto auto; gap: var(--ds-space-xs) var(--ds-space-l); margin-block-end: var(--ds-space-m); font: 600 1.35rem/1.2 var(--display); font-variant-numeric: tabular-nums; text-align: end; }
+.lv-board > b { color: var(--plum-strong); font-weight: inherit; }
+.lv-board > :nth-last-child(-n + 2) { padding-block-start: var(--ds-space-xs); border-block-start: 2px solid var(--ds-text); }
+
+/* ---------- Sutra card ---------- */
+.lv-sutra:hover { border-color: var(--plum-strong); }
+.lv-sutra em { color: var(--ds-text-soft); }
+.lv-sutra__go { margin-block-start: auto; color: var(--ds-link); font-weight: 700; }
+
+/* Still when the reader asks for it */
+@media (prefers-reduced-motion: reduce) { .lv-play::after { animation: none; } .lv-play, .lv-mode, .lv-sutra { transition: none; } }
+html.motion-paused .lv-play::after { animation: none; }
+html.motion-paused :is(.lv-play, .lv-mode, .lv-sutra) { transition: none; }

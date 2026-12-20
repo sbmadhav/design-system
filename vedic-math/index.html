@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ds-theme="vedic-math">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Vedic Math: a theme of the Madhav design system</title>
+<meta name="description" content="Harbor with a blue and a purple of its own, for a mental math game from age 4 to adult: purple for the sutras, one colour for each Mode.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../core/core.css">
+<link rel="stylesheet" href="../core/themes/vedic-math.css">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .ref-demo { padding: var(--ds-space-l); border: 1px dashed var(--ds-edge); border-radius: var(--ds-radius-surface); }
+  .ref-demo > :is(.ds-card, .ds-bar, .ds-field) { flex: 1 1 260px; }
+  .ref-panel { box-sizing: border-box; padding: var(--ds-space-l); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-surface); background: var(--ds-page); }
+  .ref-list { display: flex; flex-direction: column; gap: var(--ds-space-s); margin: 0; padding: 0; list-style: none; }
+  .ref-body p { margin: 0; }
+  .ref-body code { font-family: ui-monospace, monospace; font-size: .875em; overflow-wrap: anywhere; }
+  .ref-body pre { margin: var(--ds-space-s) 0 0; padding: var(--ds-space-m); overflow-x: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-field); background: var(--ds-control); color: var(--ds-text); direction: ltr; text-align: start; }
+  .ref-body summary { inline-size: fit-content; min-block-size: 24px; cursor: pointer; }
+  .ref-table { overflow-x: auto; }
+  .ref-table table { border-collapse: collapse; inline-size: 100%; font: var(--ds-text-caption); }
+  .ref-table :is(th, td) { padding: var(--ds-space-s); border-block-end: 1px solid var(--ds-line); text-align: start; vertical-align: top; }
+  .ref-guide > :is(p, ul, ol) { max-inline-size: var(--ds-measure); }
+  .ref-guide > :is(ul, ol) { margin: 0; padding-inline-start: var(--ds-space-l); }
+  .ref-guide > h2 { margin-block-start: var(--ds-space-l); }
+
+  .ref-bar { position: relative; z-index: 2; }
+  .ref-body main { position: relative; z-index: 1; }
+  .ref-body main > section { scroll-margin-block-start: var(--ds-space-l); }
+  .ref-cover { display: grid; gap: var(--ds-space-xl); align-items: center; }
+  @media (min-width: 900px) { .ref-cover:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
+  .ref-swatch { display: flex; gap: var(--ds-space-m); align-items: flex-start; }
+  .ref-chips { flex: none; display: flex; overflow: hidden; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-field); }
+  .ref-chips span { inline-size: 36px; block-size: 56px; }
+  .ref-chips span:only-child { inline-size: 56px; }
+  .ref-spec { padding-block-end: var(--ds-space-m); border-block-end: 1px solid var(--ds-line); overflow-wrap: anywhere; }
+  .ref-demo > :is(div, ul, ol, figure) { flex: 1 1 100%; min-inline-size: 0; }
+</style>
+</head>
+<body class="ds-root ds-page ref-body">
+<a class="ds-skip" href="#main">Skip to content</a>
+<div class="lv-sky" aria-hidden="true"></div>
+<header class="ds-bar ref-bar">
+<a class="ds-bar__brand" href="#main">Learn Vedic Math</a>
+<div class="ds-seg" role="group" aria-label="Reading direction" data-ds-choice data-set="dir"><button type="button" value="ltr" aria-pressed="true">Left to right</button><button type="button" value="rtl" aria-pressed="false">Right to left</button></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle data-set="motion">Motion<span class="ds-switch__track"></span></button>
+<button class="ds-btn" type="button" data-ds-scheme="light dark">Light or dark</button>
+<a class="ds-btn" href="/design-system/core/">All themes</a>
+
+</header>
+<main id="main" tabindex="-1">
+<section class="ds-section"><div class="ds-wrap ref-cover">
+<div class="ds-stack">
+<span class="ds-tag">Version 1.0.0</span>
+<h1 class="ds-display">Learn Vedic Math</h1>
+<p class="ds-lede">Learn Vedic Math is the look of <a class="ds-link" href="https://learnvedicmath.com/">learnvedicmath.com</a>, a mental math game for ages 4 to adult. It is <a class="ds-link" href="/design-system/">Harbor</a> with a blue and a purple of its own, because the game needs five accents that can be told apart.</p>
+<p class="ds-lede">It extends Harbor: four tokens and the link colour are written here, and everything else is Harbor's. A change to Harbor reaches this theme in the next core release.</p>
+<div class="ds-row"><a class="ds-btn ds-btn--primary" href="#patterns">See the patterns</a><a class="ds-btn" href="https://learnvedicmath.com/">Visit the site</a></div>
+<nav class="ds-nav" aria-label="Sections"><a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#guide">Guide</a></nav>
+</div>
+<figure class="lv-way lv-way--sutra">
+<figcaption><h2 class="ds-title">Multiply numbers near 100</h2><span class="lv-sanskrit" lang="sa-Latn">Nikhilaṃ Navataścaramaṃ Daśataḥ</span></figcaption>
+<p class="lv-sum" dir="ltr">98 &times; 97</p>
+<div class="lv-board" dir="ltr" aria-hidden="true"><span>98</span><b>&minus;2</b><span>97</span><b>&minus;3</b><span>95</span><span>06</span></div>
+<ol><li>98 is 2 below 100, and 97 is 3 below.</li><li>98 &minus; 3 = 95, and 2 &times; 3 = 06.</li><li>So the answer is <strong>9506</strong>.</li></ol>
+</figure>
+</div></section>
+<section class="ds-section" id="colour"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">Colour</h2>
+<p class="ds-lede">Four tokens differ from Harbor, in both schemes. Harbor gives sky and plum the values of teal and coral; the game needs five separate accents. Every other token is Harbor&#x27;s.</p>
+<div class="ds-grid" style="--ds-column: 300px; --ds-gap: var(--ds-space-l)">
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #5B9BE6"></span><span style="background: #7FB0F0"></span></span><div><code>--sky</code><p>Challenger, and the second accent. Fills only, with on-accent text</p><p class="ds-caption">Daybreak #5B9BE6, Deep Space #7FB0F0</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #A985E8"></span><span style="background: #BC9AF0"></span></span><div><code>--plum</code><p>Sutras and Pro. Fills and edges only</p><p class="ds-caption">Daybreak #A985E8, Deep Space #BC9AF0</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #1D5DB5"></span><span style="background: #9DC4F7"></span></span><div><code>--sky-strong</code><p>Links and the focus ring</p><p class="ds-caption">Daybreak #1D5DB5, Deep Space #9DC4F7</p></div></div>
+<div class="ref-swatch"><span class="ref-chips" aria-hidden="true"><span style="background: #6A45B5"></span><span style="background: #CFB5F7"></span></span><div><code>--plum-strong</code><p>A sutra&#x27;s name, and the working in its sum</p><p class="ds-caption">Daybreak #6A45B5, Deep Space #CFB5F7</p></div></div>
+</div></div></section>
+<section class="ds-section" id="type"><div class="ds-wrap ds-stack">
+<h2 class="ds-heading">Type</h2>
+<div class="ref-spec"><p style="font: var(--ds-text-display)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-display</code> Hero headline</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-heading)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-heading</code> Section heading</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-title)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-title</code> Card title</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-lede)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-lede</code> Opening paragraph</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-body)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-body</code> Running text</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-label)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-label</code> Buttons, chips and labels</p></div>
+<div class="ref-spec"><p style="font: var(--ds-text-caption)">Math in your head, the sutra way</p><p class="ds-caption"><code>--ds-text-caption</code> Captions and hints</p></div>
+</div></section>
+<section class="ds-section" id="components"><div class="ds-wrap ds-stack ds-stack--wide">
+<div class="ds-stack"><h2 class="ds-heading">Components</h2><p class="ds-lede">These come from the <a class="ds-link" href="/design-system/core/#components">headless core</a>, which lists them all. Nothing here is written for this theme.</p></div>
+<section class="ds-stack"><h3 class="ds-title">Buttons and chips</h3><div class="ref-demo ds-row">
+<button class="ds-btn ds-btn--primary" type="button">Begin</button>
+<button class="ds-btn" type="button">Not now</button>
+<button class="ds-btn ds-btn--quiet" type="button">Why we ask</button>
+<button class="ds-chip" type="button" data-ds-toggle aria-pressed="true">Stories</button>
+<span class="ds-tag">Section label</span>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Buttons and chips"><code>&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot;&gt;Begin&lt;/button&gt;
+&lt;button class=&quot;ds-btn&quot; type=&quot;button&quot;&gt;Not now&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--quiet&quot; type=&quot;button&quot;&gt;Why we ask&lt;/button&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; data-ds-toggle aria-pressed=&quot;true&quot;&gt;Stories&lt;/button&gt;
+&lt;span class=&quot;ds-tag&quot;&gt;Section label&lt;/span&gt;</code></pre></details></section>
+<section class="ds-stack"><h3 class="ds-title">Card, field and progress</h3><div class="ref-demo ds-row">
+<article class="ds-card ds-stack"><h4 class="ds-title">A card</h4>
+<p class="ds-caption">Text, controls and focus rings take the card's own roles.</p>
+<div class="ds-field"><label class="ds-label" for="nick">Nickname</label>
+<input class="ds-input" id="nick" placeholder="Swift Otter"></div>
+<div class="ds-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="--ds-value: 60%"></span></div>
+<button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle>Sound<span class="ds-switch__track"></span></button></article>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Card, field and progress"><code>&lt;article class=&quot;ds-card ds-stack&quot;&gt;&lt;h4 class=&quot;ds-title&quot;&gt;A card&lt;/h4&gt;
+&lt;p class=&quot;ds-caption&quot;&gt;Text, controls and focus rings take the card&#x27;s own roles.&lt;/p&gt;
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;nick&quot;&gt;Nickname&lt;/label&gt;
+&lt;input class=&quot;ds-input&quot; id=&quot;nick&quot; placeholder=&quot;Swift Otter&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Progress&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;60&quot;&gt;&lt;span style=&quot;--ds-value: 60%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;button class=&quot;ds-switch&quot; type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; data-ds-toggle&gt;Sound&lt;span class=&quot;ds-switch__track&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/article&gt;</code></pre></details></section>
+</div></section>
+<section class="ds-section" id="patterns"><div class="ds-wrap ds-stack ds-stack--wide">
+<div class="ds-stack"><h2 class="ds-heading">Patterns</h2><p class="ds-lede">Only this theme has these. They need its own stylesheets: see the guide below.</p></div>
+<div id="sky"><section class="ds-stack"><h3 class="ds-title">Dawn sky</h3><p class="ds-caption">A warm glow on the horizon by day, a purple one at night. <code>lv-sky</code></p><div class="ref-demo ds-row">
+<div style="position: relative; block-size: 180px; overflow: hidden"><div class="lv-sky" style="position: absolute" aria-hidden="true"></div></div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Dawn sky"><code>&lt;div style=&quot;position: relative; block-size: 180px; overflow: hidden&quot;&gt;&lt;div class=&quot;lv-sky&quot; style=&quot;position: absolute&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details></section></div>
+<div id="start"><section class="ds-stack"><h3 class="ds-title">Start button</h3><p class="ds-caption">The one big call to action, with a ring that glows out. <code>lv-play</code></p><div class="ref-demo ds-row">
+<a class="lv-play" href="#start">Start learning<svg class="ds-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Start button"><code>&lt;a class=&quot;lv-play&quot; href=&quot;#start&quot;&gt;Start learning&lt;svg class=&quot;ds-points&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h13M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre></details></section></div>
+<div id="modes"><section class="ds-stack"><h3 class="ds-title">Mode cards</h3><p class="ds-caption">Explorer, Challenger and Pro, each a link in its own colour. <code>lv-modes, lv-mode</code></p><div class="ref-demo ds-row">
+<ul class="lv-modes">
+<li><a class="lv-mode lv-mode--sun" href="#modes">
+<span class="lv-mode__top"><span class="lv-mode__icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="18" r="9"/><path d="M16 9V4M12 5l4-1 4 1M12.5 17h.01M19.5 17h.01M13 21c2 1.5 4 1.5 6 0"/></svg></span><strong class="ds-title">Explorer</strong></span>
+<span><strong>About 4 to 7.</strong> Big buttons, pictures, counting and read aloud.</span>
+<span class="lv-mode__go">Start as Explorer<svg class="ds-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="lv-mode lv-mode--sky" href="#modes">
+<span class="lv-mode__top"><span class="lv-mode__icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3 7 18h8l-1 11 11-16h-8z"/></svg></span><strong class="ds-title">Challenger</strong></span>
+<span><strong>About 8 to 12.</strong> Speed tricks, Belts and daily challenges.</span>
+<span class="lv-mode__go">Start as Challenger<svg class="ds-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+</a></li>
+<li><a class="lv-mode lv-mode--plum" href="#modes">
+<span class="lv-mode__top"><span class="lv-mode__icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26 13 8l5 10 3-5 6 13z"/><circle cx="24" cy="7" r="2.5"/></svg></span><strong class="ds-title">Pro</strong></span>
+<span><strong>13 to adult.</strong> Algebra to calculus, sutra deep dives and Boards.</span>
+<span class="lv-mode__go">Start as Pro<svg class="ds-points" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+</a></li>
+</ul>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Mode cards"><code>&lt;ul class=&quot;lv-modes&quot;&gt;
+&lt;li&gt;&lt;a class=&quot;lv-mode lv-mode--sun&quot; href=&quot;#modes&quot;&gt;
+&lt;span class=&quot;lv-mode__top&quot;&gt;&lt;span class=&quot;lv-mode__icon&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;16&quot; cy=&quot;18&quot; r=&quot;9&quot;/&gt;&lt;path d=&quot;M16 9V4M12 5l4-1 4 1M12.5 17h.01M19.5 17h.01M13 21c2 1.5 4 1.5 6 0&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;strong class=&quot;ds-title&quot;&gt;Explorer&lt;/strong&gt;&lt;/span&gt;
+&lt;span&gt;&lt;strong&gt;About 4 to 7.&lt;/strong&gt; Big buttons, pictures, counting and read aloud.&lt;/span&gt;
+&lt;span class=&quot;lv-mode__go&quot;&gt;Start as Explorer&lt;svg class=&quot;ds-points&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h13M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&quot;lv-mode lv-mode--sky&quot; href=&quot;#modes&quot;&gt;
+&lt;span class=&quot;lv-mode__top&quot;&gt;&lt;span class=&quot;lv-mode__icon&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M17 3 7 18h8l-1 11 11-16h-8z&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;strong class=&quot;ds-title&quot;&gt;Challenger&lt;/strong&gt;&lt;/span&gt;
+&lt;span&gt;&lt;strong&gt;About 8 to 12.&lt;/strong&gt; Speed tricks, Belts and daily challenges.&lt;/span&gt;
+&lt;span class=&quot;lv-mode__go&quot;&gt;Start as Challenger&lt;svg class=&quot;ds-points&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h13M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&quot;lv-mode lv-mode--plum&quot; href=&quot;#modes&quot;&gt;
+&lt;span class=&quot;lv-mode__top&quot;&gt;&lt;span class=&quot;lv-mode__icon&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 26 13 8l5 10 3-5 6 13z&quot;/&gt;&lt;circle cx=&quot;24&quot; cy=&quot;7&quot; r=&quot;2.5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;strong class=&quot;ds-title&quot;&gt;Pro&lt;/strong&gt;&lt;/span&gt;
+&lt;span&gt;&lt;strong&gt;13 to adult.&lt;/strong&gt; Algebra to calculus, sutra deep dives and Boards.&lt;/span&gt;
+&lt;span class=&quot;lv-mode__go&quot;&gt;Start as Pro&lt;svg class=&quot;ds-points&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h13M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></details></section></div>
+<div id="ways"><section class="ds-stack"><h3 class="ds-title">Two ways</h3><p class="ds-caption">One sum worked the school way and the sutra way. <code>lv-ways, lv-way, lv-board</code></p><div class="ref-demo ds-row">
+<div class="lv-ways">
+<figure class="lv-way">
+<figcaption><h4 class="ds-title">The school way</h4></figcaption>
+<p class="lv-sum" dir="ltr">98 &times; 97</p>
+<ol><li>98 &times; 7 = 686</li><li>98 &times; 90 = 8820</li><li>686 + 8820 = <strong>9506</strong></li></ol>
+</figure>
+<figure class="lv-way lv-way--sutra">
+<figcaption><h4 class="ds-title">Multiply numbers near 100</h4><span class="lv-sanskrit" lang="sa-Latn">Nikhilaṃ Navataścaramaṃ Daśataḥ</span></figcaption>
+<p class="lv-sum" dir="ltr">98 &times; 97</p>
+<div class="lv-board" dir="ltr" aria-hidden="true"><span>98</span><b>&minus;2</b><span>97</span><b>&minus;3</b><span>95</span><span>06</span></div>
+<ol><li>98 is 2 below 100, and 97 is 3 below.</li><li>98 &minus; 3 = 95, and 2 &times; 3 = 06.</li><li>So the answer is <strong>9506</strong>.</li></ol>
+</figure>
+</div>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Two ways"><code>&lt;div class=&quot;lv-ways&quot;&gt;
+&lt;figure class=&quot;lv-way&quot;&gt;
+&lt;figcaption&gt;&lt;h4 class=&quot;ds-title&quot;&gt;The school way&lt;/h4&gt;&lt;/figcaption&gt;
+&lt;p class=&quot;lv-sum&quot; dir=&quot;ltr&quot;&gt;98 &amp;times; 97&lt;/p&gt;
+&lt;ol&gt;&lt;li&gt;98 &amp;times; 7 = 686&lt;/li&gt;&lt;li&gt;98 &amp;times; 90 = 8820&lt;/li&gt;&lt;li&gt;686 + 8820 = &lt;strong&gt;9506&lt;/strong&gt;&lt;/li&gt;&lt;/ol&gt;
+&lt;/figure&gt;
+&lt;figure class=&quot;lv-way lv-way--sutra&quot;&gt;
+&lt;figcaption&gt;&lt;h4 class=&quot;ds-title&quot;&gt;Multiply numbers near 100&lt;/h4&gt;&lt;span class=&quot;lv-sanskrit&quot; lang=&quot;sa-Latn&quot;&gt;Nikhilaṃ Navataścaramaṃ Daśataḥ&lt;/span&gt;&lt;/figcaption&gt;
+&lt;p class=&quot;lv-sum&quot; dir=&quot;ltr&quot;&gt;98 &amp;times; 97&lt;/p&gt;
+&lt;div class=&quot;lv-board&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;98&lt;/span&gt;&lt;b&gt;&amp;minus;2&lt;/b&gt;&lt;span&gt;97&lt;/span&gt;&lt;b&gt;&amp;minus;3&lt;/b&gt;&lt;span&gt;95&lt;/span&gt;&lt;span&gt;06&lt;/span&gt;&lt;/div&gt;
+&lt;ol&gt;&lt;li&gt;98 is 2 below 100, and 97 is 3 below.&lt;/li&gt;&lt;li&gt;98 &amp;minus; 3 = 95, and 2 &amp;times; 3 = 06.&lt;/li&gt;&lt;li&gt;So the answer is &lt;strong&gt;9506&lt;/strong&gt;.&lt;/li&gt;&lt;/ol&gt;
+&lt;/figure&gt;
+&lt;/div&gt;</code></pre></details></section></div>
+<div id="sutras"><section class="ds-stack"><h3 class="ds-title">Sutra card</h3><p class="ds-caption">A trick in plain English, its Sanskrit name, its meaning and one example. <code>lv-sutras, lv-sutra</code></p><div class="ref-demo ds-row">
+<ul class="lv-sutras">
+<li><a class="lv-sutra" href="#sutras"><strong class="ds-title">Square numbers ending in 5</strong><span class="lv-sanskrit" lang="sa-Latn">Ekādhikena Pūrveṇa</span><em>By one more than the one before</em><span>65&sup2;: 6 &times; 7 = 42, then 25, so 4225</span><span class="lv-sutra__go">See how it works</span></a></li>
+<li><a class="lv-sutra" href="#sutras"><strong class="ds-title">Subtract from 100 or 1000</strong><span class="lv-sanskrit" lang="sa-Latn">Nikhilaṃ Navataścaramaṃ Daśataḥ</span><em>All from 9 and the last from 10</em><span>1000 &minus; 368: 6, 3 and 2, so 632</span><span class="lv-sutra__go">See how it works</span></a></li>
+<li><a class="lv-sutra" href="#sutras"><strong class="ds-title">Multiply in one line</strong><span class="lv-sanskrit" lang="sa-Latn">Ūrdhva-Tiryagbhyām</span><em>Vertically and crosswise</em><span>21 &times; 13: 2, then 7, then 3, so 273</span><span class="lv-sutra__go">See how it works</span></a></li>
+</ul>
+</div><details class="ds-caption"><summary>Markup</summary><pre tabindex="0" role="region" aria-label="Markup: Sutra card"><code>&lt;ul class=&quot;lv-sutras&quot;&gt;
+&lt;li&gt;&lt;a class=&quot;lv-sutra&quot; href=&quot;#sutras&quot;&gt;&lt;strong class=&quot;ds-title&quot;&gt;Square numbers ending in 5&lt;/strong&gt;&lt;span class=&quot;lv-sanskrit&quot; lang=&quot;sa-Latn&quot;&gt;Ekādhikena Pūrveṇa&lt;/span&gt;&lt;em&gt;By one more than the one before&lt;/em&gt;&lt;span&gt;65&amp;sup2;: 6 &amp;times; 7 = 42, then 25, so 4225&lt;/span&gt;&lt;span class=&quot;lv-sutra__go&quot;&gt;See how it works&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&quot;lv-sutra&quot; href=&quot;#sutras&quot;&gt;&lt;strong class=&quot;ds-title&quot;&gt;Subtract from 100 or 1000&lt;/strong&gt;&lt;span class=&quot;lv-sanskrit&quot; lang=&quot;sa-Latn&quot;&gt;Nikhilaṃ Navataścaramaṃ Daśataḥ&lt;/span&gt;&lt;em&gt;All from 9 and the last from 10&lt;/em&gt;&lt;span&gt;1000 &amp;minus; 368: 6, 3 and 2, so 632&lt;/span&gt;&lt;span class=&quot;lv-sutra__go&quot;&gt;See how it works&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&quot;lv-sutra&quot; href=&quot;#sutras&quot;&gt;&lt;strong class=&quot;ds-title&quot;&gt;Multiply in one line&lt;/strong&gt;&lt;span class=&quot;lv-sanskrit&quot; lang=&quot;sa-Latn&quot;&gt;Ūrdhva-Tiryagbhyām&lt;/span&gt;&lt;em&gt;Vertically and crosswise&lt;/em&gt;&lt;span&gt;21 &amp;times; 13: 2, then 7, then 3, so 273&lt;/span&gt;&lt;span class=&quot;lv-sutra__go&quot;&gt;See how it works&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></details></section></div>
+</div></section>
+<section class="ds-section" id="guide"><div class="ds-wrap ds-stack ref-guide">
+<h2 class="ds-heading">Use it</h2>
+<pre tabindex="0" role="region" aria-label="Code sample"><code class="language-html">&lt;html lang=&quot;en&quot; data-ds-theme=&quot;vedic-math&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/core/v/1.1.0/core.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/core/v/1.1.0/themes/vedic-math.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/v/2.2.0/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/vedic-math/v/1.0.0/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/design-system/vedic-math/v/1.0.0/components.css&quot;&gt;
+&lt;body class=&quot;ds-root ds-page&quot;&gt;
+</code></pre>
+<ul>
+<li>The first two files are enough for a page without patterns. The patterns also need Harbor's tokens and then this theme's, in that order.</li>
+<li>A page built on Harbor's <code>md-</code> components needs only Harbor's files and this theme's <code>tokens.css</code> after them. That is how the site works today.</li>
+<li>Pin a version. <code>/design-system/vedic-math/v/&lt;version&gt;/</code> never changes; the same files without <code>v/&lt;version&gt;/</code> are the latest.</li>
+<li>The schemes are Harbor's: Daybreak and Deep Space. They follow the system setting until <code>data-theme="light"</code> or <code>"dark"</code> is set.</li>
+</ul>
+<h2 class="ds-heading">What each colour means</h2>
+<div class="ref-table" tabindex="0" role="region" aria-label="Guide table 1"><table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coral</code></td>
+<td>The brand, and the main action</td>
+</tr>
+<tr>
+<td><code>sun</code></td>
+<td>Explorer, about 4 to 7</td>
+</tr>
+<tr>
+<td><code>sky</code></td>
+<td>Challenger, about 8 to 12</td>
+</tr>
+<tr>
+<td><code>plum</code></td>
+<td>Pro, 13 to adult, and everything about a sutra</td>
+</tr>
+<tr>
+<td><code>sky-strong</code></td>
+<td>Links and the focus ring</td>
+</tr>
+<tr>
+<td><code>plum-strong</code></td>
+<td>A sutra's name, and the working it adds to a sum</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A Mode always shows its name and its icon with its colour.</li>
+<li>Text on an accent is <code>on-accent</code>, never white. Text in an accent's colour takes its <code>-strong</code> shade.</li>
+<li>Things that only need telling apart, such as belts, use Harbor's category colours and not these.</li>
+</ul>
+<h2 class="ds-heading">Principles</h2>
+<ol>
+<li><strong>One line of work.</strong> The page is as short as the method. Say it once, show the sum, stop.</li>
+<li><strong>Plain English first.</strong> A trick leads with what it does. Its Sanskrit name comes under it, in purple, with its meaning.</li>
+<li><strong>Show both ways.</strong> The sutra way only looks quick beside the school way, so show the same sum twice.</li>
+<li><strong>Nothing hurries you.</strong> Movement never carries information and never counts down.</li>
+</ol>
+<h2 class="ds-heading">Type</h2>
+<p>Fredoka for headings by day and Space Grotesk at night, Nunito Sans for text: Harbor's faces. Line up digits with <code>font-variant-numeric: tabular-nums</code>.</p>
+<h2 class="ds-heading">Patterns</h2>
+<ul>
+<li><strong>Dawn sky</strong> (<code>lv-sky</code>): fixed behind the page. Give the content <code>position: relative</code> and a <code>z-index</code>.</li>
+<li><strong>Start button</strong> (<code>lv-play</code>): one on a page, for starting the game. Every other action is <code>ds-btn</code>.</li>
+<li><strong>Mode cards</strong> (<code>lv-modes</code>, <code>lv-mode</code>): always in the order Explorer, Challenger, Pro. The whole card is one link, so put no other control in it.</li>
+<li><strong>Two ways</strong> (<code>lv-ways</code>, <code>lv-way</code>): the school way first. The board is a picture of the steps, so it is <code>aria-hidden</code> and the steps are also written out.</li>
+<li><strong>Sutra card</strong> (<code>lv-sutras</code>, <code>lv-sutra</code>): the trick, the Sanskrit name, the meaning, one example, one link.</li>
+<li>Sanskrit names take <code>lang="sa-Latn"</code>. Sums and boards take <code>dir="ltr"</code>: numbers do not mirror.</li>
+<li>The Nikhilam Family, the site's mascots, belong to the site. They are not in this repo or under its licence.</li>
+</ul>
+<h2 class="ds-heading">Motion</h2>
+<p>Only the ring around the start button repeats, every four seconds. It stops with reduced motion, or with <code>motion-paused</code> on the root element.</p>
+<h2 class="ds-heading">Words</h2>
+<p>Short sentences that a child can read aloud. Say where the sutras come from: Bharati Krishna Tirtha's book, published in 1965. They are not found in the Vedas, so never say that they are. No em dashes, and no emoji.</p>
+</div></section>
+</main>
+<script src="../core/core.js" defer></script>
+<script src="../core/theme-page.js" defer></script>
+</body>
+</html>
