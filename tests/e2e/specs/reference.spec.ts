@@ -89,3 +89,38 @@ test('demo switch toggles aria-checked', async ({ page }) => {
   await sw.click();
   await expect(sw).toHaveAttribute('aria-checked', before ?? 'false');
 });
+
+test('theme band shows Harbor, Kalvettu and Call Santa, each drawn by its own theme', async ({ page, issues }) => {
+  await page.goto('/design-system/');
+  const band = page.locator('#themes');
+  await expect(band.getByRole('heading', { level: 2, name: 'One system, three looks' })).toBeVisible();
+  const cards = band.locator('.look');
+  await expect(cards).toHaveCount(3);
+  for (const [theme, name, href] of [['harbor', 'Harbor', '#modes'], ['kalvettu', 'Kalvettu', 'kalvettu/'], ['santa', 'Call Santa', 'santa/']]) {
+    const card = band.locator(`.look[data-ds-theme="${theme}"]`);
+    await expect(card.getByRole('heading', { level: 3, name })).toBeVisible();
+    await expect(card.getByRole('link', { name: `${name} reference` })).toHaveAttribute('href', href);
+  }
+  // Each card takes its look from its own theme stylesheet: three different page colors and display fonts
+  const looks = await cards.evaluateAll(els => els.map(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el.querySelector('.look-a')!).fontFamily]));
+  expect(new Set(looks.map(l => l[0])).size).toBe(3);
+  expect(new Set(looks.map(l => l[1])).size).toBeGreaterThan(1);
+  await expect(band.getByRole('link', { name: 'the Themes page' })).toHaveAttribute('href', '/themes/');
+  await page.waitForLoadState('networkidle');
+  expect(issues.console, 'console errors').toEqual([]);
+  expect(issues.failed, 'failed requests').toEqual([]);
+});
+
+test('theme band cards with two schemes follow the sun/moon button', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/design-system/');
+  const harbor = page.locator('.look[data-ds-theme="harbor"]');
+  const kalvettu = page.locator('.look[data-ds-theme="kalvettu"]');
+  const santa = page.locator('.look[data-ds-theme="santa"]');
+  await expect(harbor).toHaveAttribute('data-theme', 'light');
+  await expect(kalvettu).toHaveAttribute('data-theme', 'day');
+  await page.locator('#themeBtn').click();
+  await expect(harbor).toHaveAttribute('data-theme', 'dark');
+  await expect(kalvettu).toHaveAttribute('data-theme', 'night');
+  await expect(santa).toHaveAttribute('data-theme', 'night');
+});

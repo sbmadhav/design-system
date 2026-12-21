@@ -288,7 +288,7 @@ def focusable_tables(src):
 
 guide_html = focusable_tables(guide_html)
 
-NAV = '<nav class="md-nav" aria-label="Sections"><a href="#modes">Color modes</a><a href="#type">Type</a><a href="#tokens">Tokens</a><a href="#components">Components</a><a href="#guide">Guidelines</a></nav>'
+NAV = '<nav class="md-nav" aria-label="Sections"><a href="#themes">Themes</a><a href="#modes">Color modes</a><a href="#type">Type</a><a href="#tokens">Tokens</a><a href="#components">Components</a><a href="#guide">Guidelines</a></nav>'
 page_header = compose.render(HEADER, {"nav": NAV})
 
 page = f"""<!doctype html>
@@ -306,6 +306,10 @@ page = f"""<!doctype html>
 <link rel="preload" href="/assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="core/core.css">
+<link rel="stylesheet" href="core/themes/harbor.css">
+<link rel="stylesheet" href="core/themes/kalvettu.css">
+<link rel="stylesheet" href="core/themes/santa.css">
 <style>
   /* Header: the cover */
   .hero {{ position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }}
@@ -322,6 +326,23 @@ page = f"""<!doctype html>
   @keyframes morph {{ 50% {{ border-radius: 56% 44% 42% 58% / 44% 58% 42% 56%; }} }}
   @keyframes bob {{ 50% {{ transform: translateY(-10px) rotate(-3deg); }} }}
   @media (max-width: 760px) {{ .hero .md-wrap {{ grid-template-columns: 1fr; }} .portrait {{ order: -1; margin: var(--space-6) 0 0; width: min(260px, 66vw); }} .hero h1 {{ padding-top: var(--space-4); }} }}
+
+  /* Themes: each tile is drawn by its own theme's stylesheet for the core, so it shows the real look */
+  .looks {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4-5); margin-top: var(--space-5); }}
+  @media (max-width: 960px) {{ .looks {{ grid-template-columns: 1fr; }} }}
+  .look {{ display: flex; flex-direction: column; gap: var(--ds-space-s); min-width: 0; padding: var(--ds-space-l); background: var(--ds-page); color: var(--ds-text); border: 2px solid var(--ds-edge); border-radius: var(--ds-radius-surface); box-shadow: var(--ds-shadow-surface); }}
+  .look-face {{ display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-s); padding: var(--ds-space-m); background: var(--ds-card); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-field); }}
+  .look-a {{ font: var(--ds-text-display); font-size: 2.6rem; line-height: 1; letter-spacing: var(--ds-tracking-heading); color: var(--ds-card-text); }}
+  .look-dots {{ display: flex; gap: var(--ds-space-xs); }}
+  .look-dots i {{ inline-size: 22px; block-size: 22px; border-radius: 50%; border: 2px solid var(--ds-edge); }}
+  .look h3 {{ margin: var(--ds-space-xs) 0 0; font: var(--ds-text-title); letter-spacing: var(--ds-tracking-heading); color: var(--ds-text); }}
+  .look p {{ margin: 0; color: var(--ds-text-soft); font: var(--ds-text-body); }}
+  .look ul {{ margin: 0; padding-inline-start: 1.2em; color: var(--ds-text); font: var(--ds-text-body); }}
+  .look-try {{ align-self: flex-start; display: inline-block; padding: var(--ds-space-xs) var(--ds-space-m); background: var(--ds-primary); color: var(--ds-on-primary); border: 2px solid var(--ds-primary-edge); border-radius: var(--ds-radius-control); box-shadow: var(--ds-shadow-primary); font: var(--ds-text-label); text-decoration: none; }}
+  .look-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-m); margin-top: auto; padding-top: var(--ds-space-s); font: var(--ds-text-label); }}
+  .look-links a:not(.look-try) {{ color: var(--ds-link); }}
+  .looks-more {{ margin-top: var(--space-4-5); color: var(--ink-muted); }}
+  .looks-more a {{ color: var(--ink); font-weight: 700; }}
 
   /* Color modes */
   .modes {{ display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4-5); }}
@@ -412,6 +433,39 @@ page = f"""<!doctype html>
       <img class="bolt md-bolt" src="icons/bolt.svg" alt="" width="160" height="170">
     </div>
     </div>
+  </div>
+</section>
+
+<section class="md-section md-band" id="themes" aria-labelledby="themes-h">
+  <div class="md-wrap">
+    <span class="md-tag md-tag--teal">Themes</span>
+    <h2 id="themes-h">One system, three looks</h2>
+    <p>The core holds the structure, states and accessibility. A theme gives it a look. Each card below is drawn by its own theme, so the type, colours, corners and shadows are the real thing.</p>
+    <div class="looks">
+      <article class="look ds-root" data-ds-theme="harbor" data-theme="light" data-follow="light dark" aria-labelledby="look-harbor">
+        <div class="look-face" aria-hidden="true"><span class="look-a">Aa</span><span class="look-dots"><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span></div>
+        <h3 id="look-harbor">Harbor</h3>
+        <p>sbmadhav.com: professional enough for recruiters, fun enough for kids. Daybreak and Deep Space.</p>
+        <ul><li>The shared header and kid mode</li><li>Bolt, the robot</li><li>Raised tiles and category colours</li></ul>
+        <p>Learn Vedic Math is Harbor with a blue and a purple of its own: <a href="vedic-math/" style="color:var(--ds-link)">its reference</a>.</p>
+        <div class="look-links"><a class="look-try" href="#modes">Harbor reference</a><a href="/">sbmadhav.com</a></div>
+      </article>
+      <article class="look ds-root" data-ds-theme="kalvettu" data-theme="day" data-follow="day night" aria-labelledby="look-kalvettu">
+        <div class="look-face" aria-hidden="true"><span class="look-a">Aa</span><span class="look-dots"><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span></div>
+        <h3 id="look-kalvettu">Kalvettu</h3>
+        <p>Thirukkural for kids of all ages. Palm leaf, granite, bronze and lamplight. Day and Night.</p>
+        <ul><li>The Garland</li><li>Leaf and word tiles</li><li>The Slab and the player</li></ul>
+        <div class="look-links"><a class="look-try" href="kalvettu/">Kalvettu reference</a></div>
+      </article>
+      <article class="look ds-root" data-ds-theme="santa" data-theme="night" aria-labelledby="look-santa">
+        <div class="look-face" aria-hidden="true"><span class="look-a">Aa</span><span class="look-dots"><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span></div>
+        <h3 id="look-santa">Call Santa</h3>
+        <p>A phone line to the North Pole. A pine-dark snowy night, so it always has one scheme.</p>
+        <ul><li>The string of lights</li><li>Snowfall</li><li>The golden ticket</li></ul>
+        <div class="look-links"><a class="look-try" href="santa/">Call Santa reference</a><a href="https://callfromnorthpole.live/">callfromnorthpole.live</a></div>
+      </article>
+    </div>
+    <p class="looks-more">See the same app switch between all three on <a href="/themes/">the Themes page</a>, or start a new product from the <a href="core/template.html">core template</a>.</p>
   </div>
 </section>
 
@@ -525,6 +579,21 @@ page = f"""<!doctype html>
 <footer><div class="md-wrap">Version {VERSION}. Generated by <code class="md-mono">build.py</code> from <code class="md-mono">tokens.json</code> and <code class="md-mono">README.md</code>. <a href="/" style="color:var(--ink);font-weight:700">Back to sbmadhav.com</a></div></footer>
 
 <script>
+(() => {{
+  // Theme cards with two schemes follow the page: light or dark from the sun/moon button, else the system setting
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const follow = () => {{
+    const saved = document.documentElement.dataset.theme;
+    const isDark = saved ? saved === 'dark' : dark.matches;
+    document.querySelectorAll('[data-follow]').forEach(el => {{
+      const words = el.dataset.follow.split(' ');
+      el.dataset.theme = words[isDark && words[1] ? 1 : 0];
+    }});
+  }};
+  follow();
+  dark.addEventListener('change', follow);
+  document.addEventListener('sitetheme', follow);
+}})();
 (() => {{
   const $ = s => document.getElementById(s);
   const sw = $('demoSwitch');
