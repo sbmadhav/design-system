@@ -1,0 +1,118 @@
+{
+  "id": "kalvettu",
+  "name": "Kalvettu",
+  "summary": "Stone inscription, for Thirukkural for kids of all ages: palm leaf, granite, bronze and lamplight, in 48 languages.",
+  "tokens": "kalvettu/tokens.css",
+  "reference": "/design-system/kalvettu/",
+  "followsSystem": false,
+  "schemes": {
+    "light": {
+      "name": "Day",
+      "value": "day",
+      "selectors": [
+        ":root",
+        ":root, [data-theme=\"day\"]"
+      ]
+    },
+    "dark": {
+      "name": "Night",
+      "value": "night",
+      "selectors": [
+        "[data-theme=\"night\"]"
+      ]
+    }
+  },
+  "patterns": [
+    {
+      "name": "Garland",
+      "classes": "kv-garland, kv-bead",
+      "summary": "Ten beads on a cord are one chapter",
+      "href": "/design-system/kalvettu/#kit-garland"
+    },
+    {
+      "name": "Leaf and word tiles",
+      "classes": "kv-leaf, kv-word",
+      "summary": "The kural as words on two palm-leaf strips",
+      "href": "/design-system/kalvettu/#kit-words"
+    },
+    {
+      "name": "Slab and plinth",
+      "classes": "kv-slab, kv-plinth",
+      "summary": "A kural as an inscription on granite",
+      "href": "/design-system/kalvettu/#kit-slab"
+    },
+    {
+      "name": "Player",
+      "classes": "kv-player",
+      "summary": "One play button and a track in parts",
+      "href": "/design-system/kalvettu/#kit-player"
+    },
+    {
+      "name": "The ground",
+      "classes": "kv-ground, kv-kolam, kv-float, kv-sketch",
+      "summary": "Leaf grain, a kolam, floating jasmine and sketches",
+      "href": "/design-system/kalvettu/#shape-and-motif"
+    }
+  ],
+  "roles": {
+    "page": "repeating-linear-gradient(0deg, color-mix(in srgb, {venkalam} 5%, transparent) 0 1px, transparent 1px 7px), {olai}",
+    "ground": "{olai}",
+    "card": "{sangu}",
+    "shell": "{karungal}",
+    "scrim": "color-mix(in srgb, {karungal} 70%, transparent)",
+    "text": "{mai}",
+    "text-soft": "{mai-soft}",
+    "line": "{line}",
+    "control": "{sangu}",
+    "edge": "{mai}",
+    "link": "{kaavi}",
+    "wrong": "{kaavi}",
+    "focus": "{kaavi}",
+    "selected": "{manjal}",
+    "on-selected": "{on-manjal}",
+    "hover": "{manjal-wash}",
+    "on-hover": "{mai}",
+    "fill": "{patina}",
+    "track": "{line}",
+    "primary": "{manjal}",
+    "on-primary": "{on-manjal}",
+    "primary-edge": "{mai}",
+    "tag": "{manjal-wash}",
+    "on-tag": "{mai}",
+    "mark": "{manjal-wash}",
+    "on-mark": "{mai}",
+    "radius-control": "{radius-bead}",
+    "radius-field": "{radius-tile}",
+    "radius-surface": "{radius-card}",
+    "radius-dialog": "{radius-card}",
+    "shadow-dialog": "{lift}",
+    "text-display": "{text-display-l}",
+    "text-heading": "{text-display-m}",
+    "text-title": "{text-title}",
+    "text-lede": "{text-body-l}",
+    "text-body": "{text-body}",
+    "text-label": "{text-label}",
+    "text-caption": "{text-caption}",
+    "space-xs": "{space-1}",
+    "space-s": "{space-2}",
+    "space-m": "{space-4}",
+    "space-l": "{space-6}",
+    "space-xl": "{space-12}",
+    "space-section": "{space-16}",
+    "control-height": "48px",
+    "content-max": "1040px"
+  },
+  "shell": {
+    "text": "{on-karungal}",
+    "text-soft": "{on-karungal-soft}",
+    "control": "{karungal-raised}",
+    "edge": "{karungal-line}",
+    "line": "{manjal}",
+    "focus": "{manjal}",
+    "link": "{on-karungal}",
+    "wrong": "{manjal}",
+    "fill": "{manjal}",
+    "track": "{karungal-raised}"
+  },
+  "referenceLabel": "Kalvettu reference"
+}

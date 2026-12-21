@@ -1,0 +1,125 @@
+{
+  "id": "santa",
+  "name": "Call Santa",
+  "summary": "A phone line to the North Pole: a pine-dark snowy night, cream cards with dark ink, and red pill buttons on a hard shadow.",
+  "site": "https://callfromnorthpole.live/",
+  "reference": "/design-system/santa/",
+  "referenceLabel": "Call Santa reference",
+  "followsSystem": false,
+  "schemes": {
+    "dark": {
+      "name": "Night",
+      "value": "night",
+      "selectors": [
+        ":root"
+      ]
+    }
+  },
+  "tokens": "santa/tokens.css",
+  "patterns": [
+    {
+      "name": "String of lights",
+      "classes": "cs-lights",
+      "summary": "Bulbs that hang from the app bar and twinkle",
+      "href": "/design-system/santa/#lights"
+    },
+    {
+      "name": "Snowfall",
+      "classes": "cs-sky, cs-snow",
+      "summary": "Still stars and two slow layers of snow",
+      "href": "/design-system/santa/#snowfall"
+    },
+    {
+      "name": "The three voices",
+      "classes": "cs-cast",
+      "summary": "Pip the elf, Santa and Mrs. Claus, side by side",
+      "href": "/design-system/santa/#voices"
+    },
+    {
+      "name": "Golden ticket",
+      "classes": "cs-ticket, cs-candy",
+      "summary": "The six-digit code a family reads out on the call",
+      "href": "/design-system/santa/#ticket"
+    },
+    {
+      "name": "Set-up beads",
+      "classes": "cs-steps",
+      "summary": "Numbered beads on a line, gold for where you are",
+      "href": "/design-system/santa/#beads"
+    }
+  ],
+  "roles": {
+    "page": "radial-gradient(120% 70% at 50% 0%, {dusk} 0%, {night} 52%, {deep} 100%), {night}",
+    "ground": "{night}",
+    "card": "{cream}",
+    "shell": "{deep}",
+    "scrim": "{scrim}",
+    "text": "{snow}",
+    "text-soft": "{muted-on-dark}",
+    "line": "{snow-line}",
+    "control": "{deep-veil}",
+    "edge": "{snow-edge}",
+    "link": "{mint}",
+    "wrong": "{blush}",
+    "focus": "{gold}",
+    "selected": "{snow}",
+    "on-selected": "{ink}",
+    "hover": "{pine-mid}",
+    "on-hover": "{snow}",
+    "fill": "{mint}",
+    "track": "{bead}",
+    "primary": "{red}",
+    "on-primary": "{white}",
+    "primary-edge": "{red}",
+    "tag": "{gold}",
+    "on-tag": "{ink}",
+    "mark": "{gold}",
+    "on-mark": "{ink}",
+    "radius-control": "999px",
+    "radius-field": "14px",
+    "radius-surface": "24px",
+    "radius-dialog": "24px",
+    "border-surface": "0px",
+    "shadow-primary": "0 4px 0 {red-deep}",
+    "shadow-primary-hover": "0 4px 0 {red-deep}",
+    "shadow-primary-press": "0 1px 0 {red-deep}",
+    "lift-press": "0 3px",
+    "shadow-surface": "0 14px 34px {shade}",
+    "shadow-dialog": "0 14px 34px {shade}",
+    "text-display": "700 clamp(2.3rem, 6.2vw, 3.7rem)/1.04 {head}",
+    "text-heading": "700 clamp(1.6rem, 4.5vw, 2.2rem)/1.15 {head}",
+    "text-title": "600 1.35rem/1.15 {head}",
+    "text-lede": "400 1.15rem/1.6 {body}",
+    "text-body": "400 17px/1.6 {body}",
+    "text-label": "600 1.05rem/1.2 {head}",
+    "text-caption": "400 .95rem/1.5 {body}",
+    "tracking-heading": "-.01em",
+    "space-xs": "4px",
+    "space-s": "8px",
+    "space-m": "16px",
+    "space-l": "24px",
+    "space-xl": "48px",
+    "space-section": "56px",
+    "control-height": "50px",
+    "content-max": "1040px",
+    "measure": "36em",
+    "duration": ".1s"
+  },
+  "card": {
+    "scheme": "light",
+    "text": "{ink}",
+    "text-soft": "{muted}",
+    "line": "{line}",
+    "control": "{white}",
+    "edge": "{pine}",
+    "link": "{link}",
+    "wrong": "{berry}",
+    "focus": "{lake}",
+    "selected": "{pine}",
+    "on-selected": "{white}",
+    "hover": "{pine-soft}",
+    "on-hover": "{pine}",
+    "fill": "{green}",
+    "track": "{line}"
+  }
+}

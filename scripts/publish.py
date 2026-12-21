@@ -29,6 +29,8 @@ def url_of(path):
     """The URL (below /design-system/) of a file in this repo, or None when it is not published."""
     if any(part[0] in "._" for part in path.split("/")):
         return None
+    if path.startswith("core/themes/"):
+        return None  # Temporary copies of themes/*/theme.*, there while Pages still publishes the branch. Remove with them
     m = re.fullmatch(r"themes/([\w-]+)/([\w.-]+)", path)
     if m and m.group(2) in THEME_FILES:
         return THEME_FILES[m.group(2)].format(m.group(1))
